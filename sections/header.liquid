@@ -205,7 +205,21 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="header__heading-logo-wrapper">
+            <svg
+              class="header__heading-logo motion-reduce"
+              width="{{ settings.logo_width }}"
+              height="{{ settings.logo_width | divided_by: 2 }}"
+              viewBox="0 0 200 100"
+              fill="none"
+              role="img"
+              aria-label="{{ shop.name | escape }} logo placeholder"
+            >
+              <rect x="1" y="1" width="198" height="98" rx="4" stroke="currentColor" stroke-width="2" />
+              <circle cx="55" cy="32" r="11" stroke="currentColor" stroke-width="2" />
+              <path d="M24 78L72 45L103 65L133 35L176 78H24Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -248,7 +262,21 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="header__heading-logo-wrapper">
+            <svg
+              class="header__heading-logo"
+              width="{{ settings.logo_width }}"
+              height="{{ settings.logo_width | divided_by: 2 }}"
+              viewBox="0 0 200 100"
+              fill="none"
+              role="img"
+              aria-label="{{ shop.name | escape }} logo placeholder"
+            >
+              <rect x="1" y="1" width="198" height="98" rx="4" stroke="currentColor" stroke-width="2" />
+              <circle cx="55" cy="32" r="11" stroke="currentColor" stroke-width="2" />
+              <path d="M24 78L72 45L103 65L133 35L176 78H24Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
