@@ -8,7 +8,32 @@ Shopify theme workspace for **Rahman Textiles**. The local files are a Dawn-base
 - Live theme: `Rahman`, ID `197249663298` when checked on 2026-12-13. Confirm the live theme again before any deployment.
 - GitHub repository: [Darshan101005/RAHMAN-TEXTILES](https://github.com/Darshan101005/RAHMAN-TEXTILES)
 
-The folder has the standard Shopify theme directories: `assets`, `config`, `layout`, `locales`, `sections`, `snippets`, and `templates`. Store contact details and approved external links have not been documented here yet; do not invent or copy them from another project.
+The folder has the standard Shopify theme directories: `assets`, `config`, `layout`, `locales`, `sections`, `snippets`, and `templates`.
+
+## Brand and contact details
+
+Rahman Textiles is a **wholesale clothing and fabrics business in Kallakurichi**.
+
+Storefront copy focuses on clothing and fabrics, without repeating "wholesale" throughout headings and the footer. The announcement offers free delivery above the minimum order value and welcomes orders across Tamil Nadu and other states. No numerical minimum has been supplied.
+
+| Detail | Confirmed value |
+| --- | --- |
+| Store address | No. 5, Opposite Jumma Masjid, Durugam Road, Kallakurichi |
+| Phone | [+91 9566418243](tel:+919566418243) |
+| Primary contact email | [rahmantextiles27@gmail.com](mailto:rahmantextiles27@gmail.com) |
+| Additional contact/support email | [harismb208@gmail.com](mailto:harismb208@gmail.com) |
+| Instagram | [@rahman.textiles_](https://www.instagram.com/rahman.textiles_/) |
+| Categories | Sarees, Dress Materials, Fabrics, Kurtis, Tops, Chudidhars, Nightwear, Men’s Clothing |
+
+`snippets/rahman-brand.liquid` supplies the same contact details to the homepage, contact page, shared footer and social links. Change this shared source when the owner confirms an update. Store admin notification/recipient settings are managed separately in Shopify; theme code does not change those settings.
+
+## Homepage content
+
+Open **Online Store → Themes → Customize → Rahman landing page** to select product/collection sources and images. Existing image picker IDs and saved selections must be preserved during code changes.
+
+Under **Header logo**, choose **Logo image** and adjust **Logo width**. If no section logo is selected, the homepage uses the logo from Theme settings; if both are empty, it displays an image placeholder. Logos fit within their space without cropping or stretching.
+
+The Instagram area displays six selected public posts/Reels from `@rahman.textiles_` using Instagram's official embed script, loaded as the gallery approaches the viewport. To select different posts, add **Instagram post** blocks to the landing section and paste public post or Reel URLs. Removing those blocks restores the six default posts. Instagram controls embed availability; this is not an automatically refreshed feed.
 
 ## Local setup
 

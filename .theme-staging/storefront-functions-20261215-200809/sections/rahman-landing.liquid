@@ -1,0 +1,19 @@
+{% comment %}
+  The landing page has its own layout so global header/footer groups and saved
+  theme settings remain intact. Editable content arrays are at the top of
+  assets/rahman-landing.js. Blank image URLs render original line illustrations.
+{% endcomment %}
+<rahman-landing>
+  <noscript>Please enable JavaScript to explore the Rahman Textiles landing page.</noscript>
+</rahman-landing>
+
+{% schema %}
+{
+  "name": "Rahman landing page",
+  "tag": "div",
+  "class": "rahman-landing-section",
+  "settings": [],
+  "enabled_on": { "templates": ["index"] },
+  "presets": [{ "name": "Rahman landing page" }]
+}
+{% endschema %}

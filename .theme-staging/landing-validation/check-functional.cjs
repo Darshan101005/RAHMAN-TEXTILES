@@ -1,0 +1,151 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { JSDOM } = require('jsdom');
+const postcss = require('postcss');
+const axe = require('axe-core');
+
+const source = fs.readFileSync(process.env.RL_SERVED ? '.theme-staging/functional-served/rahman-landing.js' : 'assets/rahman-landing.js', 'utf8');
+const css = fs.readFileSync(process.env.RL_SERVED ? '.theme-staging/functional-served/rahman-landing.css' : 'assets/rahman-landing.css', 'utf8');
+const tree = postcss.parse(css);
+assert(!/rl-blue|lavender|#22349d|#4864ef|#dbe0ff/i.test(css));
+const announcement = tree.nodes.find((node) => node.type === 'rule' && node.selector === '.rl-announcement');
+assert(announcement.nodes.some((node) => node.prop === 'background' && ['#000', '#000000'].includes(node.value)));
+const product = (id) => ({ id, title: `Cotton fabric ${id}`, price: 'Rs. 899.00', image: `https://example.test/product-${id}.jpg`, imageAlt: `Cotton fabric detail ${id}`, url: `/products/cotton-${id}`, available: id !== 3 });
+const products = Array.from({ length: 8 }, (_, index) => product(index + 1));
+products[0].image = '//cdn.shopify.com/cotton-1.jpg';
+const collection = (title, handle, items) => ({ title, url: `/collections/${handle}`, image: `https://example.test/${handle}.jpg`, description: `${title} description`, products: items });
+const baseStore = {
+  storeName: 'RAHMAN TEXTILES',
+  routes: { home: '/', catalog: '/collections/all', search: '/search', cart: '/cart', account: '/account', contact: '/pages/contact', terms: '/policies/terms-of-service', privacy: '/policies/privacy-policy' },
+  cartCount: 2,
+  navigation: [{ title: 'Home', url: '/' }, { title: 'Catalog', url: '/collections/all' }, { title: 'Contact', url: '/pages/contact' }],
+  newArrivals: products.slice(0, 7), hotItems: products.slice(1), offers: products, favoriteProducts: products.slice(0, 4),
+  collections: [collection('Cotton', 'cotton', products.slice(0, 3)), collection('Silk', 'silk', products.slice(3, 6))],
+  categoryCollections: [], featuredCollections: [], collectionUrls: { newArrivals: '/collections/cotton', offers: '/collections/silk' },
+  email: 'hello@example.test', phone: '+91 98765 43210', address: 'Store address from Shopify', instagramUrl: 'https://www.instagram.com/rahman_fixture/'
+};
+const newsletter = '<form id="RlNewsletterForm" class="rl-newsletter-form" action="/contact#RlNewsletterForm" method="post"><input type="hidden" name="form_type" value="customer"><input type="hidden" name="contact[tags]" value="newsletter"><label class="rl-sr-only" for="rl-email">Email</label><input id="rl-email" type="email" name="contact[email]" required><button type="submit" class="rl-button rl-button--dark">Sign Up</button></form>';
+
+function setup(store, newsletterMarkup = newsletter) {
+  const dom = new JSDOM('<!doctype html><html lang="en"><head><title>Rahman Textiles</title></head><body><rahman-landing></rahman-landing></body></html>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://example.test/' });
+  const { window } = dom;
+  const root = window.document.querySelector('rahman-landing');
+  const config = window.document.createElement('script');
+  config.type = 'application/json';
+  config.dataset.rlStore = '';
+  config.textContent = JSON.stringify(store);
+  root.append(config);
+  const template = window.document.createElement('template');
+  template.dataset.rlNewsletter = '';
+  template.innerHTML = newsletterMarkup;
+  root.append(template);
+  const intervals = [];
+  window.ResizeObserver = class { observe() {} disconnect() {} };
+  window.HTMLCanvasElement.prototype.getContext = () => null;
+  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  window.setInterval = (callback) => { intervals.push(callback); return intervals.length; };
+  window.clearInterval = () => {};
+  window.HTMLElement.prototype.scrollBy = function({left}) { this.scrollLeft += left; };
+  window.HTMLElement.prototype.scrollTo = function({left}) { this.scrollLeft = left; };
+  window.HTMLDialogElement.prototype.showModal = function() { this.open = true; };
+  window.HTMLDialogElement.prototype.close = function() { this.open = false; };
+  window.eval(source);
+  const $ = (selector) => window.document.querySelector(selector);
+  const $$ = (selector) => [...window.document.querySelectorAll(selector)];
+  return { dom, window, root, $, $$, intervals };
+}
+
+(async () => {
+  const { dom, window, root, $, $$, intervals } = setup(baseStore);
+  assert.equal($$('[data-section]').length, 19);
+  assert.equal($('.rl-announcement').textContent.trim(), '✌🏼 Free Express Shipping on orders $500!');
+  assert.equal($$('.rl-announcement a, .rl-announcement nav').length, 0);
+  assert.equal($('.rl-logo').getAttribute('href'), '/');
+  assert.equal($('.rl-cart').getAttribute('href'), '/cart');
+  assert.equal($('.rl-cart-count').textContent, '2');
+  assert.equal($('.rl-account').getAttribute('href'), '/account');
+  assert.equal($('.rl-search').getAttribute('action'), '/search');
+  assert.equal($('.rl-search [name=type]').value, 'product');
+  assert.equal($('.rl-search').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })), true, 'Search must submit natively');
+  assert.equal($('#RlNewsletterForm [name="form_type"]').value, 'customer');
+  assert.equal($('#RlNewsletterForm [name="contact[email]"]').type, 'email');
+  assert.equal($('#RlNewsletterForm').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })), true, 'Newsletter must submit natively');
+  assert.equal($$('#rl-arrival-products .rl-product').length, 7);
+  assert.equal($('[data-product-id="1"] h3').textContent, 'Cotton fabric 1');
+  assert.equal($('[data-product-id="1"] p').textContent, 'Rs. 899.00');
+  assert.equal($('[data-product-id="1"] img').getAttribute('alt'), 'Cotton fabric detail 1');
+  assert.equal($('[data-product-id="1"] a').getAttribute('href'), '/products/cotton-1');
+  assert($$('[data-product-id="1"] img').every((image) => image.getAttribute('src') === 'https://cdn.shopify.com/cotton-1.jpg'), 'Shopify protocol-relative image URLs must stay usable');
+  assert.equal($$('.rl-category-track .rl-category').length, 2);
+  assert.equal($('.rl-category-track .rl-category').getAttribute('href'), '/collections/cotton');
+  assert.equal($('[data-slideshow=hero] .rl-button').getAttribute('href'), '/collections/all');
+  assert.equal($('.rl-arrivals-promo .rl-button').getAttribute('href'), '/collections/cotton');
+  assert.equal($('[data-section=offers] .rl-shop-all').getAttribute('href'), '/collections/silk');
+  assert.equal($('[data-feature="0"]').textContent, 'Cotton');
+  $('[data-feature="1"]').click();
+  assert.equal($('#rl-feature-panel img').getAttribute('src'), 'https://example.test/silk.jpg');
+  assert.equal($('[data-feature-products] [data-product-id]').dataset.productId, '4');
+  $('[data-products=hotItems]').click();
+  assert.equal($('#rl-arrival-products [data-product-id]').dataset.productId, '2');
+  $('[data-testimonial-next]').click();
+  assert.equal($('[data-favorite-product] [data-product-id]').dataset.productId, '2');
+  assert.equal($('.rl-reviewer').textContent, 'Julie Mathers');
+  const heroTitle = () => $('[data-slideshow=hero] [data-slide]:not([hidden]) h1').textContent;
+  assert.equal(heroTitle(), 'New Season July');
+  intervals[0]();
+  assert.equal(heroTitle(), 'Spoke Sofa');
+  $('[data-autoplay]').click();
+  intervals[0]();
+  assert.equal(heroTitle(), 'Spoke Sofa');
+  $('[data-open-drawer]').click();
+  assert.equal($('#rl-menu-drawer').open, true);
+  $('#rl-menu-drawer [data-close-dialog]').click();
+  assert.equal($('#rl-menu-drawer').open, false);
+  $('[data-open-offers]').click();
+  assert.equal($('#rl-offers-dialog').open, true);
+  $('#rl-offers-dialog [data-close-dialog]').click();
+  assert.equal($('.rl-instagram-handle').getAttribute('href'), 'https://www.instagram.com/rahman_fixture/');
+  assert($$('a').every((link) => link.getAttribute('href') && (link.getAttribute('href') !== '#')));
+  assert.equal(new Set($$('[id]').map((item) => item.id)).size, $$('[id]').length);
+  assert(!root.textContent.includes('Example product title'));
+  assert(!root.textContent.includes('touch@garacestore.com'));
+  window.eval(axe.source);
+  const scan = await window.axe.run(window.document, { rules: { 'color-contrast': { enabled: false } } });
+  assert.equal(scan.violations.length, 0, JSON.stringify(scan.violations.map((item) => ({ id: item.id, nodes: item.nodes.map((node) => node.target) }))));
+  dom.window.close();
+
+  const empty = setup({ routes: { contact: '/pages/contact' }, newArrivals: [], hotItems: [], offers: [], collections: [] });
+  assert.equal(empty.$$('.rl-product').length, 0);
+  assert.equal(empty.$$('.rl-mini-product--empty').length, 4);
+  assert(empty.$$('.rl-product-empty').length >= 4);
+  assert(empty.$$('a').every((link) => link.getAttribute('href') !== '#'));
+  assert(!empty.root.textContent.includes('Rs. 19.99'));
+  assert(!empty.root.textContent.includes('+1 888'));
+  empty.$('[data-feature="1"]').click();
+  empty.$('[data-products=hotItems]').click();
+  empty.$('[data-testimonial-next]').click();
+  assert(empty.$('[data-favorite-product] .rl-product-empty'));
+  empty.dom.window.close();
+
+  const noCollections = setup({ ...baseStore, collections: [], featuredCollections: [] });
+  assert.equal(noCollections.$$('[data-feature-products] .rl-product').length, 3, 'Product cards auto-populate even without curated collections');
+  noCollections.dom.window.close();
+  if (process.env.RL_SERVED) {
+    const liveStore = JSON.parse(fs.readFileSync('.theme-staging/functional-served/store.json', 'utf8'));
+    const liveHtml = new JSDOM(fs.readFileSync('.theme-staging/functional-served/index.html', 'utf8'));
+    const liveNewsletter = liveHtml.window.document.querySelector('template[data-rl-newsletter]').innerHTML;
+    const live = setup(liveStore, liveNewsletter);
+    assert.equal(live.$$('[data-section]').length, 19);
+    assert.equal(live.$$('.rl-announcement a').length, 0);
+    assert(live.$$('a').every((link) => link.getAttribute('href') && link.getAttribute('href') !== '#'));
+    assert.equal(live.$('#RlNewsletterForm [name="form_type"]').value, 'customer');
+    assert.equal(live.$('#RlNewsletterForm [name="contact[email]"]').type, 'email');
+    assert(live.$('#RlNewsletterForm').getAttribute('action').includes('/contact'));
+    if (liveStore.newArrivals.length === 0) assert.equal(live.$$('#rl-arrival-products .rl-product').length, 0);
+    live.dom.window.close();
+    liveHtml.window.close();
+    console.log('PASS: actual live Shopify JSON and newsletter markup render with the Shopify-served assets.');
+  }
+  console.log('PASS: Shopify product image/title/price/URL mapping, live collection and route links, all links navigable, zero-product behavior, native search/newsletter submission, merchandising tabs, synchronized favorites, slideshow, dialogs, unique IDs, DOM accessibility, palette/CSS parsing. No store data was submitted.');
+  console.log('Actual visual/device checks and newsletter delivery are not covered by these automated checks.');
+})().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,102 @@
+{% comment %}
+  The landing page has its own layout so global header/footer groups and saved
+  theme settings remain intact. Product/collection sources are editable below.
+  Decorative content arrays remain at the top of assets/rahman-landing.js.
+{% endcomment %}
+{%- liquid
+  assign landing_catalog = collections['all']
+  assign landing_arrivals = landing_catalog.products | sort: 'published_at' | reverse
+  assign landing_hot = landing_catalog.products
+  assign landing_offers = landing_catalog.products
+  assign landing_favorites = landing_catalog.products
+  if section.settings.new_arrivals_collection != blank
+    assign landing_arrivals = section.settings.new_arrivals_collection.products
+  endif
+  if section.settings.hot_items_collection != blank
+    assign landing_hot = section.settings.hot_items_collection.products
+  endif
+  if section.settings.offers_collection != blank
+    assign landing_offers = section.settings.offers_collection.products
+  endif
+  if section.settings.favorite_products != blank
+    assign landing_favorites = section.settings.favorite_products
+  endif
+  assign landing_contact = pages['contact'].url
+  assign landing_terms = shop.terms_of_service.url
+  assign landing_privacy = shop.privacy_policy.url
+  if shop.terms_of_service.body == blank
+    assign landing_terms = landing_contact
+  endif
+  if shop.privacy_policy.body == blank
+    assign landing_privacy = landing_contact
+  endif
+-%}
+<rahman-landing>
+  <script type="application/json" data-rl-store>
+    {
+      "storeName": {{ shop.name | json | replace: '<', '\u003c' }},
+      "routes": {
+        "home": {{ routes.root_url | json }},
+        "catalog": {{ routes.all_products_collection_url | json }},
+        "search": {{ routes.search_url | json }},
+        "cart": {{ routes.cart_url | json }},
+        "account": {{ routes.storefront_login_url | default: routes.account_login_url | json }},
+        "contact": {{ landing_contact | json }},
+        "terms": {{ landing_terms | json }},
+        "privacy": {{ landing_privacy | json }}
+      },
+      "cartCount": {{ cart.item_count | json }},
+      "collectionUrls": {
+        "newArrivals": {{ section.settings.new_arrivals_collection.url | default: routes.all_products_collection_url | json }},
+        "offers": {{ section.settings.offers_collection.url | default: routes.all_products_collection_url | json }}
+      },
+      "navigation": [
+        {%- for landing_link in linklists['main-menu'].links -%}
+          { "title": {{ landing_link.title | json | replace: '<', '\u003c' }}, "url": {{ landing_link.url | json | replace: '<', '\u003c' }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "newArrivals": {% render 'rahman-product-data', items: landing_arrivals, count: 7 %},
+      "hotItems": {% render 'rahman-product-data', items: landing_hot, count: 7 %},
+      "offers": {% render 'rahman-product-data', items: landing_offers, count: 8 %},
+      "favoriteProducts": {% render 'rahman-product-data', items: landing_favorites, count: 4 %},
+      "collections": {% render 'rahman-collection-data', items: collections, count: 24 %},
+      "categoryCollections": {% render 'rahman-collection-data', items: section.settings.category_collections, count: 12 %},
+      "featuredCollections": {% render 'rahman-collection-data', items: section.settings.featured_collections, count: 3 %},
+      "instagramUrl": {{ settings.social_instagram_link | json | replace: '<', '\u003c' }},
+      "email": {{ shop.email | json | replace: '<', '\u003c' }},
+      "phone": {{ shop.phone | json | replace: '<', '\u003c' }},
+      "address": {{ shop.address.summary | json | replace: '<', '\u003c' }}
+    }
+  </script>
+  <template data-rl-newsletter>
+    {% form 'customer', id: 'RlNewsletterForm', class: 'rl-newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="rl-sr-only" for="rl-email">Email</label>
+      <input id="rl-email" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" autocapitalize="off" spellcheck="false" required {% if form.errors %}aria-invalid="true" aria-describedby="rl-newsletter-error"{% endif %}>
+      <button class="rl-button rl-button--dark" type="submit">Sign Up</button>
+      {% if form.errors %}<div class="rl-newsletter-status" id="rl-newsletter-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+      {% if form.posted_successfully? %}<p class="rl-newsletter-status" role="status" tabindex="-1">Thanks for subscribing.</p>{% endif %}
+    {% endform %}
+  </template>
+  <noscript>Please enable JavaScript to explore the Rahman Textiles landing page.</noscript>
+</rahman-landing>
+
+{% schema %}
+{
+  "name": "Rahman landing page",
+  "tag": "div",
+  "class": "rahman-landing-section",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Published Shopify products fill the cards automatically. Choose collections below to curate each area. Product images, prices and links always come from Shopify." },
+    { "type": "collection", "id": "new_arrivals_collection", "label": "New Arrivals collection" },
+    { "type": "collection", "id": "hot_items_collection", "label": "Hot Items collection" },
+    { "type": "collection", "id": "offers_collection", "label": "Offers collection" },
+    { "type": "product_list", "id": "favorite_products", "label": "Favorite and banner products", "limit": 4 },
+    { "type": "collection_list", "id": "category_collections", "label": "Category links", "limit": 12 },
+    { "type": "collection_list", "id": "featured_collections", "label": "Featured collections", "limit": 3 }
+  ],
+  "enabled_on": { "templates": ["index"] },
+  "presets": [{ "name": "Rahman landing page" }]
+}
+{% endschema %}

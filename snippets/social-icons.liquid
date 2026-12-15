@@ -18,9 +18,10 @@
       </a>
     </li>
   {%- endif -%}
-  {%- if settings.social_instagram_link != blank -%}
+  {%- capture rahman_instagram_url -%}{% render 'rahman-brand', mode: 'instagram_url' %}{%- endcapture -%}
+  {%- if rahman_instagram_url != blank -%}
     <li class="list-social__item">
-      <a href="{{ settings.social_instagram_link }}" class="link list-social__link">
+      <a href="{{ rahman_instagram_url }}" class="link list-social__link">
         <span class="svg-wrapper">
           {{- 'icon-instagram.svg' | inline_asset_content -}}
         </span>

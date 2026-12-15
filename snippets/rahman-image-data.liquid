@@ -1,0 +1,28 @@
+{% comment %}Responsive image-picker data. Empty pickers never overwrite existing store images.{% endcomment %}
+{%- assign landing_image = image | default: mobile_image -%}
+{%- if landing_image != blank -%}
+  {%- assign landing_image_width = landing_image.width | at_most: 2400 -%}
+  {%- assign landing_mobile_width = mobile_image.width | at_most: 1000 -%}
+  {%- capture landing_mobile_srcset -%}{% if mobile_image != blank %}{{ mobile_image | image_url: width: landing_mobile_width }} {{ landing_mobile_width }}w{% endif %}{%- endcapture -%}
+  {%- assign landing_image_widths = '360,600,900,1200,1600,2000' | split: ',' -%}
+  {%- capture landing_image_srcset -%}
+    {%- for candidate in landing_image_widths -%}
+      {%- assign candidate_width = candidate | plus: 0 -%}
+      {%- if candidate_width < landing_image_width -%}{{ landing_image | image_url: width: candidate_width }} {{ candidate_width }}w, {% endif -%}
+    {%- endfor -%}
+    {{- landing_image | image_url: width: landing_image_width }} {{ landing_image_width }}w
+  {%- endcapture -%}
+  {
+    "src": {{ landing_image | image_url: width: landing_image_width | json }},
+    "srcset": {{ landing_image_srcset | strip | json }},
+    "width": {{ landing_image.width | json }},
+    "height": {{ landing_image.height | json }},
+    "alt": {{ landing_image.alt | default: '' | json | replace: '<', '\u003c' }},
+    "position": {{ landing_image.presentation.focal_point | default: '50% 50%' | append: '' | json }},
+    "fit": {{ fit | default: 'contain' | json }},
+    "mobileSrcset": {{ landing_mobile_srcset | strip | json }},
+    "mobilePosition": {{ mobile_image.presentation.focal_point | default: landing_image.presentation.focal_point | default: '50% 50%' | append: '' | json }}
+  }
+{%- else -%}
+  null
+{%- endif -%}

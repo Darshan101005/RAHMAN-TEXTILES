@@ -2,6 +2,20 @@
 
 This repository is for the **Rahman Textiles** Shopify theme. Do not reuse ZIAK store details, theme IDs, branding, links, or contact information.
 
+## Confirmed brand and contact details
+
+- Business: **Rahman Textiles — Clothing & Fabrics**, Kallakurichi. The business sells wholesale, but the owner prefers clothing-focused storefront copy without repeated "wholesale" headings or labels.
+- Address: **No. 5, Opposite Jumma Masjid, Durugam Road, Kallakurichi**. Display with proper capitalization and readable lines: "No. 5, Opposite Jumma Masjid," / "Durugam Road," / "Kallakurichi." Do not use the owner's unformatted lowercase text.
+- Phone: **+91 9566418243** (`tel:+919566418243`). The owner confirmed that the repeated number was a mistake; keep this single contact number.
+- Primary contact email: **rahmantextiles27@gmail.com**.
+- Additional contact/support email: **harismb208@gmail.com**.
+- Instagram: **https://www.instagram.com/rahman.textiles_/** (`@rahman.textiles_`). The supplied QR tracking parameters are not needed for the profile destination.
+- Categories: **Sarees, Dress Materials, Fabrics, Kurtis, Tops, Chudidhars, Nightwear, and Men’s Clothing**.
+- The storefront source for these values is `snippets/rahman-brand.liquid`. Reuse it on the landing page, shared footer, contact page, and social links; update that source if the owner supplies a correction. Do not fall back to another business's demo data or the account's billing details.
+- Use natural clothing and fabric copy. The owner confirmed free delivery above a minimum order value and orders accepted across Tamil Nadu and other states. Keep the announcement general: no minimum amount has been supplied. Do not invent quantities, discounts, further shipping promises, opening hours, certifications, reviews, or tailoring services.
+- The homepage header uses an editable logo image, with an image placeholder when no logo is selected. Use the landing section's Header logo picker; preserve other saved image selections.
+- Instagram posts use public post/Reel embeds. Their selected URLs can be changed through the landing section's Instagram post blocks. These are selected posts, not an automatically refreshed feed.
+
 ## Before editing
 
 - Read this file and inspect the existing code and `git status` before making changes. Preserve unrelated local edits.

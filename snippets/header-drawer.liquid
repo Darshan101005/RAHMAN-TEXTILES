@@ -14,6 +14,8 @@
     show_social_links: true
   %}
 {% enddoc %}
+{%- capture rahman_instagram_url -%}{% render 'rahman-brand', mode: 'instagram_url' %}{%- endcapture -%}
+
 
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
   <details id="Details-menu-drawer-container" class="menu-drawer-container">
@@ -207,9 +209,9 @@
                     </a>
                   </li>
                 {%- endif -%}
-                {%- if settings.social_instagram_link != blank -%}
+                {%- if rahman_instagram_url != blank -%}
                   <li class="list-social__item">
-                    <a href="{{ settings.social_instagram_link }}" class="list-social__link link">
+                    <a href="{{ rahman_instagram_url }}" class="list-social__link link">
                       <span class="svg-wrapper">
                         {{- 'icon-instagram.svg' | inline_asset_content -}}
                       </span>

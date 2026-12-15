@@ -1,111 +1,401 @@
-/* EDITABLE LANDING PAGE DATA
- * Replace image: '' with your image URL and url: '#' with the intended link.
- * The footer contact details below are the supplied screenshot placeholders.
- * They are not verified Rahman Textiles contact details.
- * This page does not create or alter Shopify products, customers or settings.
+/* EDITABLE DECORATIVE LANDING PAGE DATA
+ * Product cards, navigation, contact details and collection destinations are
+ * supplied by Shopify through sections/rahman-landing.liquid on every request.
+ * Curate merchandise using that section's Theme Editor collection/product pickers.
+ * Decorative image URLs can still be supplied here without changing layout.
  */
 const RAHMAN_LANDING_DATA = {
-  logo: 'RAHMAN TEXTILES',
-  announcement: '✌🏼 Free Express Shipping on orders $500!',
-  navigation: [
-    { title: 'Home', url: '#' },
-    { title: 'Catalog', url: '#' },
-    { title: 'Contact', url: '#' }
+  "logo": "RAHMAN TEXTILES",
+  "announcement": "Free delivery above the minimum order value · Orders accepted across Tamil Nadu & other states",
+  "navigation": [
+    {
+      "title": "Home",
+      "url": "#"
+    },
+    {
+      "title": "Catalog",
+      "url": "#"
+    },
+    {
+      "title": "Contact",
+      "url": "#"
+    }
   ],
-  categories: [
-    { title: 'Sale Items', image: '', url: '#' },
-    { title: 'Press Tables', image: '', url: '#' },
-    { title: 'Lighting', image: '', url: '#' },
-    { title: 'Spoke Sofa', image: '', url: '#' },
-    { title: 'Storage', image: '', url: '#' },
-    { title: 'Turn Chairs', image: '', url: '#' },
-    { title: 'Chairs', image: '', url: '#' },
-    { title: 'Curve Coat', image: '', url: '#' },
-    { title: 'Bend Chairs', image: '', url: '#' },
-    { title: 'Accessories', image: '', url: '#' },
-    { title: 'Tables', image: '', url: '#' },
-    { title: 'Bar Chairs', image: '', url: '#' }
+  "categories": [
+    {
+      "title": "Sarees",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Dress Materials",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Fabrics",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Kurtis",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Tops",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Chudidhars",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Nightwear",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Men’s Clothing",
+      "image": "",
+      "url": "#"
+    }
   ],
-  categoryGrid: [
-    { title: 'Sale Items', image: '', url: '#' },
-    { title: 'Press Tables', image: '', url: '#' },
-    { title: 'Lighting', image: '', url: '#' },
-    { title: 'Spoke Sofa', image: '', url: '#' },
-    { title: 'Storage', image: '', url: '#' },
-    { title: 'Turn Chairs', image: '', url: '#' },
-    { title: 'Longe Chairs', image: '', url: '#' },
-    { title: 'Curve Coat', image: '', url: '#' },
-    { title: 'Cross Tables', image: '', url: '#' },
-    { title: 'Bend Chairs', image: '', url: '#' },
-    { title: 'Bar Chairs', image: '', url: '#' },
-    { title: 'Accessories', image: '', url: '#' }
+  "categoryGrid": [],
+  "heroSlides": [
+    {
+      "eyebrow": "Saree Collections",
+      "title": "Sarees for Every Occasion",
+      "category": "Sarees",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "eyebrow": "Fabrics & Dress Materials",
+      "title": "Create Your Next Look",
+      "category": "Dress Materials",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "eyebrow": "Everyday Clothing",
+      "title": "Kurtis, Tops & More",
+      "category": "Kurtis",
+      "image": "",
+      "url": "#"
+    }
   ],
-  heroSlides: [
-    { eyebrow: 'Cotton Made', title: 'New Season July', image: '', url: '#' },
-    { eyebrow: 'Modern Elegance', title: 'Spoke Sofa', image: '', url: '#' },
-    { eyebrow: 'Contemporary Grace', title: 'Dining & Kitchen', image: '', url: '#' }
+  "arrivalsPromo": {
+    "eyebrow": "Everyday Favourites",
+    "title": "Kurtis & Everyday Styles",
+    "category": "Kurtis",
+    "button": "Shop Now",
+    "url": "#"
+  },
+  "newArrivals": [],
+  "hotItems": [],
+  "promoBanners": [
+    {
+      "eyebrow": "Classic & Contemporary",
+      "title": "Saree Collections",
+      "category": "Sarees",
+      "image": ""
+    },
+    {
+      "eyebrow": "For Your Next Creation",
+      "title": "Dress Materials",
+      "category": "Dress Materials",
+      "image": ""
+    },
+    {
+      "eyebrow": "Everyday Essentials",
+      "title": "Kurtis & Tops",
+      "category": "Kurtis",
+      "image": ""
+    },
+    {
+      "eyebrow": "Styles for Every Day",
+      "title": "Men’s Clothing",
+      "category": "Men’s Clothing",
+      "image": ""
+    }
   ],
-  arrivalsPromo: { eyebrow: 'Promotion', title: 'Soft Stools Design', button: 'Shop Now', url: '#' },
-  // Each item can be independently replaced with a real product later.
-  newArrivals: Array.from({ length: 7 }, () => ({ title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' })),
-  hotItems: Array.from({ length: 7 }, () => ({ title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' })),
-  promoBanners: [
-    { eyebrow: 'Danish Design', title: 'Material Natural', image: '', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } },
-    { eyebrow: 'Cotton Collection', title: 'Authority Design', image: '', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } },
-    { eyebrow: 'Minimalism Style', title: 'Steels Lighting', image: '', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } },
-    { eyebrow: 'Danish Design', title: 'Nightstand', image: '', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } }
+  "featuredCollections": [
+    {
+      "title": "Sarees",
+      "image": "",
+      "thumbnails": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": "Discover sarees for everyday wear, celebrations and special occasions.",
+      "url": "#",
+      "products": []
+    },
+    {
+      "title": "Dress Materials",
+      "image": "",
+      "thumbnails": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": "Explore colours, patterns and dress materials for your next look.",
+      "url": "#",
+      "products": []
+    },
+    {
+      "title": "Fabrics",
+      "image": "",
+      "thumbnails": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "description": "Find fabrics in a variety of colours and patterns for your next creation.",
+      "url": "#",
+      "products": []
+    }
   ],
-  featuredCollections: [
-    { title: 'Heritage Living', image: '', thumbnails: ['', '', '', ''], description: 'With a shape inspired by the bollards used to secure vessels to a jetty', url: '#', products: Array.from({ length: 3 }, () => ({ title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' })) },
-    { title: 'The Haven Collection', image: '', thumbnails: ['', '', '', ''], description: 'With a shape inspired by the bollards used to secure vessels to a jetty', url: '#', products: Array.from({ length: 3 }, () => ({ title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' })) },
-    { title: 'Solace Series', image: '', thumbnails: ['', '', '', ''], description: 'With a shape inspired by the bollards used to secure vessels to a jetty', url: '#', products: Array.from({ length: 3 }, () => ({ title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' })) }
+  "testimonials": [
+    {
+      "quote": "Find your next favourite in our sarees, dress materials and clothing collections.",
+      "name": "Rahman Textiles",
+      "location": "Kallakurichi",
+      "product": null
+    },
+    {
+      "quote": "Explore fabrics, kurtis, tops, chudidhars and nightwear in one place.",
+      "name": "Rahman Textiles",
+      "location": "Kallakurichi",
+      "product": null
+    },
+    {
+      "quote": "Visit Rahman Textiles in Kallakurichi to explore clothing and fabrics for every day.",
+      "name": "Rahman Textiles",
+      "location": "Kallakurichi",
+      "product": null
+    }
   ],
-  testimonials: [
-    { quote: 'All products are authentic and imported from the country of origin.', name: 'Jenny Wilson', location: 'New Mexico', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } },
-    { quote: 'Each piece is authentic and carefully sourced from its place of origin.', name: 'Julie Mathers', location: 'Australia', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } },
-    { quote: 'Crafted with care using local materials, each piece reflects the character of its origin.', name: 'John Doe', location: 'New York', product: { title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' } }
+  "checkPills": [
+    "Sarees",
+    "Dress Materials",
+    "Fabrics",
+    "Kurtis",
+    "Tops",
+    "Chudidhars",
+    "Nightwear",
+    "Men’s Clothing"
   ],
-  checkPills: ['Living Room', 'Planters', 'Gravel Rug', 'Table Mirror', 'Table Wears', 'Dining Decor', 'Ray Table Lamp', 'Chairs'],
-  offers: Array.from({ length: 8 }, () => ({ title: 'Example product title', price: 'Rs. 19.99', image: '', url: '#' })),
-  splitSlides: [
-    { eyebrow: 'Hot Deals', title: 'The Bow Chairs Under $200', body: "Introducing the latest styles in women's shoes tailored for every occasion taste.", image: '', url: '#' },
-    { eyebrow: 'Dining & Kitchen', title: 'Difference in the Details', body: 'Highlighting the unique touches that set every piece apart, crafted to elevate your style effortlessly', image: '', url: '#' }
+  "offers": [],
+  "splitSlides": [
+    {
+      "eyebrow": "Discover Your Style",
+      "title": "Clothing for Every Occasion",
+      "body": "Explore sarees, dress materials, fabrics and ready-to-wear collections. Find a look you love at Rahman Textiles.",
+      "category": "catalog",
+      "button": "Shop Now",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "eyebrow": "Clothing & Fabrics",
+      "title": "Collections for Every Day",
+      "body": "Discover kurtis, tops, chudidhars, nightwear and men’s clothing at Rahman Textiles.",
+      "category": "catalog",
+      "button": "Browse Collections",
+      "image": "",
+      "url": "#"
+    }
   ],
-  offerTiles: [
-    { title: 'Select Table Lamps', subtitle: 'Get up to $100 Off', image: '', url: '#' },
-    { title: 'Select Lounge Chairs', subtitle: 'From $200', image: '', url: '#' },
-    { title: 'Select Side tables', subtitle: 'Get up to $1.000', image: '', url: '#' },
-    { title: 'Select Home Decors', subtitle: 'Buy One Get One', image: '', url: '#' }
+  "offerTiles": [
+    {
+      "title": "Sarees",
+      "subtitle": "Traditional & Everyday Styles",
+      "category": "Sarees",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Dress Materials",
+      "subtitle": "Explore Colours & Patterns",
+      "category": "Dress Materials",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Nightwear",
+      "subtitle": "Comfort for Every Day",
+      "category": "Nightwear",
+      "image": "",
+      "url": "#"
+    },
+    {
+      "title": "Men’s Clothing",
+      "subtitle": "Browse the Collection",
+      "category": "Men’s Clothing",
+      "image": "",
+      "url": "#"
+    }
   ],
-  brands: ['Lounge Chairs', 'Bow Chairs', 'Cross Chair'],
-  features: ['All Eco-Certified', 'Product Protection', 'Make It Yours', 'Unique Tailored'],
-  instagram: [
-    { username: 'thisisaaccount', image: '', avatar: '', url: '#' },
-    { username: 'furniturelover', image: '', avatar: '', url: '#' },
-    { username: 'thisisaaccount', image: '', avatar: '', url: '#' },
-    { username: 'baddyjam', image: '', avatar: '', url: '#' },
-    { username: 'liamwealthy', image: '', avatar: '', url: '#' },
-    { username: 'baddyjam', image: '', avatar: '', url: '#' },
-    { username: 'liamwealthy', image: '', avatar: '', url: '#' }
+  "brands": [
+    "Sarees",
+    "Dress Materials",
+    "Fabrics",
+    "Kurtis & Tops"
   ],
-  instagramHandle: { title: '@Garage_store', url: '#' },
-  services: [
-    { icon: 'message', title: 'Customer Service', text: 'Mon-Sat, 9am-6pm EST.', url: '' },
-    { icon: 'phone', title: 'Call Us', text: '+1 888-234-1234 (tool-free)', url: '' },
-    { icon: 'send', title: 'Get in Touch', text: 'touch@garacestore.com', url: '#' },
-    { icon: 'pin', title: 'Address', text: '382 NE 191st St # 87394 Miami', url: '' }
+  "features": [
+    "Sarees & Dress Materials",
+    "Clothing & Fabrics",
+    "Everyday Styles",
+    "Kallakurichi Store"
   ],
-  footerMenus: [
-    { title: 'Company', links: [{ title: 'Search', url: '#' }] },
-    { title: 'Collection', links: [{ title: 'Search', url: '#' }] },
-    { title: 'Shop', links: [{ title: 'Search', url: '#' }] }
+  "instagram": [
+    {
+      "url": "https://www.instagram.com/reel/Dg-ILYmNwJO/"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dg48ZifzjS6/"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dg2UOOPBTXl/"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgzy51Xt4n_/"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DguoqA5taHZ/"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgpsjj9k6R_/"
+    }
   ],
-  legalLinks: [ { title: 'Terms of Services', url: '#' }, { title: 'Privacy Policy', url: '#' } ]
+  "instagramHandle": null,
+  "services": [],
+  "footerMenus": [
+    {
+      "title": "Company",
+      "links": [
+        {
+          "title": "Search",
+          "url": "#"
+        }
+      ]
+    },
+    {
+      "title": "Collections",
+      "links": [
+        {
+          "title": "Search",
+          "url": "#"
+        }
+      ]
+    },
+    {
+      "title": "Shop",
+      "links": [
+        {
+          "title": "Search",
+          "url": "#"
+        }
+      ]
+    }
+  ],
+  "legalLinks": [
+    {
+      "title": "Terms of Service",
+      "url": "#"
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "#"
+    }
+  ]
 };
 
 (() => {
   'use strict';
-  const data = RAHMAN_LANDING_DATA;
+  const safeUrl = (value, fallback) => {
+    if (typeof value !== 'string') return fallback;
+    if (/^\/\/[^\s/]+\//.test(value)) return `https:${value}`;
+    return /^(?:\/(?!\/)|https?:\/\/|mailto:|tel:)/i.test(value) ? value : fallback;
+  };
+  function connectStoreData(store) {
+    const data = JSON.parse(JSON.stringify(RAHMAN_LANDING_DATA));
+    const brand = store.brand || {};
+    const editorImages = store.images || {};
+    const defaults = { home: '/', catalog: '/collections/all', search: '/search', cart: '/cart', account: '/account', contact: '/pages/contact' };
+    data.routes = Object.fromEntries(Object.entries(defaults).map(([name, fallback]) => [name, safeUrl(store.routes?.[name], fallback)]));
+    const catalog = data.routes.catalog;
+    const products = (items) => (Array.isArray(items) ? items : []).filter((item) => item && item.title && item.url && /\/products\//.test(item.url)).map((item) => ({ ...item, url: safeUrl(item.url, catalog), image: safeUrl(item.image, '') }));
+    const collections = (items) => (Array.isArray(items) ? items : []).filter((item) => item && item.title && item.url).map((item) => ({ ...item, url: safeUrl(item.url, catalog), image: safeUrl(item.image, ''), products: products(item.products) }));
+    const allCollections = collections(store.collections);
+    const selectedCategories = collections(store.categoryCollections);
+    const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const aliases = { sarees: ['saree'], dressmaterials: ['dressmaterial', 'unstitched'], fabrics: ['fabric'], kurtis: ['kurti', 'kurta', 'kurtas'], tops: ['top'], chudidhars: ['chudidhar', 'churidar', 'churidars'], nightwear: ['nighties', 'nighty'], mensclothing: ['menswear', 'men', 'mens'] };
+    const findCollection = (title) => allCollections.find((item) => [normalize(title), ...(aliases[normalize(title)] || [])].includes(normalize(item.title)));
+    const collectionUrl = (title) => findCollection(title)?.url || `${data.routes.search}?type=product&q=${encodeURIComponent((aliases[normalize(title)] || [title.toLowerCase()])[0])}`;
+    data.logo = (brand.name || data.logo).toUpperCase();
+    data.logoImage = store.header?.logo || null;
+    data.logoWidth = Math.min(300, Math.max(100, Number(store.header?.logoWidth) || 220));
+    data.cartCount = Math.max(0, Number(store.cartCount) || 0);
+    data.navigation = store.navigation?.length ? store.navigation.map((item) => ({ title: item.title, url: safeUrl(item.url, data.routes[normalize(item.title)] || catalog) })) : data.navigation.map((item) => ({ ...item, url: data.routes[normalize(item.title)] || catalog }));
+    data.newArrivals = products(store.newArrivals);
+    data.hotItems = products(store.hotItems);
+    data.offers = products(store.offers);
+    const favorites = products(store.favoriteProducts);
+    const allProducts = [...favorites, ...data.newArrivals, ...data.hotItems, ...data.offers];
+    const favorite = (index) => allProducts.length ? allProducts[index % allProducts.length] : null;
+    data.categories = selectedCategories.length ? selectedCategories.slice(0, 12) : data.categories.map((item) => ({ ...item, image: findCollection(item.title)?.image || item.image, url: collectionUrl(item.title) }));
+    data.categoryGrid = data.categories.map((item) => ({ ...item }));
+    data.heroSlides.forEach((item, index) => { item.url = collectionUrl(item.category); item.artwork = editorImages.hero?.[index] || null; });
+    data.arrivalsPromo.url = safeUrl(store.collectionUrls?.newArrivals, `${catalog}?sort_by=created-descending`);
+    data.arrivalsPromo.artwork = editorImages.promotion || null;
+    data.promoBanners.forEach((item, index) => { item.url = collectionUrl(item.category); item.artwork = editorImages.banners?.[index] || null; });
+    const featured = collections(store.featuredCollections);
+    data.featuredCollections = (featured.length ? featured : data.featuredCollections.map((item) => ({ ...item, ...findCollection(item.title) }))).map((item, index) => ({
+      ...item,
+      url: safeUrl(item.url, collectionUrl(item.title)),
+      image: item.image || '',
+      artwork: editorImages.featured?.[index] || null,
+      description: item.description || 'Explore our latest collection and find your next favorite.',
+      thumbnails: Array.from({ length: 4 }, (_, index) => item.products?.[index]?.image || ''),
+      products: (featured.length || allCollections.length ? products(item.products) : data.newArrivals).slice(0, 3)
+    }));
+    data.testimonials.forEach((item, index) => { item.product = favorite(index); });
+    data.favoritesBackground = editorImages.favoritesBackground || null;
+    data.checkPills = data.checkPills.map((title) => ({ title, url: collectionUrl(title) }));
+    data.splitSlides.forEach((item, index) => { item.url = item.category === 'contact' ? data.routes.contact : catalog; item.artwork = editorImages.deals?.[index] || null; });
+    data.offerTiles.forEach((item, index) => { item.url = collectionUrl(item.category); item.artwork = editorImages.offerTiles?.[index] || null; });
+    data.offersUrl = safeUrl(store.collectionUrls?.offers, catalog);
+    const social = safeUrl(brand.instagramUrl, '');
+    let instagramName = '';
+    try { if (social && /(^|\.)instagram\.com$/i.test(new URL(social).hostname)) instagramName = new URL(social).pathname.split('/').filter(Boolean)[0] || ''; } catch { /* An invalid social setting falls back to Contact. */ }
+    const selectedPosts = Array.isArray(store.instagramPosts) ? store.instagramPosts : [];
+    const validPost = (value) => {
+      try { const url = new URL(value); return /(^|\.)instagram\.com$/i.test(url.hostname) && /^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(url.pathname) ? `https://www.instagram.com${url.pathname.replace(/\/?$/, '/')}` : null; } catch { return null; }
+    };
+    const chosenPosts = selectedPosts.map(validPost).filter(Boolean);
+    data.instagram = (chosenPosts.length ? chosenPosts.map((url) => ({ url })) : data.instagram).map((item) => ({ ...item, username: instagramName || data.logo, url: validPost(item.url) })).filter((item) => item.url);
+    data.instagramHandle = { title: instagramName ? `@${instagramName}` : 'Get in Touch', url: instagramName ? social : data.routes.contact };
+    const emails = Array.isArray(brand.emails) ? brand.emails.filter((email) => /^[^\s@]+@[^\s@]+$/.test(email)) : [];
+    data.services = [
+      { icon: 'message', title: 'Get in Touch', links: [{ text: 'How can we help?', url: data.routes.contact }] },
+      { icon: 'phone', title: 'Call Us', links: [{ text: brand.phone || 'Contact us', url: safeUrl(brand.phoneUrl, data.routes.contact) }] },
+      { icon: 'send', title: 'Email Us', links: emails.length ? emails.map((email) => ({ text: email, url: `mailto:${email}` })) : [{ text: 'Contact us', url: data.routes.contact }] },
+      { icon: 'pin', title: 'Visit Our Store', links: [{ text: Array.isArray(brand.addressLines) ? brand.addressLines.join('\n') : brand.address || 'Contact us', url: safeUrl(brand.mapUrl, data.routes.contact) }] }
+    ];
+    data.footerMenus.forEach((menu) => menu.links.forEach((link) => { link.url = data.routes.search; }));
+    data.legalLinks[0].url = safeUrl(store.routes?.terms, data.routes.contact);
+    data.legalLinks[1].url = safeUrl(store.routes?.privacy, data.routes.contact);
+    return data;
+  }
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const paths = {
     search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
@@ -136,23 +426,39 @@ const RAHMAN_LANDING_DATA = {
     return `<svg class="rl-illustration ${className}" viewBox="${scene ? '0 0 920 280' : '0 0 240 240'}" fill="none" stroke="currentColor" stroke-width="${scene ? '1.25' : '1.5'}" stroke-linecap="round" stroke-linejoin="round"${alt ? ` role="img" aria-label="${escape(alt)}"` : ' aria-hidden="true"'}>${scene ? sceneDrawing : kind === 'picture' ? pictureDrawing : bagDrawing}</svg>`;
   }
   function media(image, alt, kind = 'bag', className = '') {
-    return `<div class="rl-media ${className}">${image ? `<img src="${escape(image)}" alt="${escape(alt)}" width="600" height="600" loading="lazy" decoding="async">` : illustration(kind, '', `${alt} placeholder`)}</div>`;
+    return `<div class="rl-media ${className}">${image ? `<img src="${escape(image)}" alt="${escape(alt)}" width="600" height="600" loading="lazy" decoding="async">` : illustration(kind, '', alt ? `${alt} placeholder` : '')}</div>`;
   }
-  function product(item, extraClass = '') {
-    return `<article class="rl-product ${extraClass}"><a href="${escape(item.url)}">${media(item.image, item.title)}<div class="rl-product-info"><h3>${escape(item.title)}</h3><p>${escape(item.price)}</p></div></a></article>`;
+  function imageMedia(image, alt, kind = 'bag', className = '', options = {}) {
+    const asset = image && typeof image === 'object' ? image : null;
+    const source = asset ? safeUrl(asset.src, '') : '';
+    if (!source) {
+      if (!image && options.blank) return `<div class="rl-media ${className}" aria-hidden="true"></div>`;
+      return media(typeof image === 'string' ? image : '', alt, kind, className);
+    }
+    const position = (value) => /^\d+(?:\.\d+)?% \d+(?:\.\d+)?%$/.test(value) ? value : '50% 50%';
+    const fit = asset.fit === 'cover' ? 'cover' : 'contain';
+    const sizes = options.sizes || '100vw';
+    return `<div class="rl-media rl-editor-media ${className}" style="--rl-image-fit:${fit};--rl-image-position:${position(asset.position)};--rl-mobile-image-position:${position(asset.mobilePosition || asset.position)}"><picture>${asset.mobileSrcset ? `<source media="(max-width: 767px)" srcset="${escape(asset.mobileSrcset)}" sizes="100vw">` : ''}<img src="${escape(source)}"${asset.srcset ? ` srcset="${escape(asset.srcset)}"` : ''} sizes="${escape(sizes)}" width="${Number(asset.width) || 1200}" height="${Number(asset.height) || 900}" alt="${escape(asset.alt || alt || '')}" loading="${options.eager ? 'eager' : 'lazy'}"${options.eager ? ' fetchpriority="high"' : ''} decoding="async"></picture></div>`;
   }
+  function emptyProducts(url) {
+    return `<div class="rl-product-empty"><div>${icon('bag')}</div><h3>New pieces are on their way</h3><p>Explore our catalog for the latest additions.</p>${button('Browse Catalog', url, true)}</div>`;
+  }
+  function product(item, extraClass = '', catalog = '/collections/all') {
+    if (!item) return emptyProducts(catalog);
+    return `<article class="rl-product ${extraClass}" data-product-id="${escape(item.id)}"><a href="${escape(item.url)}">${media(item.image, item.imageAlt && item.imageAlt !== item.title ? item.imageAlt : '')}<div class="rl-product-info"><h3>${escape(item.title)}</h3><p>${escape(item.price)}</p>${item.available === false ? '<span class="rl-sr-only">Sold out</span>' : ''}</div></a></article>`;
+  }
+  const productsMarkup = (items, catalog) => items.length ? items.map((item) => product(item)).join('') : emptyProducts(catalog);
   function arrows(name) {
     return `<div class="rl-carousel-footer"><div class="rl-progress" aria-hidden="true"><span></span></div><div class="rl-arrows"><button type="button" class="rl-arrow" data-prev aria-label="Previous ${name}" disabled>${icon('left')}</button><button type="button" class="rl-arrow" data-next aria-label="Next ${name}">${icon('right')}</button></div></div>`;
   }
-  function promoCard() {
-    const item = data.arrivalsPromo;
-    return `<article class="rl-arrivals-promo"><span class="rl-eyebrow">${escape(item.eyebrow)}</span><h3>${escape(item.title)}</h3>${illustration('picture')}${button(item.button, item.url)}</article>`;
+  function promoCard(item) {
+    return `<article class="rl-arrivals-promo">${item.artwork ? imageMedia(item.artwork, '', 'picture', 'rl-promotion-background', { sizes: '(max-width: 767px) 50vw, 20vw' }) : illustration('picture')}<div class="rl-promotion-copy"><span class="rl-eyebrow">${escape(item.eyebrow)}</span><h3>${escape(item.title)}</h3></div>${button(item.button, item.url)}</article>`;
   }
   function slidesMarkup(slides, name, hero = false) {
     return `<div class="rl-slideshow${hero ? ' rl-hero' : ' rl-split-slideshow'}" data-slideshow="${name}" role="region" aria-label="${hero ? 'New season collections' : 'Featured offers'}" aria-roledescription="carousel">
-      <div class="rl-slides">${slides.map((slide, index) => `<div class="rl-slide" data-slide role="group" aria-roledescription="slide" aria-label="${index + 1} of ${slides.length}"${index ? ' hidden' : ''}>
-        ${media(slide.image, slide.title, 'scene', 'rl-slide-background')}
-        <div class="rl-slide-copy"><p class="rl-eyebrow">${escape(slide.eyebrow)}</p><h${hero ? '1' : '2'}>${escape(slide.title)}</h${hero ? '1' : '2'}>${slide.body ? `<p class="rl-slide-body">${escape(slide.body)}</p>` : ''}${button(hero ? 'Shop Collection' : 'Shop Now', slide.url)}</div>
+      <div class="rl-slides">${slides.map((slide, index) => `<div class="rl-slide${slide.artwork ? ' rl-has-artwork' : ''}" data-slide role="group" aria-roledescription="slide" aria-label="${index + 1} of ${slides.length}"${index ? ' hidden' : ''}>
+        ${imageMedia(slide.artwork || slide.image, slide.title, 'scene', 'rl-slide-background', { eager: hero && index === 0, sizes: hero ? '100vw' : '(max-width: 767px) 100vw, 50vw' })}
+        <div class="rl-slide-copy"><p class="rl-eyebrow">${escape(slide.eyebrow)}</p><h${hero ? '1' : '2'}>${escape(slide.title)}</h${hero ? '1' : '2'}>${slide.body ? `<p class="rl-slide-body">${escape(slide.body)}</p>` : ''}${button(slide.button || (hero ? 'Shop Collection' : 'Shop Now'), slide.url)}</div>
       </div>`).join('')}</div>
       <button class="rl-slide-arrow rl-slide-arrow--prev" type="button" data-slide-prev aria-label="Previous slide">${icon('left')}</button>
       <button class="rl-slide-arrow rl-slide-arrow--next" type="button" data-slide-next aria-label="Next slide">${icon('right')}</button>
@@ -162,65 +468,72 @@ const RAHMAN_LANDING_DATA = {
   }
   const featuredContent = (item) => `<div class="rl-feature-thumbnails">${item.thumbnails.map((image, i) => media(image, `${item.title} detail ${i + 1}`, i === 2 ? 'picture' : 'bag')).join('')}</div><p class="rl-feature-description">${escape(item.description)}</p>${button('Shop Collection', item.url, true)}`;
 
-  function render() {
+  function headerLogo(data) {
+    const image = data.logoImage;
+    const source = safeUrl(image?.src, '');
+    if (!source) return `<span class="rl-logo-placeholder" aria-hidden="true">${illustration('picture')}<span>LOGO</span></span>`;
+    return `<img class="rl-logo-image" src="${escape(source)}"${image.srcset ? ` srcset="${escape(image.srcset)}"` : ''} sizes="${data.logoWidth}px" width="${Number(image.width) || 440}" height="${Number(image.height) || 120}" alt="${escape(image.alt || data.logo)}" loading="eager" decoding="async">`;
+  }
+
+  function render(data, newsletterMarkup) {
     const firstCollection = data.featuredCollections[0];
     const firstTestimonial = data.testimonials[0];
     const nav = (label) => `<nav aria-label="${label}">${data.navigation.map((item) => `<a href="${escape(item.url)}">${escape(item.title)}</a>`).join('')}</nav>`;
-    const brandGroup = (duplicate) => `<div class="rl-marquee-group"${duplicate ? ' aria-hidden="true"' : ''}>${data.brands.map((name) => `<span>${escape(name)}</span><span class="rl-brand-logo">LOGO</span>`).join('')}</div>`;
+    const brandGroup = (duplicate) => `<div class="rl-marquee-group"${duplicate ? ' aria-hidden="true"' : ''}>${data.brands.map((name) => `<span>${escape(name)}</span><span class="rl-brand-logo">RAHMAN</span>`).join('')}</div>`;
+    const policies = data.legalLinks.filter((item) => item.url !== data.routes.contact);
+    const legalMarkup = `${policies.length ? `By subscribing you agree to our ${policies.map((item) => `<a href="${escape(item.url)}">${escape(item.title)}</a>`).join(' and ')}.` : ''}${policies.length < 2 ? ` <a href="${escape(data.routes.contact)}">Contact us</a> with any questions.` : ''}`;
     return `
       <a class="rl-skip" href="#rl-main">Skip to content</a>
-      <div class="rl-announcement" data-section="announcement" role="region" aria-label="Store announcement">${nav('Announcement links')}<p>${escape(data.announcement)}</p></div>
+      <div class="rl-announcement" data-section="announcement" role="region" aria-label="Store announcement"><p>${escape(data.announcement)}</p></div>
       <header class="rl-header" data-section="header">
         <div class="rl-header-row rl-container">
           <button type="button" class="rl-menu-button rl-icon-button" data-open-drawer aria-label="Open menu" aria-controls="rl-menu-drawer">${icon('menu')}</button>
-          <a class="rl-logo" href="#" aria-label="Rahman Textiles home">${escape(data.logo)}</a>
-          <form class="rl-search" role="search"><label class="rl-sr-only" for="rl-search-input">Search products</label><input id="rl-search-input" type="search" name="q" placeholder="What are you looking for?" autocomplete="off"><button type="submit" aria-label="Search">${icon('search')}</button></form>
-          <div class="rl-header-actions"><a class="rl-icon-button rl-account" href="#" aria-label="Account">${icon('person')}<span>Sign In / Register</span></a><a class="rl-icon-button rl-cart" href="#" aria-label="Cart">${icon('bag')}</a></div>
+          <a class="rl-logo" href="${escape(data.routes.home)}" aria-label="Rahman Textiles home" style="--rl-logo-width:${data.logoWidth}px">${headerLogo(data)}</a>
+          <form class="rl-search" role="search" action="${escape(data.routes.search)}" method="get"><label class="rl-sr-only" for="rl-search-input">Search products</label><input type="hidden" name="type" value="product"><input id="rl-search-input" type="search" name="q" placeholder="What are you looking for?" autocomplete="off" required><button type="submit" aria-label="Search">${icon('search')}</button></form>
+          <div class="rl-header-actions"><a class="rl-icon-button rl-account" href="${escape(data.routes.account)}" aria-label="Account">${icon('person')}<span>Sign In / Register</span></a><a class="rl-icon-button rl-cart" href="${escape(data.routes.cart)}" aria-label="Cart${data.cartCount ? `, ${data.cartCount} items` : ''}">${icon('bag')}${data.cartCount ? `<span class="rl-cart-count">${data.cartCount}</span>` : ''}</a></div>
         </div>
         <div class="rl-header-nav rl-container">${nav('Primary')}</div>
       </header>
       <main id="rl-main" tabindex="-1">
         <section class="rl-category-carousel rl-container" data-section="category-carousel" data-carousel aria-label="Browse categories">
           <button class="rl-arrow rl-category-prev" type="button" data-prev aria-label="Previous categories" disabled>${icon('left')}</button>
-          <div class="rl-track rl-category-track" tabindex="0" aria-label="Categories">${data.categories.map((item) => `<a class="rl-category" href="${escape(item.url)}">${media(item.image, item.title, 'scene')}<span>${escape(item.title)}</span></a>`).join('')}</div>
+          <div class="rl-track rl-category-track" tabindex="0" aria-label="Categories">${data.categories.map((item) => `<a class="rl-category" href="${escape(item.url)}">${media(item.image, '', 'scene')}<span>${escape(item.title)}</span></a>`).join('')}</div>
           <button class="rl-arrow rl-category-next" type="button" data-next aria-label="Next categories">${icon('right')}</button>
         </section>
         <section class="rl-hero-section rl-container" data-section="hero">${slidesMarkup(data.heroSlides, 'hero', true)}</section>
         <section class="rl-section rl-container rl-arrivals" data-section="new-arrivals" data-carousel aria-labelledby="rl-arrivals-heading">
-          <div class="rl-heading-row"><div><h2 id="rl-arrivals-heading">New Arrivals</h2><p class="rl-subtitle">Traditional divides between personal and professional space.</p></div><div class="rl-tabs" role="tablist" aria-label="Product selection"><button type="button" id="rl-new-tab" role="tab" data-products="newArrivals" aria-selected="true" aria-controls="rl-arrival-products">New Arrivals</button><button type="button" id="rl-hot-tab" role="tab" data-products="hotItems" aria-selected="false" aria-controls="rl-arrival-products" tabindex="-1">Hot Items</button></div></div>
-          <div class="rl-track rl-product-track" id="rl-arrival-products" role="tabpanel" aria-labelledby="rl-new-tab" tabindex="0">${promoCard()}${data.newArrivals.map((item) => product(item)).join('')}</div>${arrows('new arrivals')}
+          <div class="rl-heading-row"><div><h2 id="rl-arrivals-heading">New Arrivals</h2><p class="rl-subtitle">Explore clothing and fabrics for every occasion.</p></div><div class="rl-tabs" role="tablist" aria-label="Product selection"><button type="button" id="rl-new-tab" role="tab" data-products="newArrivals" aria-selected="true" aria-controls="rl-arrival-products">New Arrivals</button><button type="button" id="rl-hot-tab" role="tab" data-products="hotItems" aria-selected="false" aria-controls="rl-arrival-products" tabindex="-1">Hot Items</button></div></div>
+          <div class="rl-track rl-product-track" id="rl-arrival-products" role="tabpanel" aria-labelledby="rl-new-tab" tabindex="0">${promoCard(data.arrivalsPromo)}${productsMarkup(data.newArrivals, data.routes.catalog)}</div>${arrows('new arrivals')}
         </section>
         <section class="rl-section rl-container rl-promo-banners" data-section="promo-banners" aria-label="Design collections">
-          ${data.promoBanners.map((item) => `<article class="rl-promo-banner">${media(item.image, item.title, 'picture', 'rl-banner-background')}<div class="rl-banner-copy"><p class="rl-eyebrow">${escape(item.eyebrow)}</p><h2>${escape(item.title)}</h2></div><a class="rl-mini-product" href="${escape(item.product.url)}">${media(item.product.image, item.product.title, 'picture')}<span><strong>${escape(item.product.title)}</strong><span>${escape(item.product.price)}</span></span></a></article>`).join('')}
+          ${data.promoBanners.map((item) => `<a class="rl-promo-banner" href="${escape(item.url)}">${imageMedia(item.artwork || item.image, '', 'picture', 'rl-banner-background', { blank: true, sizes: '(max-width: 767px) 69vw, 25vw' })}<div class="rl-banner-copy"><p class="rl-eyebrow">${escape(item.eyebrow)}</p><h2>${escape(item.title)}</h2></div></a>`).join('')}
         </section>
         <section class="rl-section rl-container" data-section="category-grid" aria-labelledby="rl-categories-heading">
-          <div class="rl-heading-row"><h2 id="rl-categories-heading">Shop By Categories</h2><a class="rl-shop-all" href="#">Shop All Products ${icon('right')}</a></div>
-          <div class="rl-category-grid">${data.categoryGrid.map((item) => `<a class="rl-category" href="${escape(item.url)}">${media(item.image, item.title, 'scene')}<span>${escape(item.title)}</span></a>`).join('')}</div>
+          <div class="rl-heading-row"><h2 id="rl-categories-heading">Shop By Categories</h2><a class="rl-shop-all" href="${escape(data.routes.catalog)}">Shop All Products ${icon('right')}</a></div>
+          <div class="rl-category-grid" data-count="${data.categoryGrid.length}">${data.categoryGrid.map((item) => `<a class="rl-category" href="${escape(item.url)}">${media(item.image, '', 'scene')}<span>${escape(item.title)}</span></a>`).join('')}</div>
         </section>
         <section class="rl-section rl-container rl-featured" data-section="featured-collections" aria-labelledby="rl-featured-heading">
-          <div class="rl-feature-layout"><div class="rl-feature-copy"><h2 class="rl-eyebrow" id="rl-featured-heading">Featured Collections</h2><div class="rl-feature-tabs" role="tablist" aria-label="Featured collections" aria-orientation="vertical">${data.featuredCollections.map((item, index) => `<button id="rl-feature-tab-${index}" type="button" role="tab" data-feature="${index}" aria-selected="${index === 0}" aria-controls="rl-feature-panel"${index ? ' tabindex="-1"' : ''}>${escape(item.title)}</button>`).join('')}</div><div data-feature-copy>${featuredContent(firstCollection)}</div></div><div id="rl-feature-panel" role="tabpanel" aria-labelledby="rl-feature-tab-0" tabindex="0">${media(firstCollection.image, firstCollection.title, 'bag', 'rl-feature-picture')}</div></div>
-          <div class="rl-feature-products rl-track" data-feature-products tabindex="0" aria-label="Featured collection products">${firstCollection.products.map((item) => product(item)).join('')}</div>
+          <div class="rl-feature-layout"><div class="rl-feature-copy"><h2 class="rl-eyebrow" id="rl-featured-heading">Featured Collections</h2><div class="rl-feature-tabs" role="tablist" aria-label="Featured collections" aria-orientation="vertical">${data.featuredCollections.map((item, index) => `<button id="rl-feature-tab-${index}" type="button" role="tab" data-feature="${index}" aria-selected="${index === 0}" aria-controls="rl-feature-panel"${index ? ' tabindex="-1"' : ''}>${escape(item.title)}</button>`).join('')}</div><div data-feature-copy>${featuredContent(firstCollection)}</div></div><div id="rl-feature-panel" role="tabpanel" aria-labelledby="rl-feature-tab-0" tabindex="0">${imageMedia(firstCollection.artwork || firstCollection.image, firstCollection.title, 'bag', 'rl-feature-picture', { sizes: '(max-width: 767px) 100vw, 50vw' })}</div></div>
         </section>
         <section class="rl-section rl-favorites" data-section="testimonials" aria-labelledby="rl-favorite-heading">
-          <div class="rl-favorite-picture">${illustration('scene', 'rl-favorite-scene')}<div data-favorite-product>${product(firstTestimonial.product)}</div></div>
-          <div class="rl-testimonial-panel"><h2 id="rl-favorite-heading">Our Favorite Products</h2><div data-testimonial-copy aria-live="polite" aria-atomic="true"><blockquote>“${escape(firstTestimonial.quote)}”</blockquote><p class="rl-reviewer">${escape(firstTestimonial.name)}</p><p class="rl-reviewer-location">${escape(firstTestimonial.location)}</p></div><div class="rl-testimonial-controls"><button type="button" class="rl-icon-button" data-testimonial-prev aria-label="Previous testimonial" disabled>${icon('left')}</button><span data-testimonial-counter>1 / 3</span><button type="button" class="rl-icon-button" data-testimonial-next aria-label="Next testimonial">${icon('right')}</button></div></div>
+          <div class="rl-favorite-picture">${data.favoritesBackground ? imageMedia(data.favoritesBackground, '', 'scene', 'rl-favorite-background', { sizes: '(max-width: 767px) 100vw, 50vw' }) : illustration('scene', 'rl-favorite-scene')}<div data-favorite-product>${product(firstTestimonial.product, '', data.routes.catalog)}</div></div>
+          <div class="rl-testimonial-panel"><h2 id="rl-favorite-heading">Discover Rahman Textiles</h2><div data-testimonial-copy aria-live="polite" aria-atomic="true"><blockquote>“${escape(firstTestimonial.quote)}”</blockquote><p class="rl-reviewer">${escape(firstTestimonial.name)}</p><p class="rl-reviewer-location">${escape(firstTestimonial.location)}</p></div><div class="rl-testimonial-controls"><button type="button" class="rl-icon-button" data-testimonial-prev aria-label="Previous testimonial" disabled>${icon('left')}</button><span data-testimonial-counter>1 / 3</span><button type="button" class="rl-icon-button" data-testimonial-next aria-label="Next testimonial">${icon('right')}</button></div></div>
         </section>
-        <section class="rl-section rl-check-row" data-section="check-pills" aria-label="Shop by style"><div class="rl-track" tabindex="0" aria-label="Styles">${[...data.checkPills, ...data.checkPills].map((name, index) => `<button type="button" class="rl-check-pill" aria-pressed="false" data-pill="${index % data.checkPills.length}">${icon('check')}${escape(name)}</button>`).join('')}</div></section>
-        <section class="rl-section rl-container" data-section="offers" data-carousel aria-labelledby="rl-offers-heading"><div class="rl-heading-row"><div><h2 id="rl-offers-heading">Shop Our Offers</h2><p class="rl-subtitle">Traditional divides between personal and professional space.</p></div><a class="rl-shop-all" href="#">Shop All Products ${icon('right')}</a></div><div class="rl-track rl-product-track" tabindex="0" aria-label="Offer products">${data.offers.map((item) => product(item)).join('')}</div>${arrows('offer products')}</section>
-        <section class="rl-section rl-container rl-split-promo" data-section="split-promo" aria-label="Special collections">${slidesMarkup(data.splitSlides, 'split')}<div class="rl-offer-tiles">${data.offerTiles.map((item) => `<a href="${escape(item.url)}" class="rl-offer-tile">${media(item.image, item.title, 'picture')}<div><h3>${escape(item.title)}</h3><p>${escape(item.subtitle)}</p></div></a>`).join('')}</div></section>
-        <section class="rl-section rl-marquee" data-section="brand-marquee" aria-label="Lounge Chairs, Bow Chairs, Cross Chair"><div class="rl-marquee-track">${brandGroup(false)}${brandGroup(true)}${brandGroup(true)}${brandGroup(true)}</div></section>
-        <section class="rl-approach rl-container" data-section="approach" aria-labelledby="rl-approach-heading"><h2 id="rl-approach-heading">This approach resulted in the<br class="rl-desktop-break"> beautiful structure</h2><div class="rl-features">${data.features.map((name) => `<span>${icon('check')}${escape(name)}</span>`).join('')}</div></section>
-        <section class="rl-instagram" data-section="instagram" aria-labelledby="rl-instagram-heading"><h2 id="rl-instagram-heading">We’re on Gram</h2><div class="rl-track rl-instagram-track" tabindex="0" aria-label="Instagram gallery">${data.instagram.map((item) => `<a class="rl-instagram-card" href="${escape(item.url)}">${media(item.image, `Instagram post by ${item.username}`, 'picture')}<div class="rl-instagram-meta"><span class="rl-avatar">${item.avatar ? `<img src="${escape(item.avatar)}" alt="" width="36" height="36" loading="lazy">` : ''}</span><strong>${escape(item.username)}</strong>${icon('instagram')}</div></a>`).join('')}</div><a class="rl-instagram-handle" href="${escape(data.instagramHandle.url)}">${escape(data.instagramHandle.title)}</a></section>
+        <section class="rl-section rl-check-row" data-section="check-pills" aria-label="Shop by style"><div class="rl-track" tabindex="0" aria-label="Styles">${[...data.checkPills, ...data.checkPills].map((item) => `<a class="rl-check-pill" href="${escape(item.url)}">${icon('check')}${escape(item.title)}</a>`).join('')}</div></section>
+        <section class="rl-section rl-container" data-section="offers" data-carousel aria-labelledby="rl-offers-heading"><div class="rl-heading-row"><div><h2 id="rl-offers-heading">Our Collections</h2><p class="rl-subtitle">Explore clothing and fabrics for every occasion.</p></div><a class="rl-shop-all" href="${escape(data.offersUrl)}">Shop All Products ${icon('right')}</a></div><div class="rl-track rl-product-track" tabindex="0" aria-label="Offer products">${productsMarkup(data.offers, data.offersUrl)}</div>${arrows('offer products')}</section>
+        <section class="rl-section rl-container rl-split-promo" data-section="split-promo" aria-label="Special collections">${slidesMarkup(data.splitSlides, 'split')}<div class="rl-offer-tiles">${data.offerTiles.map((item) => `<a href="${escape(item.url)}" class="rl-offer-tile${item.artwork ? ' rl-has-artwork' : ''}">${imageMedia(item.artwork || item.image, '', 'picture', '', { sizes: '(max-width: 767px) 50vw, 25vw' })}<div><h3>${escape(item.title)}</h3><p>${escape(item.subtitle)}</p></div></a>`).join('')}</div></section>
+        <section class="rl-section rl-marquee" data-section="brand-marquee" aria-label="Clothing and fabric collections"><div class="rl-marquee-track">${brandGroup(false)}${brandGroup(true)}${brandGroup(true)}${brandGroup(true)}</div></section>
+        <section class="rl-approach rl-container" data-section="approach" aria-labelledby="rl-approach-heading"><h2 id="rl-approach-heading">Your Destination<br class="rl-desktop-break"> for Clothing &amp; Fabrics</h2><div class="rl-features">${data.features.map((name) => `<span>${icon('check')}${escape(name)}</span>`).join('')}</div></section>
+        <section class="rl-instagram" data-section="instagram" aria-labelledby="rl-instagram-heading"><h2 id="rl-instagram-heading">Follow Rahman Textiles</h2><div class="rl-track rl-instagram-track" tabindex="0" aria-label="Rahman Textiles Instagram posts">${data.instagram.map((item) => `<article class="rl-instagram-card"><div class="rl-instagram-embed"><blockquote class="instagram-media" data-instgrm-permalink="${escape(item.url)}" data-instgrm-version="14"><a href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">View this post on Instagram ${icon('instagram')}</a></blockquote></div><div class="rl-instagram-meta"><span class="rl-avatar">${icon('instagram')}</span><a class="rl-instagram-author" href="${escape(data.instagramHandle.url)}"><strong>@${escape(item.username)}</strong></a><a class="rl-instagram-post-link" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open this Rahman Textiles Instagram post">${icon('right')}</a></div></article>`).join('')}</div><a class="rl-instagram-handle" href="${escape(data.instagramHandle.url)}">${escape(data.instagramHandle.title)}</a></section>
       </main>
       <footer class="rl-footer">
-        <section class="rl-services rl-footer-container" data-section="footer-services" aria-label="Customer information">${data.services.map((service) => `<div class="rl-service">${icon(service.icon)}<div><h2>${escape(service.title)}</h2>${service.url ? `<a href="${escape(service.url)}">${escape(service.text)}</a>` : `<p>${escape(service.text)}</p>`}</div></div>`).join('')}</section>
-        <section class="rl-footer-main rl-footer-container" data-section="footer-newsletter" aria-label="Newsletter and links"><div class="rl-newsletter"><h2>Join Our Newsletter</h2><p>Sign up to our newsletter &amp; receive 10% off your first order.</p><form class="rl-newsletter-form"><label class="rl-sr-only" for="rl-email">Email</label><input id="rl-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" required><button class="rl-button rl-button--dark" type="submit">Sign Up</button></form><p class="rl-newsletter-status" role="status" hidden></p><p class="rl-legal">By subscribing you agree to the <a href="${escape(data.legalLinks[0].url)}">${escape(data.legalLinks[0].title)}</a> and <a href="${escape(data.legalLinks[1].url)}">${escape(data.legalLinks[1].title)}.</a></p></div>${data.footerMenus.map((menu) => `<details class="rl-footer-menu" open><summary>${escape(menu.title)}${icon('plus')}</summary><ul>${menu.links.map((link) => `<li><a href="${escape(link.url)}">${escape(link.title)}</a></li>`).join('')}</ul></details>`).join('')}</section>
+        <section class="rl-services rl-footer-container" data-section="footer-services" aria-label="Rahman Textiles contact information">${data.services.map((service) => `<div class="rl-service">${icon(service.icon)}<div><h2>${escape(service.title)}</h2>${service.links.map((link) => `<a href="${escape(link.url)}">${escape(link.text)}</a>`).join('')}</div></div>`).join('')}</section>
+        <section class="rl-footer-main rl-footer-container" data-section="footer-newsletter" aria-label="Newsletter and links"><div class="rl-newsletter"><h2>Join Our Newsletter</h2><p>Stay up to date with new arrivals, clothing collections and fabrics.</p>${newsletterMarkup}<p class="rl-legal">${legalMarkup}</p></div>${data.footerMenus.map((menu) => `<details class="rl-footer-menu" open><summary>${escape(menu.title)}${icon('plus')}</summary><ul>${menu.links.map((link) => `<li><a href="${escape(link.url)}">${escape(link.title)}</a></li>`).join('')}</ul></details>`).join('')}</section>
         <div class="rl-footer-bottom rl-footer-container" data-section="footer-bottom">© 2026 RAHMAN TEXTILES. Powered by Shopify</div>
       </footer>
-      <aside class="rl-special-offers" data-section="floating-offers" aria-label="Special offers"><button type="button" class="rl-offer-open" data-open-offers aria-controls="rl-offers-dialog">${icon('megaphone')}<span>Special Offers For You</span></button><button type="button" class="rl-offer-close" data-hide-offers aria-label="Hide special offers tab">${icon('close')}</button></aside>
+      <aside class="rl-special-offers" data-section="floating-offers" aria-label="Collection enquiries"><button type="button" class="rl-offer-open" data-open-offers aria-controls="rl-offers-dialog">${icon('megaphone')}<span>Collection Enquiries</span></button><button type="button" class="rl-offer-close" data-hide-offers aria-label="Hide collection enquiries tab">${icon('close')}</button></aside>
       <dialog class="rl-drawer" id="rl-menu-drawer" aria-labelledby="rl-drawer-heading"><div class="rl-dialog-heading"><h2 id="rl-drawer-heading">Menu</h2><button type="button" class="rl-icon-button" data-close-dialog aria-label="Close menu">${icon('close')}</button></div>${nav('Mobile navigation')}</dialog>
-      <dialog class="rl-offers-dialog" id="rl-offers-dialog" aria-labelledby="rl-dialog-heading"><div class="rl-dialog-heading"><h2 id="rl-dialog-heading">Shop Our Offers</h2><button type="button" class="rl-icon-button" data-close-dialog aria-label="Close offers">${icon('close')}</button></div><div class="rl-dialog-products">${data.offers.slice(0, 2).map((item) => product(item)).join('')}</div>${button('Shop Now', '#', true)}</dialog>
-      <p class="rl-sr-only" role="status" data-search-status></p>
+      <dialog class="rl-offers-dialog" id="rl-offers-dialog" aria-labelledby="rl-dialog-heading"><div class="rl-dialog-heading"><h2 id="rl-dialog-heading">Collection Enquiries</h2><button type="button" class="rl-icon-button" data-close-dialog aria-label="Close collection enquiries">${icon('close')}</button></div><div class="rl-dialog-products">${productsMarkup(data.offers.slice(0, 2), data.offersUrl)}</div>${button('Contact Us', data.routes.contact, true)}</dialog>
     `;
   }
 
@@ -228,7 +541,13 @@ const RAHMAN_LANDING_DATA = {
     connectedCallback() {
       if (this.initialized) return;
       this.initialized = true;
-      this.innerHTML = render();
+      const storeElement = this.querySelector('[data-rl-store]');
+      try { this.storeData = storeElement ? JSON.parse(storeElement.textContent) : this.storeData || {}; }
+      catch { this.storeData = {}; }
+      const data = connectStoreData(this.storeData);
+      const newsletterTemplate = this.querySelector('[data-rl-newsletter]');
+      this.newsletterMarkup = newsletterTemplate?.innerHTML || this.newsletterMarkup || button('Get in Touch', data.routes.contact, true);
+      this.innerHTML = render(data, this.newsletterMarkup);
       this.abort = new AbortController();
       this.cleanups = [];
       const on = (element, type, handler, options = {}) => element.addEventListener(type, handler, { ...options, signal: this.abort.signal });
@@ -236,6 +555,30 @@ const RAHMAN_LANDING_DATA = {
       const all = (selector) => [...this.querySelectorAll(selector)];
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const scrollBehavior = () => reducedMotion.matches ? 'instant' : 'smooth';
+
+      const loadInstagram = () => {
+        if (!this.isConnected) return;
+        if (window.instgrm?.Embeds?.process) { window.instgrm.Embeds.process(); return; }
+        let sdk = document.querySelector('script[data-rl-instagram-sdk]');
+        const isNew = !sdk;
+        if (!sdk) {
+          sdk = document.createElement('script');
+          sdk.src = 'https://www.instagram.com/embed.js';
+          sdk.async = true;
+          sdk.dataset.rlInstagramSdk = '';
+          sdk.referrerPolicy = 'strict-origin-when-cross-origin';
+        }
+        on(sdk, 'load', () => { if (this.isConnected) window.instgrm?.Embeds?.process?.(); }, { once: true });
+        // Public post links stay available if a browser blocks Instagram embeds.
+        if (isNew) document.head.append(sdk);
+      };
+      if ('IntersectionObserver' in window) {
+        const instagramObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) { instagramObserver.disconnect(); loadInstagram(); }
+        }, { rootMargin: '250px' });
+        instagramObserver.observe(select('.rl-instagram'));
+        this.cleanups.push(() => instagramObserver.disconnect());
+      } else loadInstagram();
 
       const header = select('.rl-header');
       const setHeader = () => header.classList.toggle('is-compact', window.scrollY > 180);
@@ -316,7 +659,7 @@ const RAHMAN_LANDING_DATA = {
         activateTab(productTabs, tab);
         const track = select('#rl-arrival-products');
         track.setAttribute('aria-labelledby', tab.id);
-        track.innerHTML = promoCard() + data[tab.dataset.products].map((item) => product(item)).join('');
+        track.innerHTML = promoCard(data.arrivalsPromo) + productsMarkup(data[tab.dataset.products], data.routes.catalog);
         track.scrollLeft = 0;
         track.closest('[data-carousel]').dispatchEvent(new Event('rl:update'));
       }));
@@ -327,8 +670,7 @@ const RAHMAN_LANDING_DATA = {
         select('[data-feature-copy]').innerHTML = featuredContent(item);
         const panel = select('#rl-feature-panel');
         panel.setAttribute('aria-labelledby', tab.id);
-        panel.innerHTML = media(item.image, item.title, 'bag', 'rl-feature-picture');
-        select('[data-feature-products]').innerHTML = item.products.map((entry) => product(entry)).join('');
+        panel.innerHTML = imageMedia(item.artwork || item.image, item.title, 'bag', 'rl-feature-picture', { sizes: '(max-width: 767px) 100vw, 50vw' });
       }));
       [productTabs, featureTabs].forEach((tabs) => tabs.forEach((tab, index) => on(tab, 'keydown', (event) => {
         if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
@@ -382,7 +724,7 @@ const RAHMAN_LANDING_DATA = {
         testimonialIndex = Math.max(0, Math.min(data.testimonials.length - 1, index));
         const item = data.testimonials[testimonialIndex];
         select('[data-testimonial-copy]').innerHTML = `<blockquote>“${escape(item.quote)}”</blockquote><p class="rl-reviewer">${escape(item.name)}</p><p class="rl-reviewer-location">${escape(item.location)}</p>`;
-        select('[data-favorite-product]').innerHTML = product(item.product);
+        select('[data-favorite-product]').innerHTML = product(item.product, '', data.routes.catalog);
         select('[data-testimonial-counter]').textContent = `${testimonialIndex + 1} / ${data.testimonials.length}`;
         select('[data-testimonial-prev]').disabled = testimonialIndex === 0;
         select('[data-testimonial-next]').disabled = testimonialIndex === data.testimonials.length - 1;
@@ -395,7 +737,6 @@ const RAHMAN_LANDING_DATA = {
         if (testimonialPointer !== undefined && Math.abs(event.clientX - testimonialPointer) > 50) setTestimonial(testimonialIndex + (event.clientX < testimonialPointer ? 1 : -1));
         testimonialPointer = undefined;
       });
-      all('[data-pill]').forEach((pill) => on(pill, 'click', () => all('[data-pill]').forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.pill === pill.dataset.pill)))));
 
       const drawer = select('#rl-menu-drawer');
       const offers = select('#rl-offers-dialog');
@@ -415,16 +756,6 @@ const RAHMAN_LANDING_DATA = {
       on(mobile, 'change', setFooter);
       setFooter();
       all('.rl-footer-menu summary').forEach((summary) => on(summary, 'click', (event) => { if (!mobile.matches) event.preventDefault(); }));
-      on(select('.rl-newsletter-form'), 'submit', (event) => {
-        event.preventDefault();
-        const status = select('.rl-newsletter-status');
-        status.textContent = 'Newsletter signup is coming soon.';
-        status.hidden = false;
-      });
-      on(select('.rl-search'), 'submit', (event) => {
-        event.preventDefault();
-        select('[data-search-status]').textContent = 'Product search is coming soon.';
-      });
     }
     disconnectedCallback() {
       this.abort?.abort();
