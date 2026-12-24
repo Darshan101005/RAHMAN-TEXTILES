@@ -1,0 +1,29 @@
+<rahman-site-footer class="rt-site-footer">
+  <footer aria-label="Rahman Textiles footer">
+    <section class="rt-site-footer-main rt-site-container" data-section="footer-newsletter" aria-label="Newsletter and links">
+      <div class="rt-site-newsletter">
+        <h2>Newsletter</h2>
+        {% form 'customer', id: 'RahmanFooterNewsletter', class: 'rt-site-newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="rt-shell-sr" for="rt-footer-email">Email</label>
+          <input id="rt-footer-email" type="email" name="contact[email]" placeholder="Your email" autocomplete="email" autocapitalize="off" spellcheck="false" required {% if form.errors %}aria-invalid="true" aria-describedby="rt-footer-error"{% endif %}>
+          <button type="submit">Subscribe</button>
+          {% if form.errors %}<div class="rt-site-newsletter-status" id="rt-footer-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+          {% if form.posted_successfully? %}<p class="rt-site-newsletter-status" role="status" tabindex="-1">Thanks for subscribing.</p>{% endif %}
+        {% endform %}
+        {% render 'rahman-brand', mode: 'footer_socials' %}
+      </div>
+      {% render 'rahman-footer-links' %}
+      {% assign footer_logo_width = settings.rahman_footer_logo_width | default: 160 %}
+      <a class="rt-footer-logo" href="{{ routes.root_url }}" aria-label="Rahman Textiles home" style="--rt-footer-logo-width:{{ footer_logo_width }}px">
+        {% if settings.rahman_footer_logo != blank %}
+          {% assign footer_logo_height = footer_logo_width | divided_by: settings.rahman_footer_logo.aspect_ratio %}
+          {{ settings.rahman_footer_logo | image_url: width: 600 | image_tag: widths: '160,240,360,480,600', sizes: '(max-width: 767px) 140px, 200px', loading: 'lazy', width: footer_logo_width, height: footer_logo_height, alt: 'Rahman Textiles' }}
+        {% else %}
+          <svg class="rt-footer-logo-placeholder" viewBox="0 0 200 90" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="1" y="1" width="198" height="88" rx="6" stroke-dasharray="4 4"/><rect x="76" y="25" width="48" height="36" rx="3"/><circle cx="89" cy="36" r="4"/><path d="m77 55 13-12 9 8 8-9 16 15"/></svg>
+        {% endif %}
+      </a>
+    </section>
+    <div class="rt-site-footer-bottom rt-site-container" data-section="footer-bottom">© {{ 'now' | date: '%Y' }} Rahman Textiles. All rights reserved.</div>
+  </footer>
+</rahman-site-footer>

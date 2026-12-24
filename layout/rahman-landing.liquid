@@ -3,13 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11100e">
+    <meta name="theme-color" content="#7b203f">
     <link rel="canonical" href="{{ canonical_url }}">
     <title>{{ page_title | escape }}{% unless page_title contains shop.name %} — {{ shop.name | escape }}{% endunless %}</title>
     {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
     {{ content_for_header }}
     {{ 'rahman-landing.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'rahman-landing.js' | asset_url }}" defer></script>
+    {% render 'rahman-commerce' %}
+    {% render 'rahman-shell-assets' %}
   </head>
   <body class="rl-body">
     {{ content_for_layout }}

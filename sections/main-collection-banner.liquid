@@ -9,17 +9,22 @@
   }
 {%- endstyle -%}
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+<div class="rt-collection-banner page-width">
+<nav class="rt-breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ routes.collections_url }}">Collections</a><span aria-hidden="true">/</span><span aria-current="page">{% if collection.handle == 'all' %}All products{% else %}{{ collection.title | escape }}{% endif %}</span></nav>
+<div class="collection-hero rt-collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="collection-hero__inner {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     <div class="collection-hero__text-wrapper">
+      <p class="rt-eyebrow">THE RAHMAN EDIT</p>
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {{- collection.title | escape -}}
+        {%- if collection.handle == 'all' -%}All Clothing &amp; Fabrics{%- else -%}{{- collection.title | escape -}}{%- endif -%}
       </h1>
 
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
       {%- endif -%}
+      {%- if collection.description == blank -%}<p class="rt-hero-description">Explore sarees, dress materials, fabrics and everyday clothing from Rahman Textiles.</p>{%- endif -%}
+      <a class="rt-text-link rt-text-link--light" href="{{ routes.collections_url }}">Explore collections <span aria-hidden="true">↗</span></a>
     </div>
 
     {%- if section.settings.show_collection_image and collection.image -%}
@@ -44,6 +49,8 @@
     {%- endif -%}
   </div>
 </div>
+</div>
+{%- if collection.handle == 'all' -%}{% render 'rahman-category-navigation' %}{%- endif -%}
 
 {% schema %}
 {

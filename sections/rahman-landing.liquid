@@ -109,6 +109,8 @@
       "contactSource": "confirmed-rahman-brand"
     }
   </script>
+  <template data-rl-footer>{% render 'rahman-footer' %}</template>
+  <template data-rl-announcement>{% render 'rahman-announcement' %}</template>
   <template data-rl-newsletter>
     {% form 'customer', id: 'RlNewsletterForm', class: 'rl-newsletter-form' %}
       <input type="hidden" name="contact[tags]" value="newsletter">

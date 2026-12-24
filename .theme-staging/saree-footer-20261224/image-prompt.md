@@ -1,0 +1,7 @@
+Built-in image generation tool; reference-guided generation, not CLI/API fallback.
+
+Selected project asset: `assets/rahman-footer-saree.png` (2172 × 724). This is new decorative artwork; existing product photos, uploaded logos and saved image selections are unchanged.
+
+Final prompt:
+
+Create a production website decorative background asset inspired closely by the FIRST of the three most recent attached reference images, the wide Rahman Textiles footer. Ignore the other two reference images (contact/map screenshots). Output only the fabric artwork with NO text, NO logos, NO UI, NO buttons, NO borders around the image. Photorealistic deep dark burgundy / wine red silk saree cloth, with fine visible diagonal silk weave and subtle glossy folds. Match the reference's dark maroon #50051f to #6b1230, and its ornate antique-gold woven zari border entering diagonally from the bottom edge near the right side and running to the upper-right edge, with delicate repeating floral/paisley and geometric motifs. Keep the left 70 percent mostly smooth dark burgundy silk with very subtle texture so white/gold website text will be legible. The zari border should occupy only the far-right 25 percent, strongly diagonally folded and convincingly woven, as in the reference. Wide landscape composition around 3:1, high resolution 3072x1024 if possible. Soft studio lighting with no harsh hotspots; a luxurious real Indian saree fabric surface, no people and no other objects. The asset will be used behind live HTML footer text, so do not render any writing.

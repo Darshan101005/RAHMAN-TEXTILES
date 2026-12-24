@@ -1,0 +1,9 @@
+<rahman-bag-actions class="rt-bag-actions">
+  <a class="rt-bag-continue" href="{{ routes.all_products_collection_url }}"><span aria-hidden="true">←</span> Continue Shopping</a>
+  <form class="rt-bag-coupon" action="{{ routes.cart_url }}" method="post">
+    <label for="rt-bag-coupon">Have a coupon?</label>
+    <input id="rt-bag-coupon" type="text" name="discount" placeholder="Enter coupon code" autocomplete="off" required aria-describedby="rt-bag-coupon-status">
+    <button type="submit">Apply</button>
+    <p id="rt-bag-coupon-status" role="status" aria-live="polite"></p>
+  </form>
+</rahman-bag-actions>

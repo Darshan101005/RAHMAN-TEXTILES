@@ -1,10 +1,16 @@
+{%- liquid
+  assign rahman_service = false
+  if request.page_type == 'cart' or template.suffix == 'wishlist' or page.handle == 'contact'
+    assign rahman_service = true
+  endif
+-%}
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    <meta name="theme-color" content="{% if request.page_type == 'collection' or request.page_type == 'list-collections' or rahman_service %}#7b203f{% endif %}">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
@@ -16,7 +22,7 @@
     {%- endunless -%}
 
     <title>
-      {{ page_title }}
+      {% if template.suffix == 'wishlist' %}Your wishlist{% elsif request.page_type == 'cart' %}Your Bag{% else %}{{ page_title }}{% endif %}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
@@ -319,9 +325,17 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {% if request.page_type == 'collection' or request.page_type == 'list-collections' or rahman_service %}
+      {{ 'rahman-collections.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'rahman-collections.js' | asset_url }}" defer="defer"></script>
+    {% endif %}
+    {% render 'rahman-commerce' %}
+    {% render 'rahman-shell-assets' %}
+    {% if request.page_type == 'cart' %}{{ 'rahman-bag.css' | asset_url | stylesheet_tag }}<script src="{{ 'rahman-bag.js' | asset_url }}" defer="defer"></script>{% endif %}
+    {% if template.suffix == 'wishlist' %}<meta name="robots" content="noindex,follow">{% endif %}
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if request.page_type == 'cart' %} rt-bag-page{% endif %}{% if rahman_service %} rt-service{% endif %}{% if page.handle == 'contact' %} rt-contact-page{% endif %}{% if request.page_type == 'collection' or request.page_type == 'list-collections' or rahman_service %} rt-catalog{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -339,7 +353,13 @@
       tabindex="-1"
       data-template="{{ template.name }}"
     >
-      {{ content_for_layout }}
+      {% if request.page_type == 'cart' %}
+        <rahman-bag class="rt-bag-page-inner page-width">
+          {% render 'rahman-bag-heading' %}
+          <div class="rt-bag-layout">{{ content_for_layout }}</div>
+          {% render 'rahman-bag-extras' %}
+        </rahman-bag>
+      {% else %}{{ content_for_layout }}{% endif %}
     </main>
 
     {% sections 'footer-group' %}

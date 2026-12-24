@@ -30,15 +30,10 @@
   view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
 >
   <div class="page-width">
-    <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
-        {{- 'general.continue_shopping' | t -}}
-      </a>
-    </div>
-
     <div class="cart__warnings">
-      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
+      <h2 class="cart__empty-text">Your bag is empty</h2>
+      <p class="rt-cart-empty-note">Your next favourite is waiting. Browse our collection or revisit your wishlist.</p>
+      <a class="rt-text-link" href="{{ routes.search_url }}?view=wishlist">Open wishlist ↗</a>
       <a href="{{ routes.all_products_collection_url }}" class="button">
         {{ 'general.continue_shopping' | t }}
       </a>
@@ -185,6 +180,11 @@
                           </li>
                         {%- endfor -%}
                       </ul>
+                      <div class="rt-bag-line-actions">
+                        {% render 'rahman-save-cart', item: item %}
+                        {%- assign bag_can_remove = item.instructions.can_remove | default: true, allow_false: true -%}
+                        {% if bag_can_remove %}<cart-remove-button data-index="{{ item.index | plus: 1 }}"><a href="{{ item.url_to_remove }}" aria-label="Remove {{ item.product.title | escape }} from your bag"><span aria-hidden="true">×</span> Remove</a></cart-remove-button>{% endif %}
+                      </div>
                     </td>
 
                     <td class="cart-item__totals right medium-hide large-up-hide">
@@ -229,6 +229,7 @@
                         assign has_vol_pricing = true
                       endif
                     -%}
+                    <td class="rt-bag-unit-price"><span class="visually-hidden">Unit price</span>{% if item.original_price != item.final_price %}<s>{{ item.original_price | money }}</s>{% endif %}<span>{{ item.final_price | money }}</span></td>
                     <td class="cart-item__quantity{% if has_qty_rules or has_vol_pricing %} cart-item__quantity--info{% endif %}">
                       <quantity-popover>
                         <div class="cart-item__quantity-wrapper quantity-popover-wrapper">
@@ -465,6 +466,7 @@
     </form>
   </div>
 </cart-items>
+{% render 'rahman-bag-actions' %}
 
 {% schema %}
 {

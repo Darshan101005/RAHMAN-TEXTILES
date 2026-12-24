@@ -1,0 +1,13 @@
+[
+  "assets/icon-cart-empty.svg",
+  "assets/icon-cart.svg",
+  "assets/rahman-landing.js",
+  "layout/rahman-landing.liquid",
+  "layout/theme.liquid",
+  "sections/contact-form.liquid",
+  "sections/header.liquid",
+  "sections/main-cart-items.liquid",
+  "sections/main-page.liquid",
+  "snippets/card-product.liquid",
+  "snippets/cart-drawer.liquid"
+]

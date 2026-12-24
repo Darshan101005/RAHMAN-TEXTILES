@@ -5,8 +5,10 @@ This repository is for the **Rahman Textiles** Shopify theme. Do not reuse ZIAK 
 ## Confirmed brand and contact details
 
 - Business: **Rahman Textiles — Clothing & Fabrics**, Kallakurichi. The business sells wholesale, but the owner prefers clothing-focused storefront copy without repeated "wholesale" headings or labels.
-- Address: **No. 5, Opposite Jumma Masjid, Durugam Road, Kallakurichi**. Display with proper capitalization and readable lines: "No. 5, Opposite Jumma Masjid," / "Durugam Road," / "Kallakurichi." Do not use the owner's unformatted lowercase text.
+- Address (updated by the owner on 2026-12-24): **Rahman Textiles, No. 5, Durugam Road, Opposite Jumma Mosque, Kottaimedu, Kallakurichi, Tamil Nadu 606202**. Display in readable lines: "Rahman Textiles" / "No. 5, Durugam Road," / "Opposite Jumma Mosque, Kottaimedu," / "Kallakurichi, Tamil Nadu 606202." The contact page embeds a map for this confirmed address.
 - Phone: **+91 9566418243** (`tel:+919566418243`). The owner confirmed that the repeated number was a mistake; keep this single contact number.
+- Footer social link: **WhatsApp**, linking to **https://wa.me/919566418243**, alongside the confirmed Instagram link. Keep the single confirmed number. Header badges are hidden at zero; show a compact corner count only after items are added. Header menu labels use **Collection** and **Help** for the existing catalog and contact destinations. The owner corrected their left/right request: account, wishlist and cart icons belong on the **right**, with equal spacing.
+- Confirmed Google Maps business marker: **CID 3211020032117378424** (`https://www.google.com/maps?cid=3211020032117378424`). Its public listing matches the confirmed address and phone. The contact card belongs on the **left** of the enquiry form. Within its store area, show only a left-aligned **Visit Our Store** caption and a compact marker map aligned with the other contact details; omit the written street address and any additional "Find Our Store" map header. Keep the canonical address in the brand source for links/data and future requested uses.
 - Primary contact email: **rahmantextiles27@gmail.com**.
 - Additional contact/support email: **harismb208@gmail.com**.
 - Instagram: **https://www.instagram.com/rahman.textiles_/** (`@rahman.textiles_`). The supplied QR tracking parameters are not needed for the profile destination.
@@ -31,6 +33,10 @@ This repository is for the **Rahman Textiles** Shopify theme. Do not reuse ZIAK 
 
 ## Design and behavior
 
+- The client requested deep burgundy from their reference: approximately **#7B203F**, complemented by ivory, muted gold, blush and near-black. Keep the existing section order. Landing-page animations must honor reduced-motion preferences, preserve image proportions and native scrolling, and clean up observers/animations on Theme Editor reloads.
+- The burgundy finish should look glossy with soft reflections. Keep the uploaded header logo free of a coloured background box or padding. Preserve the hero's Pause effects control for the stronger decorative animations.
+- The shared footer uses compact sans-serif text, newsletter, WhatsApp/Instagram links, three neatly spaced menu columns and a centered all-rights-reserved line. The owner rejected the oversized wordmark and lettering. Use the global **Theme settings → Rahman footer → Footer logo** picker for the image above the newsletter at the left; show a simple placeholder until the owner selects it. Keep generous top/bottom footer spacing while retaining the compact text sizes. The saree background remains `assets/rahman-footer-saree.png`; existing uploaded logos and product images remain untouched.
+- Hide the viewport scrollbar on storefront pages while preserving native wheel, touch and keyboard scrolling. Do not disable page overflow or hide component scrolling as a substitute.
 - Match supplied designs carefully: fonts, spacing, alignment, image proportions, icons, and responsive layouts. Avoid cropped, stretched, overlapping, or off-centre images.
 - Verify that links and buttons use the intended destinations. Use only confirmed Rahman Textiles contact details; ask when essential details are missing.
 

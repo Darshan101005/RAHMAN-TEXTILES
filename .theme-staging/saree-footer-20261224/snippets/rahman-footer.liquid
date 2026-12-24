@@ -1,0 +1,21 @@
+<rahman-site-footer class="rt-site-footer">
+  <footer aria-label="Rahman Textiles footer">
+    {% render 'rahman-brand', mode: 'footer_services' %}
+    <section class="rt-site-footer-main rt-site-container" data-section="footer-newsletter" aria-label="Newsletter and links">
+      <div class="rt-site-newsletter">
+        <h2>Join Our Newsletter</h2><p>Stay up to date with new arrivals, clothing collections and fabrics.</p>
+        {% form 'customer', id: 'RahmanFooterNewsletter', class: 'rt-site-newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="rt-shell-sr" for="rt-footer-email">Email</label>
+          <input id="rt-footer-email" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" autocapitalize="off" spellcheck="false" required {% if form.errors %}aria-invalid="true" aria-describedby="rt-footer-error"{% endif %}>
+          <button type="submit">Sign Up</button>
+          {% if form.errors %}<div class="rt-site-newsletter-status" id="rt-footer-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+          {% if form.posted_successfully? %}<p class="rt-site-newsletter-status" role="status" tabindex="-1">Thanks for subscribing.</p>{% endif %}
+        {% endform %}
+        <p class="rt-site-legal">By subscribing you agree to our {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>.{% else %}privacy policy.{% endif %} {% if pages['contact'] != blank %}<a href="{{ pages['contact'].url }}">Contact us</a> with any questions.{% endif %}</p>
+      </div>
+      {% render 'rahman-footer-links' %}
+    </section>
+    <div class="rt-site-footer-bottom rt-site-container" data-section="footer-bottom">© {{ 'now' | date: '%Y' }} RAHMAN TEXTILES. Powered by Shopify</div>
+  </footer>
+</rahman-site-footer>

@@ -1,0 +1,31 @@
+<div class="rt-bag-extras">
+  <div class="rt-bag-service-strip" aria-label="Shopping with Rahman Textiles">
+    <a href="{{ routes.search_url }}?view=wishlist">{% render 'rahman-heart' %}<span>Save Your Favourites</span></a>
+    <span>{% render 'rahman-shell-icon', name: 'shield' %}<span>Secure Checkout</span></span>
+    <span>{% render 'rahman-shell-icon', name: 'truck' %}<span>Orders Across States</span></span>
+    <a href="{{ pages['contact'].url | default: '/pages/contact' }}">{% render 'rahman-shell-icon', name: 'headset' %}<span>Customer Support</span></a>
+  </div>
+  <rahman-bag-recommendations class="rt-bag-recommendations" data-product-id="{{ cart.items.first.product_id }}" data-cart-products="{% for item in cart.items %}{{ item.product_id }}{% unless forloop.last %},{% endunless %}{% endfor %}">
+    <div class="rt-bag-recommendation-heading"><h2>You May<br>Also Like</h2><span aria-hidden="true"></span><p>Find your next favourite from our clothing and fabrics.</p></div>
+    <ul class="rt-bag-recommendation-grid" role="list">
+      {%- assign recommendation_count = 0 -%}
+      {%- for suggestion in collections['all'].products limit: 20 -%}
+        {%- assign is_in_bag = false -%}
+        {%- for item in cart.items -%}{% if item.product_id == suggestion.id %}{% assign is_in_bag = true %}{% break %}{% endif %}{%- endfor -%}
+        {%- if is_in_bag or suggestion.available == false -%}{% continue %}{%- endif -%}
+        {%- assign suggestion_variant = suggestion.selected_or_first_available_variant -%}
+        <li class="rt-bag-recommendation-card">
+          <a class="rt-bag-recommendation-image" href="{{ suggestion.url }}">{% if suggestion.featured_image %}{{ suggestion.featured_image | image_url: width: 600 | image_tag: widths: '180,300,450,600', sizes: '(max-width: 749px) 45vw, 22vw', loading: 'lazy', alt: suggestion.title }}{% else %}{% render 'rahman-category-icon', category_title: 'Kurtis' %}{% endif %}</a>
+          <div><h3><a href="{{ suggestion.url }}">{{ suggestion.title | escape }}</a></h3><p>{{ suggestion.price | money }}</p>
+            {% if suggestion.has_only_default_variant and suggestion.requires_selling_plan == false %}
+              <form action="{{ routes.cart_add_url }}" method="post"><input type="hidden" name="id" value="{{ suggestion_variant.id }}"><input type="hidden" name="quantity" value="{{ suggestion_variant.quantity_rule.min | default: 1 }}"><button type="submit" data-rt-bag-quick-add aria-label="Add {{ suggestion.title | escape }} to your bag">Quick Add <span aria-hidden="true">＋</span></button></form>
+            {% else %}<a class="rt-bag-choose" href="{{ suggestion.url }}">Choose Options <span aria-hidden="true">＋</span></a>{% endif %}
+          </div>
+        </li>
+        {% assign recommendation_count = recommendation_count | plus: 1 %}{% if recommendation_count == 4 %}{% break %}{% endif %}
+      {%- endfor -%}
+    </ul>
+    {% if recommendation_count == 0 %}<p class="rt-bag-no-recommendations">More styles are on their way. <a href="{{ routes.collections_url }}">Explore our collections</a>.</p>{% endif %}
+    <p class="rt-bag-recommendation-status" role="status" aria-live="polite"></p>
+  </rahman-bag-recommendations>
+</div>

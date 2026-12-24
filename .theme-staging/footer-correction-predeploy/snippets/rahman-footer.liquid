@@ -1,0 +1,21 @@
+<rahman-site-footer class="rt-site-footer">
+  <footer aria-label="Rahman Textiles footer">
+    <section class="rt-site-footer-main rt-site-container" data-section="footer-newsletter" aria-label="Newsletter and links">
+      <div class="rt-site-newsletter">
+        <a class="rt-footer-wordmark" href="{{ routes.root_url }}" aria-label="Rahman Textiles home"><span>Rahman</span><span>TEXTILES</span></a>
+        <h2>Newsletter</h2>
+        {% form 'customer', id: 'RahmanFooterNewsletter', class: 'rt-site-newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="rt-shell-sr" for="rt-footer-email">Email</label>
+          <input id="rt-footer-email" type="email" name="contact[email]" placeholder="Your email" autocomplete="email" autocapitalize="off" spellcheck="false" required {% if form.errors %}aria-invalid="true" aria-describedby="rt-footer-error"{% endif %}>
+          <button type="submit">Subscribe</button>
+          {% if form.errors %}<div class="rt-site-newsletter-status" id="rt-footer-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+          {% if form.posted_successfully? %}<p class="rt-site-newsletter-status" role="status" tabindex="-1">Thanks for subscribing.</p>{% endif %}
+        {% endform %}
+        {% render 'rahman-brand', mode: 'footer_socials' %}
+      </div>
+      {% render 'rahman-footer-links' %}
+    </section>
+    <div class="rt-site-footer-bottom rt-site-container" data-section="footer-bottom">© {{ 'now' | date: '%Y' }} Rahman Textiles. All rights reserved.</div>
+  </footer>
+</rahman-site-footer>

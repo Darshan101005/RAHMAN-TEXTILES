@@ -45,6 +45,7 @@
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
     <div class="card-wrapper product-card-wrapper underline-links-hover">
+      <button type="button" class="rt-product-heart" data-rt-wish="{{ card_product.handle | escape }}" data-rt-title="{{ card_product.title | escape }}" aria-label="Add {{ card_product.title | escape }} to wishlist" aria-pressed="false" hidden>{% render 'rahman-heart' %}</button>
       <div
         class="
           card card--{{ settings.card_style }}

@@ -14,10 +14,12 @@
   }
 {%- endstyle -%}
 
-<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+<div class="page-width page-width--narrow{% if page.handle == 'contact' %} rt-contact-intro{% endif %} section-{{ section.id }}-padding">
+  {% if page.handle == 'contact' %}<p class="rt-eyebrow">WE’RE HERE TO HELP</p>{% endif %}
   <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     {{ page.title | escape }}
   </h1>
+  {% if page.handle == 'contact' %}<p class="rt-contact-lead">A question about a fabric, a style or your order? We’d love to hear from you.</p>{% endif %}
   <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {{ page.content }}
   </div>

@@ -1466,5 +1466,26 @@
         "label": "t:settings_schema.customer_accounts.settings.customer_account_menu.label"
       }
     ]
-  }
+  },
+{
+  "name": "Rahman footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "rahman_footer_logo",
+      "label": "Footer logo",
+      "info": "Shared logo above the newsletter on the left of every storefront footer."
+    },
+    {
+      "type": "range",
+      "id": "rahman_footer_logo_width",
+      "min": 80,
+      "max": 240,
+      "step": 10,
+      "default": 160,
+      "unit": "px",
+      "label": "Footer logo width"
+    }
+  ]
+}
 ]

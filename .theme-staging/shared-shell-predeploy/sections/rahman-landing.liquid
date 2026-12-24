@@ -1,0 +1,495 @@
+{% comment %}
+  The landing page has its own layout so global header/footer groups and saved
+  theme settings remain intact. Product/collection sources are editable below.
+  Decorative content arrays remain at the top of assets/rahman-landing.js.
+{% endcomment %}
+{%- liquid
+  assign landing_catalog = collections['all']
+  assign landing_arrivals = landing_catalog.products | sort: 'published_at' | reverse
+  assign landing_hot = landing_catalog.products
+  assign landing_offers = landing_catalog.products
+  assign landing_favorites = landing_catalog.products
+  if section.settings.new_arrivals_collection != blank
+    assign landing_arrivals = section.settings.new_arrivals_collection.products
+  endif
+  if section.settings.hot_items_collection != blank
+    assign landing_hot = section.settings.hot_items_collection.products
+  endif
+  if section.settings.offers_collection != blank
+    assign landing_offers = section.settings.offers_collection.products
+  endif
+  if section.settings.favorite_products != blank
+    assign landing_favorites = section.settings.favorite_products
+  endif
+  assign landing_contact = pages['contact'].url
+  assign landing_terms = shop.terms_of_service.url
+  assign landing_privacy = shop.privacy_policy.url
+  if shop.terms_of_service.body == blank
+    assign landing_terms = landing_contact
+  endif
+  if shop.privacy_policy.body == blank
+    assign landing_privacy = landing_contact
+  endif
+-%}
+<rahman-landing>
+  <script type="application/json" data-rl-store>
+    {
+      "storeName": {{ shop.name | json | replace: '<', '\u003c' }},
+      "brand": {% render 'rahman-brand', mode: 'json' %},
+      "header": {
+        "logo": {% assign landing_header_logo = section.settings.header_logo | default: settings.logo %}{% render 'rahman-image-data', image: landing_header_logo, fit: 'contain' %},
+        "logoWidth": {{ section.settings.header_logo_width | default: 220 | json }}
+      },
+      "instagramPosts": [
+        {%- assign instagram_separator = '' -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'instagram_post' and block.settings.post_url != blank -%}
+            {{ instagram_separator }}{{ block.settings.post_url | json | replace: '<', '\u003c' }}
+            {%- assign instagram_separator = ',' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ],
+      "routes": {
+        "home": {{ routes.root_url | json }},
+        "catalog": {{ routes.all_products_collection_url | json }},
+        "search": {{ routes.search_url | json }},
+        "cart": {{ routes.cart_url | json }},
+        "account": {{ routes.storefront_login_url | default: routes.account_login_url | json }},
+        "contact": {{ landing_contact | json }},
+        "terms": {{ landing_terms | json }},
+        "privacy": {{ landing_privacy | json }}
+      },
+      "cartCount": {{ cart.item_count | json }},
+      "collectionUrls": {
+        "newArrivals": {{ section.settings.new_arrivals_collection.url | default: routes.all_products_collection_url | json }},
+        "offers": {{ section.settings.offers_collection.url | default: routes.all_products_collection_url | json }}
+      },
+      "navigation": [
+        {%- for landing_link in linklists['main-menu'].links -%}
+          { "title": {{ landing_link.title | json | replace: '<', '\u003c' }}, "url": {{ landing_link.url | json | replace: '<', '\u003c' }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "newArrivals": {% render 'rahman-product-data', items: landing_arrivals, count: 7 %},
+      "hotItems": {% render 'rahman-product-data', items: landing_hot, count: 7 %},
+      "offers": {% render 'rahman-product-data', items: landing_offers, count: 8 %},
+      "favoriteProducts": {% render 'rahman-product-data', items: landing_favorites, count: 4 %},
+      "collections": {% render 'rahman-collection-data', items: collections, count: 24 %},
+      "categoryCollections": {% render 'rahman-collection-data', items: section.settings.category_collections, count: 12 %},
+      "featuredCollections": {% render 'rahman-collection-data', items: section.settings.featured_collections, count: 3 %},
+      "images": {
+        "hero": [
+          {% render 'rahman-image-data', image: section.settings.hero_image_1, mobile_image: section.settings.hero_mobile_1, fit: section.settings.hero_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.hero_image_2, mobile_image: section.settings.hero_mobile_2, fit: section.settings.hero_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.hero_image_3, mobile_image: section.settings.hero_mobile_3, fit: section.settings.hero_image_fit %}
+        ],
+        "promotion": {% render 'rahman-image-data', image: section.settings.promotion_image, fit: section.settings.promotion_image_fit %},
+        "banners": [
+          {% render 'rahman-image-data', image: section.settings.banner_image_1, fit: section.settings.banner_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.banner_image_2, fit: section.settings.banner_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.banner_image_3, fit: section.settings.banner_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.banner_image_4, fit: section.settings.banner_image_fit %}
+        ],
+        "featured": [
+          {% render 'rahman-image-data', image: section.settings.featured_image_1, fit: section.settings.featured_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.featured_image_2, fit: section.settings.featured_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.featured_image_3, fit: section.settings.featured_image_fit %}
+        ],
+        "favoritesBackground": {% render 'rahman-image-data', image: section.settings.favorites_background, mobile_image: section.settings.favorites_background_mobile, fit: section.settings.favorites_image_fit %},
+        "deals": [
+          {% render 'rahman-image-data', image: section.settings.deal_image_1, mobile_image: section.settings.deal_mobile_1, fit: section.settings.deal_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.deal_image_2, mobile_image: section.settings.deal_mobile_2, fit: section.settings.deal_image_fit %}
+        ],
+        "offerTiles": [
+          {% render 'rahman-image-data', image: section.settings.offer_image_1, fit: section.settings.offer_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.offer_image_2, fit: section.settings.offer_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.offer_image_3, fit: section.settings.offer_image_fit %},
+          {% render 'rahman-image-data', image: section.settings.offer_image_4, fit: section.settings.offer_image_fit %}
+        ]
+      },
+      "contactSource": "confirmed-rahman-brand"
+    }
+  </script>
+  <template data-rl-newsletter>
+    {% form 'customer', id: 'RlNewsletterForm', class: 'rl-newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="rl-sr-only" for="rl-email">Email</label>
+      <input id="rl-email" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" autocapitalize="off" spellcheck="false" required {% if form.errors %}aria-invalid="true" aria-describedby="rl-newsletter-error"{% endif %}>
+      <button class="rl-button rl-button--dark" type="submit">Sign Up</button>
+      {% if form.errors %}<div class="rl-newsletter-status" id="rl-newsletter-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+      {% if form.posted_successfully? %}<p class="rl-newsletter-status" role="status" tabindex="-1">Thanks for subscribing.</p>{% endif %}
+    {% endform %}
+  </template>
+  <noscript>Please enable JavaScript to explore the Rahman Textiles landing page.</noscript>
+</rahman-landing>
+
+{% schema %}
+{
+  "name": "Rahman landing page",
+  "tag": "div",
+  "class": "rahman-landing-section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "header_logo",
+      "label": "Logo image",
+      "info": "Uses the logo from Theme settings when empty. Shows an image placeholder if neither logo is selected."
+    },
+    {
+      "type": "range",
+      "id": "header_logo_width",
+      "label": "Logo width",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "paragraph",
+      "content": "Published Shopify products fill the cards automatically. Choose collections below to curate each area. Product images, prices and links always come from Shopify."
+    },
+    {
+      "type": "collection",
+      "id": "new_arrivals_collection",
+      "label": "New Arrivals collection"
+    },
+    {
+      "type": "collection",
+      "id": "hot_items_collection",
+      "label": "Hot Items collection"
+    },
+    {
+      "type": "collection",
+      "id": "offers_collection",
+      "label": "Offers collection"
+    },
+    {
+      "type": "product_list",
+      "id": "favorite_products",
+      "label": "Favorite products",
+      "limit": 4
+    },
+    {
+      "type": "collection_list",
+      "id": "category_collections",
+      "label": "Category links",
+      "limit": 12
+    },
+    {
+      "type": "collection_list",
+      "id": "featured_collections",
+      "label": "Featured collections",
+      "limit": 3
+    },
+    {
+      "type": "header",
+      "content": "Hero slideshow"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_1",
+      "label": "Slide 1 image",
+      "info": "Landscape images work best on desktop."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile_1",
+      "label": "Slide 1 mobile image",
+      "info": "Optional. Uses the main slide image when empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_2",
+      "label": "Slide 2 image",
+      "info": "Landscape images work best on desktop."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile_2",
+      "label": "Slide 2 mobile image",
+      "info": "Optional. Uses the main slide image when empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_3",
+      "label": "Slide 3 image",
+      "info": "Landscape images work best on desktop."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile_3",
+      "label": "Slide 3 mobile image",
+      "info": "Optional. Uses the main slide image when empty."
+    },
+    {
+      "type": "select",
+      "id": "hero_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    },
+    {
+      "type": "header",
+      "content": "New Arrivals promotion"
+    },
+    {
+      "type": "image_picker",
+      "id": "promotion_image",
+      "label": "Promotion card image"
+    },
+    {
+      "type": "select",
+      "id": "promotion_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    },
+    {
+      "type": "header",
+      "content": "Four black banners"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_1",
+      "label": "Banner 1 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_2",
+      "label": "Banner 2 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_3",
+      "label": "Banner 3 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_4",
+      "label": "Banner 4 image"
+    },
+    {
+      "type": "select",
+      "id": "banner_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    },
+    {
+      "type": "header",
+      "content": "Featured Collections"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image_1",
+      "label": "Collection tab 1 right image",
+      "info": "Overrides the collection image for this tab only."
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image_2",
+      "label": "Collection tab 2 right image",
+      "info": "Overrides the collection image for this tab only."
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image_3",
+      "label": "Collection tab 3 right image",
+      "info": "Overrides the collection image for this tab only."
+    },
+    {
+      "type": "select",
+      "id": "featured_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    },
+    {
+      "type": "header",
+      "content": "Our Favorite Products"
+    },
+    {
+      "type": "image_picker",
+      "id": "favorites_background",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "favorites_background_mobile",
+      "label": "Mobile background image",
+      "info": "Optional. Uses the main background image when empty."
+    },
+    {
+      "type": "select",
+      "id": "favorites_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    },
+    {
+      "type": "header",
+      "content": "Hot Deals slideshow"
+    },
+    {
+      "type": "image_picker",
+      "id": "deal_image_1",
+      "label": "Deal slide 1 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "deal_mobile_1",
+      "label": "Deal slide 1 mobile image",
+      "info": "Optional. Uses the main deal image when empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "deal_image_2",
+      "label": "Deal slide 2 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "deal_mobile_2",
+      "label": "Deal slide 2 mobile image",
+      "info": "Optional. Uses the main deal image when empty."
+    },
+    {
+      "type": "select",
+      "id": "deal_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    },
+    {
+      "type": "header",
+      "content": "Hot Deals offer tiles"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_image_1",
+      "label": "Offer tile 1 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_image_2",
+      "label": "Offer tile 2 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_image_3",
+      "label": "Offer tile 3 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_image_4",
+      "label": "Offer tile 4 image"
+    },
+    {
+      "type": "select",
+      "id": "offer_image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Fit without cropping"
+        },
+        {
+          "value": "cover",
+          "label": "Fill frame (may crop)"
+        }
+      ],
+      "default": "contain",
+      "info": "Fit shows the whole photo. Fill crops to the frame and respects the image focal point."
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Rahman landing page"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "instagram_post",
+      "name": "Instagram post",
+      "settings": [
+        {
+          "type": "url",
+          "id": "post_url",
+          "label": "Public Instagram post or Reel URL",
+          "info": "Add posts from @rahman.textiles_. Blocks replace the six default posts."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

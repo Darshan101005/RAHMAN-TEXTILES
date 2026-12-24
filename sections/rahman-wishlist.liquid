@@ -1,0 +1,17 @@
+<section class="rt-wishlist-page page-width">
+  <nav class="rt-breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Wishlist</span></nav>
+  <div class="rt-directory-hero">
+    <p class="rt-eyebrow">YOUR PERSONAL EDIT</p>
+    <h1>Your wishlist</h1>
+    <p class="rt-hero-description">Keep the pieces you love together. Move your favourites to your cart whenever you’re ready.</p>
+    <a class="rt-button rt-button--gold" href="{{ routes.all_products_collection_url }}">Explore the collection <span aria-hidden="true">↗</span></a>
+    <span class="rt-hero-ornament" aria-hidden="true"></span>
+  </div>
+  <div class="rt-heading-row rt-wishlist-heading"><div><p class="rt-eyebrow">SAVED FOR YOU</p><h2>Your favourites <span data-rt-wishlist-count>0</span></h2></div><a class="rt-text-link" href="{{ routes.cart_url }}">View cart <span aria-hidden="true">↗</span></a></div>
+  <p class="rt-wishlist-note">Saved in this browser on this device. Prices and availability are checked when you move an item to your cart.</p>
+  <rahman-wishlist><p role="status">Loading your wishlist…</p></rahman-wishlist>
+  <noscript><p>Enable JavaScript to save and view your favourites. You can still <a href="{{ routes.all_products_collection_url }}">browse our collection</a>.</p></noscript>
+</section>
+{% schema %}
+{"name":"Rahman wishlist","settings":[]}
+{% endschema %}

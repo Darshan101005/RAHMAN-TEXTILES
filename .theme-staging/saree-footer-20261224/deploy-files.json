@@ -1,0 +1,13 @@
+[
+  "assets/rahman-commerce.css",
+  "assets/rahman-landing.js",
+  "assets/rahman-shell.css",
+  "sections/contact-form.liquid",
+  "sections/header.liquid",
+  "snippets/rahman-brand.liquid",
+  "snippets/rahman-footer-links.liquid",
+  "snippets/rahman-footer.liquid",
+  "snippets/rahman-shell-icon.liquid",
+  "assets/rahman-footer-saree.png",
+  "snippets/rahman-account-icon.liquid"
+]

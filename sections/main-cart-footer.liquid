@@ -37,13 +37,14 @@
         </cart-note>
       {%- endif -%}
 
-      <div class="cart__blocks">
+      <div class="cart__blocks rt-bag-receipt"><h2 class="rt-bag-receipt-heading">Order Receipt</h2>
         {% for block in section.blocks %}
           {%- case block.type -%}
             {%- when '@app' -%}
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
+                <dl class="rt-bag-receipt-lines"><div><dt>Subtotal</dt><dd>{{ cart.items_subtotal_price | money }}</dd></div><div><dt>Shipping</dt><dd>Calculated at checkout</dd></div></dl>
                 <div>
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -59,7 +60,7 @@
                 </div>
 
                 <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+                  <h2 class="totals__total">Total</h2>
                   <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
                 </div>
 
@@ -115,7 +116,7 @@
                   {% endif %}
                   form="cart"
                 >
-                  {{ 'sections.cart.checkout' | t }}
+                  Proceed to Checkout <span aria-hidden="true">→</span>
                 </button>
               </div>
 

@@ -1,10 +1,10 @@
-.rahman-brand-contact{margin:0 0 36px;padding:26px;background:#faf8f2;color:#11100e;border:1px solid #ded6c7;border-radius:12px;text-align:left;line-height:1.6}
+.rahman-brand-contact{margin:0 0 36px;padding:26px;background:#fffaf4;color:#21171a;border:1px solid #e3cfd1;border-radius:12px;text-align:left;line-height:1.6}
 .rahman-brand-contact h2{margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:24px;line-height:1.3;letter-spacing:-.03em}
 .rahman-brand-contact h2 span{display:block;margin-top:7px;color:#6c6457;font-size:14px;font-weight:400;letter-spacing:0}
 .rahman-brand-contact__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px}
 .rahman-brand-contact__grid h3{margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;line-height:1.4}
-.rahman-brand-contact__grid a{display:block;max-width:100%;font-size:14px;line-height:1.7;overflow-wrap:anywhere;color:#675021;text-decoration:underline;text-underline-offset:4px}
-.rahman-brand-contact a:focus-visible{outline:3px solid #a37b2e;outline-offset:4px}
+.rahman-brand-contact__grid a{display:block;max-width:100%;font-size:14px;line-height:1.7;overflow-wrap:anywhere;color:#7b203f;text-decoration:underline;text-underline-offset:4px}
+.rahman-brand-contact a:focus-visible{outline:3px solid #7b203f;outline-offset:4px}
 .rahman-brand-contact--footer{margin-inline:auto;margin-bottom:40px;width:calc(100% - 40px);max-width:1560px}
 @media(min-width:990px){.rahman-brand-contact--footer .rahman-brand-contact__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:549px){.rahman-brand-contact{padding:21px 18px}.rahman-brand-contact__grid{grid-template-columns:1fr;gap:20px}.rahman-brand-contact h2{font-size:22px}.rahman-brand-contact--footer{width:calc(100% - 32px)}}

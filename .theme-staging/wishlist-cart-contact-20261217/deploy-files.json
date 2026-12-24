@@ -1,0 +1,20 @@
+[
+  "assets/icon-cart-empty.svg",
+  "assets/icon-cart.svg",
+  "assets/rahman-landing.js",
+  "layout/rahman-landing.liquid",
+  "layout/theme.liquid",
+  "sections/contact-form.liquid",
+  "sections/header.liquid",
+  "sections/main-cart-items.liquid",
+  "sections/main-page.liquid",
+  "snippets/card-product.liquid",
+  "snippets/cart-drawer.liquid",
+  "assets/rahman-commerce.css",
+  "assets/rahman-wishlist.js",
+  "snippets/rahman-heart.liquid",
+  "snippets/rahman-commerce.liquid",
+  "snippets/rahman-save-cart.liquid",
+  "sections/rahman-wishlist.liquid",
+  "templates/search.wishlist.liquid"
+]

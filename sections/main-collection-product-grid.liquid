@@ -37,10 +37,12 @@
 {%- endstyle -%}
 
 <collection-component
+  class="rt-product-section"
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
 >
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+    <div class="rt-heading-row rt-product-heading page-width"><div><p class="rt-eyebrow">EXPLORE THE COLLECTION</p><h2>{% if collection.handle == 'all' %}All products{% else %}Shop {{ collection.title | escape }}{% endif %}</h2></div><a class="rt-text-link" href="{{ routes.collections_url }}">Browse categories <span aria-hidden="true">↗</span></a></div>
     {%- paginate collection.products by section.settings.products_per_page -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -51,7 +53,7 @@
                 <h2 class="facet-filters__label caption-large text-body">
                   <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
                 </h2>
-                <div class="select">
+                <rahman-sort class="select">
                   {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
                   <select
                     name="sort_by"
@@ -73,7 +75,7 @@
                   <span class="svg-wrapper">
                     {{- 'icon-caret.svg' | inline_asset_content -}}
                   </span>
-                </div>
+                </rahman-sort>
               </div>
             </div>
 
@@ -131,6 +133,13 @@
             <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
               <div class="loading-overlay gradient"></div>
               <div class="title-wrapper center">
+                {%- if collection.all_products_count == 0 -%}
+                  <div class="rt-empty-illustration">{% render 'rahman-category-icon', category_title: 'Dress Materials' %}</div>
+                  <p class="rt-eyebrow">LET’S FIND YOUR NEXT FAVOURITE</p>
+                  <h2 class="title title--primary">Explore our clothing collections</h2>
+                  <p>There are no products listed here yet. Browse our categories or contact us to ask about a style.</p>
+                  <div class="rt-empty-actions"><a class="rt-button" href="{{ routes.collections_url }}">Browse collections</a>{% if pages['contact'] != blank %}<a class="rt-button rt-button--outline" href="{{ pages['contact'].url }}">Contact us</a>{% endif %}</div>
+                {%- else -%}
                 <h2 class="title title--primary">
                   {{ 'sections.collection_template.empty' | t -}}
                   <br>
@@ -139,6 +148,7 @@
                     | t: link: collection.url, class: 'underlined-link link'
                   }}
                 </h2>
+                {%- endif -%}
               </div>
             </div>
           {%- else -%}

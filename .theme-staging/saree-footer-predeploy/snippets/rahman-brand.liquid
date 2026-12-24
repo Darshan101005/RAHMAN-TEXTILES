@@ -1,0 +1,67 @@
+{% comment %}
+  Confirmed Rahman Textiles identity. Update these values once to change the
+  landing page, shared footer, contact page and Instagram links consistently.
+  Never replace these with demo content or the Shopify account's billing details.
+{% endcomment %}
+{%- liquid
+  assign brand_name = 'Rahman Textiles'
+  assign brand_announcement = 'Free delivery above the minimum order value · Orders accepted across Tamil Nadu & other states'
+  assign brand_business = 'Clothing & Fabrics'
+  assign brand_categories = 'Sarees|Dress Materials|Fabrics|Kurtis|Tops|Chudidhars|Nightwear|Men’s Clothing' | split: '|'
+  assign brand_address = 'Rahman Textiles, No. 5, Durugam Road, Opposite Jumma Mosque, Kottaimedu, Kallakurichi, Tamil Nadu 606202'
+  assign brand_phone = '+91 9566418243'
+  assign brand_phone_url = 'tel:+919566418243'
+  assign brand_whatsapp_url = 'https://wa.me/919566418243'
+  assign brand_email = 'rahmantextiles27@gmail.com'
+  assign brand_support_email = 'harismb208@gmail.com'
+  assign brand_instagram = 'https://www.instagram.com/rahman.textiles_/'
+  assign brand_instagram_handle = 'rahman.textiles_'
+  assign brand_map_query = brand_address | url_encode
+  assign brand_map_url = 'https://www.google.com/maps/search/?api=1&query=' | append: brand_map_query
+-%}
+{%- capture brand_address_display -%}Rahman Textiles|No. 5, Durugam Road,|Opposite Jumma Mosque, Kottaimedu,|Kallakurichi, Tamil Nadu 606202.{%- endcapture -%}
+{%- assign brand_address_lines = brand_address_display | split: '|' -%}
+{%- case mode -%}
+  {%- when 'json' -%}
+    {
+      "name": {{ brand_name | json }},
+      "announcement": {{ brand_announcement | json }},
+      "business": {{ brand_business | json }},
+      "address": {{ brand_address | json }},
+      "addressLines": {{ brand_address_lines | json }},
+      "phone": {{ brand_phone | json }},
+      "phoneUrl": {{ brand_phone_url | json }},
+      "whatsappUrl": {{ brand_whatsapp_url | json }},
+      "emails": [{{ brand_email | json }}, {{ brand_support_email | json }}],
+      "instagramUrl": {{ brand_instagram | json }},
+      "instagramHandle": {{ brand_instagram_handle | json }},
+      "mapUrl": {{ brand_map_url | json }},
+      "categories": {{ brand_categories | json }}
+    }
+  {%- when 'announcement' -%}{{- brand_announcement | escape -}}
+  {%- when 'footer_services' -%}
+    <section class="rt-site-services rt-site-container" data-section="footer-services" aria-label="Rahman Textiles contact information">
+      <div class="rt-site-service">{% render 'rahman-shell-icon', name: 'message' %}<div><h2>Get in Touch</h2><a href="{{ pages['contact'].url | default: '/pages/contact' }}">How can we help?</a></div></div>
+      <div class="rt-site-service">{% render 'rahman-shell-icon', name: 'whatsapp' %}<div><h2>WhatsApp No.</h2><a href="{{ brand_whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ brand_phone }}</a></div></div>
+      <div class="rt-site-service">{% render 'rahman-shell-icon', name: 'email' %}<div><h2>Email Us</h2><a href="mailto:{{ brand_email }}">{{ brand_email }}</a><a href="mailto:{{ brand_support_email }}">{{ brand_support_email }}</a></div></div>
+      <div class="rt-site-service">{% render 'rahman-shell-icon', name: 'pin' %}<div><h2>Visit Our Store</h2><a href="{{ brand_map_url | escape }}" aria-label="{{ brand_address | escape }}">{% for address_line in brand_address_lines %}{{ address_line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</a></div></div>
+    </section>
+  {%- when 'map' -%}
+    <section class="rt-store-map" aria-labelledby="rt-store-map-title">
+      <div><h2 id="rt-store-map-title">Find Our Store</h2><a href="{{ brand_map_url | escape }}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>
+      <iframe title="Rahman Textiles store location in Kallakurichi" src="https://maps.google.com/maps?q={{ brand_map_query }}&amp;z=17&amp;output=embed" width="600" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </section>
+  {%- when 'category_names' -%}{{- brand_categories | join: '|' -}}
+  {%- when 'instagram_url' -%}{{- brand_instagram -}}
+  {%- when 'contact' -%}
+    {{ 'rahman-brand.css' | asset_url | stylesheet_tag }}
+    <section class="rahman-brand-contact{% if context == 'footer' %} rahman-brand-contact--footer page-width{% endif %}" aria-label="Rahman Textiles contact details">
+      <h2>{{ brand_name }} <span>{{ brand_business }}</span></h2>
+      <div class="rahman-brand-contact__grid">
+        <div><h3>Visit Our Store</h3><a href="{{ brand_map_url | escape }}" aria-label="{{ brand_address | escape }}">{% for address_line in brand_address_lines %}{{ address_line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</a></div>
+        <div><h3>Call Us</h3><a href="{{ brand_phone_url }}">{{ brand_phone }}</a></div>
+        <div><h3>Email Us</h3><a href="mailto:{{ brand_email }}">{{ brand_email }}</a><a href="mailto:{{ brand_support_email }}">{{ brand_support_email }}</a></div>
+        <div><h3>Follow Us</h3><a href="{{ brand_instagram }}">@{{ brand_instagram_handle }}</a></div>
+      </div>
+    </section>
+{%- endcase -%}

@@ -1,0 +1,16 @@
+{% comment %}Shared page directory. Add future confirmed page links here once.{% endcomment %}
+<details class="rt-site-footer-menu" open><summary>Company {% render 'rahman-shell-icon', name: 'plus' %}</summary><ul role="list">
+  <li><a href="{{ routes.root_url }}">Home</a></li>
+  {% if pages['contact'] != blank %}<li><a href="{{ pages['contact'].url }}">Contact Us</a></li>{% endif %}
+  {% for policy in shop.policies %}{% if policy.body != blank %}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{% endif %}{% endfor %}
+</ul></details>
+<details class="rt-site-footer-menu" open><summary>Collections {% render 'rahman-shell-icon', name: 'plus' %}</summary><ul role="list">
+  <li><a href="{{ routes.collections_url }}">Shop by Category</a></li>
+  <li><a href="{{ routes.all_products_collection_url }}">All Clothing &amp; Fabrics</a></li>
+  <li><a href="{{ routes.search_url }}?type=product">Search Products</a></li>
+</ul></details>
+<details class="rt-site-footer-menu" open><summary>Your Shopping {% render 'rahman-shell-icon', name: 'plus' %}</summary><ul role="list">
+  <li><a href="{{ routes.search_url }}?view=wishlist">Wishlist</a></li>
+  <li><a href="{{ routes.cart_url }}">Your Cart</a></li>
+  {% if shop.customer_accounts_enabled %}<li><a href="{{ routes.account_url }}">My Account</a></li>{% endif %}
+</ul></details>

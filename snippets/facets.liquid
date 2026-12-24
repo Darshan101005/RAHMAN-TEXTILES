@@ -395,7 +395,7 @@
                 <h2 class="facet-filters__label caption-large text-body">
                   <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
                 </h2>
-                <div class="select">
+                <rahman-sort class="select">
                   {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
                   <select
                     name="sort_by"
@@ -417,7 +417,7 @@
                   <span class="svg-wrapper">
                     {{- 'icon-caret.svg' | inline_asset_content -}}
                   </span>
-                </div>
+                </rahman-sort>
               </div>
             </div>
           {%- endif -%}
@@ -729,7 +729,7 @@
                   <div class="mobile-facets__summary">
                     <div class="mobile-facets__sort">
                       <label for="SortBy-mobile">{{ 'products.facets.sort_by_label' | t }}</label>
-                      <div class="select">
+                      <rahman-sort class="select">
                         <select
                           name="sort_by"
                           class="select__select"
@@ -750,7 +750,7 @@
                         <span class="svg-wrapper">
                           {{- 'icon-caret.svg' | inline_asset_content -}}
                         </span>
-                      </div>
+                      </rahman-sort>
                     </div>
                   </div>
                 </div>
@@ -835,7 +835,7 @@
             <h2 class="facet-filters__label caption-large text-body">
               <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
             </h2>
-            <div class="select">
+            <rahman-sort class="select">
               {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
               <select
                 name="sort_by"
@@ -857,7 +857,7 @@
               <span class="svg-wrapper">
                 {{- 'icon-caret.svg' | inline_asset_content -}}
               </span>
-            </div>
+            </rahman-sort>
           </div>
         </div>
 

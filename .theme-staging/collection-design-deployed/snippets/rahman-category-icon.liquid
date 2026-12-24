@@ -1,0 +1,22 @@
+{% comment %}Decorative clothing illustrations for categories without an uploaded image.{% endcomment %}
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {% case category_title %}
+    {% when 'Sarees' %}
+      <path d="M25 13h25l7 54H19l6-54Z M25 13c1 22 9 34 30 43 M28 14c0 20 9 32 26 38 M23 45l-2 18h34 M29 49l-1 14 M35 53v10 M42 57v6"/>
+    {% when 'Dress Materials' %}
+      <path d="m15 29 29-15 23 12-30 16-22-13Z M15 29v12l22 13 30-16V26 M15 41v12l22 13 30-16V38 M37 42v24 M24 34v12 M51 22l-27 15"/>
+    {% when 'Fabrics' %}
+      <path d="M23 18h32c12 0 12 17 0 17H27 M23 18c-12 0-12 17 0 17h4v30h36V30 M27 43h36 M27 55h36 M35 35v30 M47 35v30 M23 22c-6 0-6 9 0 9"/>
+    {% when 'Kurtis' %}
+      <path d="m29 15-14 9-5 18 11 4 5-13-5 34h38l-5-34 5 13 11-4-5-18-14-9 M29 15c1 14 21 14 22 0 M35 25v21 M44 25v21 M21 61h38 M33 52h14"/>
+    {% when 'Tops' %}
+      <path d="m28 16-18 12 8 17 10-6v25h24V39l10 6 8-17-18-12 M28 16c0 14 24 14 24 0 M28 58h24"/>
+    {% when 'Chudidhars' %}
+      <path d="m23 14-12 8 5 17 7-5-3 23h29l-3-23 7 5 5-17-12-8 M23 14c0 11 23 11 23 0 M25 57l-1 13h8l3-13 3 13h8l-1-13 M59 14l6 44-8 12-4-10"/>
+    {% when 'Nightwear' %}
+      <path d="m24 19-13 9 5 21 8-6v23h32V43l8 6 5-21-13-9 M24 19l16 14 16-14 M40 33v33 M26 49h8v8h-8 M45 42h7"/>
+      <path d="M59 7a6 6 0 0 0 9 8 7 7 0 1 1-9-8Z"/>
+    {% else %}
+      <path d="m28 15-15 8-6 29 12 3 7-23-3 36h34l-3-36 7 23 12-3-6-29-15-8 M28 15l12 12 12-12 M28 15l3 16 9-4 9 4 3-16 M40 27v41 M48 40h7v8h-7 M40 36h.1 M40 46h.1 M40 56h.1"/>
+  {% endcase %}
+</svg>

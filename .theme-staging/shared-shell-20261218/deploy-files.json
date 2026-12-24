@@ -1,0 +1,18 @@
+[
+  "sections/announcement-bar.liquid",
+  "sections/footer.liquid",
+  "sections/main-collection-product-grid.liquid",
+  "sections/rahman-landing.liquid",
+  "layout/rahman-landing.liquid",
+  "layout/theme.liquid",
+  "assets/rahman-landing.js",
+  "snippets/facets.liquid",
+  "snippets/rahman-brand.liquid",
+  "assets/rahman-shell.css",
+  "assets/rahman-shell.js",
+  "snippets/rahman-shell-assets.liquid",
+  "snippets/rahman-shell-icon.liquid",
+  "snippets/rahman-announcement.liquid",
+  "snippets/rahman-footer-links.liquid",
+  "snippets/rahman-footer.liquid"
+]

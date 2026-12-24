@@ -1,0 +1,31 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {Liquid}=require('../collection-validation/node_modules/liquidjs');
+const {JSDOM,VirtualConsole}=require('jsdom'),postcss=require('postcss'),axe=require('axe-core');
+const engine=new Liquid({root:'snippets',extname:'.liquid'});
+engine.registerFilter('json',JSON.stringify);engine.registerFilter('asset_url',name=>'/assets/'+name);engine.registerFilter('stylesheet_tag',url=>`<link rel="stylesheet" href="${url}">`);
+const routes={root_url:'/',collections_url:'/collections',all_products_collection_url:'/collections/all',search_url:'/search',cart_url:'/cart',account_url:'/account'};
+const globals={routes,shop:{privacy_policy:{url:'/policies/privacy-policy'},customer_accounts_enabled:true},pages:{contact:{url:'/pages/contact'}}};
+const render=(name,data={})=>engine.renderFile(name,data,{globals});
+function setup(content){const dom=new JSDOM(`<!doctype html><html lang="en"><head><title>Rahman Textiles</title></head><body><main><h1>Rahman Textiles</h1>${content}</main></body></html>`,{runScripts:'outside-only',url:'https://rahman.test',pretendToBeVisual:true,virtualConsole:new VirtualConsole()});return {dom,w:dom.window,d:dom.window.document};}
+(async()=>{
+ const brand=JSON.parse(await render('rahman-brand',{mode:'json'}));assert.equal(brand.mapCid,'3211020032117378424');assert.equal(brand.mapUrl,'https://www.google.com/maps?cid=3211020032117378424');
+ const footerSource=fs.readFileSync('snippets/rahman-footer.liquid','utf8').replace(/{% form [\s\S]*?%}/,'<form id="RahmanFooterNewsletter" action="/contact#RahmanFooterNewsletter" method="post"><input type="hidden" name="form_type" value="customer">').replace('{% endform %}','</form>');
+ const footer=await engine.parseAndRender(footerSource,{},{globals});let t=setup(footer);
+ assert.equal(t.d.querySelectorAll('rahman-site-footer').length,1);assert(!t.d.querySelector('.rt-site-services'));assert.equal(t.d.querySelector('.rt-footer-wordmark').textContent,'RahmanTEXTILES');assert.equal(t.d.querySelector('.rt-site-newsletter h2').textContent,'Newsletter');assert.equal(t.d.querySelector('form button').textContent,'Subscribe');assert.equal(t.d.querySelector('input[type=email]').placeholder,'Your email');assert(t.d.querySelector('input[name="contact[tags]"][value="newsletter"]'));assert(t.d.querySelector('input[type=email]').required);
+ assert.equal(t.d.querySelectorAll('.rt-site-footer-menu').length,3);
+ for(const href of ['/','/pages/contact','/policies/privacy-policy','/collections','/collections/all','/search?type=product','/search?view=wishlist','/cart','/account','https://wa.me/919566418243','https://www.instagram.com/rahman.textiles_/'])assert(t.d.querySelector(`footer a[href="${href}"]`),href);
+ assert(t.d.querySelector('.rt-site-footer-bottom').textContent.includes('All rights reserved.'));
+ t.w.HTMLCanvasElement.prototype.getContext=()=>null;t.w.eval(axe.source);const scan=await t.w.axe.run(t.d,{rules:{'color-contrast':{enabled:false}}});assert.equal(scan.violations.length,0,JSON.stringify(scan.violations.map(x=>x.id)));t.w.close();
+ t=setup(await render('rahman-brand',{mode:'contact',context:'sidebar'}));const map=t.d.querySelector('.rahman-brand-contact__grid>div:first-child .rt-store-map');assert(map);assert.equal(t.d.querySelectorAll('iframe').length,1);const frame=map.querySelector('iframe');assert.equal(new URL(frame.src).searchParams.get('cid'),brand.mapCid);assert.equal(frame.getAttribute('height'),'180');assert(frame.title.includes('business marker'));assert(t.d.body.textContent.includes('Kottaimedu'));assert(t.d.querySelector('a[href="mailto:rahmantextiles27@gmail.com"]'));t.w.close();
+ const pin=fs.readFileSync('.theme-staging/saree-footer-20261224/maps-pin.html','utf8');assert(pin.includes('Rahman textiles'));assert(pin.includes('095664 18243'));assert(pin.includes('Kottaimedu'));assert(pin.includes('3211020032117378424'));
+ const account=await render('rahman-account-icon');t=setup(`<a aria-label="Account" href="/account">${account}</a>`);assert.equal(t.d.querySelectorAll('svg circle').length,2);t.w.close();
+ const shell=postcss.parse(fs.readFileSync('assets/rahman-shell.css','utf8')),commerce=postcss.parse(fs.readFileSync('assets/rahman-commerce.css','utf8'));
+ assert(shell.toString().includes("url('./rahman-footer-saree.png')"));
+ const baseline=postcss.parse(fs.readFileSync('.theme-staging/saree-footer-20261224/assets/rahman-shell.css','utf8'));
+ const relevant=tree=>{const found=[];tree.walkRules(rule=>{if(rule.selector.includes('.rt-sort')||rule.selector.includes('.facets-wrapper')||rule.selector.includes('.rt-site-announcement'))found.push([rule.selector,rule.nodes.map(node=>[node.prop,node.value])]);});return found;};assert.deepEqual(relevant(shell),relevant(baseline),'Sort/filter/announcement rules preserved');
+ const header=fs.readFileSync('sections/header.liquid','utf8');assert(header.indexOf('<div class="header__icons')<header.indexOf('class="header__heading-link'),'Header controls come before logo in keyboard order');assert(header.includes("render 'rahman-account-icon'"));
+ const contact=fs.readFileSync('sections/contact-form.liquid','utf8');assert(contact.indexOf('class="rt-contact-message"')<contact.indexOf('class="rt-contact-sidebar"'));assert(contact.includes("mode: 'contact', context: 'sidebar'"));assert(!contact.includes("mode: 'map'"),'Only the address card renders the map');
+ for(const file of ['sections/header.liquid','sections/contact-form.liquid']){const schema=s=>JSON.parse(s.match(/{% schema %}([\s\S]*?){% endschema %}/)[1]);assert.deepEqual(schema(fs.readFileSync(file,'utf8')),schema(fs.readFileSync('.theme-staging/saree-footer-20261224/'+file,'utf8')));}
+ const image=fs.readFileSync('assets/rahman-footer-saree.png');assert.equal(image.readUInt32BE(16),2172);assert.equal(image.readUInt32BE(20),724);
+ console.log('PASS: shared reference-footer structure, real links/social destinations, native newsletter fields, copyright, accessibility markup, verified business CID/address/phone, one compact map within the address, left-first header DOM order, matching account icon, unchanged filter styles and saved section schemas.');
+})().catch(e=>{console.error(e);process.exitCode=1});
