@@ -1,0 +1,6 @@
+{%- assign nav_label = title | downcase | strip -%}
+{%- case nav_label -%}
+  {%- when 'catalog' -%}Collection
+  {%- when 'contact' -%}Help
+  {%- else -%}{{- title | escape -}}
+{%- endcase -%}

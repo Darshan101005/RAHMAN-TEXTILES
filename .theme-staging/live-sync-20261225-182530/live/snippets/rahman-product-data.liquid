@@ -1,0 +1,25 @@
+{% comment %}Storefront product data only; prices follow the visitor's Shopify market.{% endcomment %}
+[
+  {%- for landing_product in items limit: count -%}
+    {%- assign landing_product_price = landing_product.price | money | strip_html -%}
+    {%- if landing_product.price_varies -%}
+      {%- assign landing_product_price = landing_product_price | prepend: 'From ' -%}
+    {%- endif -%}
+    {
+      "id": {{ landing_product.id | json }},
+      "title": {{ landing_product.title | json | replace: '<', '\u003c' }},
+      "url": {{ landing_product.url | json | replace: '<', '\u003c' }},
+      "price": {{ landing_product_price | json | replace: '<', '\u003c' }},
+      "image": {% if landing_product.featured_image %}{{ landing_product.featured_image | image_url: width: 900 | json }}{% else %}""{% endif %},
+      "imageAlt": {{ landing_product.featured_image.alt | default: landing_product.title | json | replace: '<', '\u003c' }},
+      "available": {{ landing_product.available | json }},
+      "cardState": {% render 'rahman-card-state', card_product: landing_product, card_variant: landing_product.selected_or_first_available_variant, mode: 'json' %},
+      "variantId": {{ landing_product.selected_or_first_available_variant.id | json }},
+      "variantCount": {{ landing_product.variants_count | json }},
+      "requiresSellingPlan": {{ landing_product.requires_selling_plan | json }},
+      "minimumQuantity": {{ landing_product.selected_or_first_available_variant.quantity_rule.min | default: 1 | json }},
+      "swatchesHtml": {% capture card_swatches %}{% render 'rahman-card-swatches', card_product: landing_product %}{% endcapture %}{{ card_swatches | strip | json | replace: '<', '\u003c' }},
+      "publishedAt": {{ landing_product.published_at | date: '%s' | json }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]

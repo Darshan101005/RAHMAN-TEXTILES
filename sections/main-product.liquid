@@ -1,3 +1,15 @@
+{%- liquid
+  assign rahman_use_native_product = false
+  assign rahman_model = product.media | where: 'media_type', 'model' | first
+  if product.gift_card? or product.requires_selling_plan or product.selling_plan_groups.size > 0 or product.quantity_price_breaks_configured? or rahman_model != blank or product.variants_count > 250
+    assign rahman_use_native_product = true
+  endif
+-%}
+{%- unless rahman_use_native_product -%}
+  {{ 'rahman-product.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'rahman-product.js' | asset_url }}" defer="defer"></script>
+  {% render 'rahman-product-page', product: product, section: section %}
+{%- else -%}
 <product-info
   id="MainProduct-{{ section.id }}"
   class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
@@ -750,6 +762,7 @@
   </product-component>
 </product-info>
 
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:sections.main-product.name",

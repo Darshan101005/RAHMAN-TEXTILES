@@ -1,0 +1,62 @@
+{% comment %}Same confirmed category names, aliases and search fallbacks as the homepage.{% endcomment %}
+{%- capture category_names -%}{% render 'rahman-brand', mode: 'category_names' %}{%- endcapture -%}
+{%- assign category_titles = category_names | strip | split: '|' -%}
+{%- for category_title in category_titles -%}
+  {%- liquid
+    case category_title
+      when 'Sarees'
+        assign aliases = 'sarees,saree'
+        assign search_term = 'saree'
+      when 'Dress Materials'
+        assign aliases = 'dressmaterials,dressmaterial,unstitched'
+        assign search_term = 'dressmaterial'
+      when 'Fabrics'
+        assign aliases = 'fabrics,fabric'
+        assign search_term = 'fabric'
+      when 'Kurtis'
+        assign aliases = 'kurtis,kurti,kurta,kurtas'
+        assign search_term = 'kurti'
+      when 'Tops'
+        assign aliases = 'tops,top'
+        assign search_term = 'top'
+      when 'Chudidhars'
+        assign aliases = 'chudidhars,chudidhar,churidar,churidars'
+        assign search_term = 'chudidhar'
+      when 'Nightwear'
+        assign aliases = 'nightwear,nighties,nighty'
+        assign search_term = 'nighties'
+      else
+        assign aliases = 'mensclothing,menswear,men,mens'
+        assign search_term = 'menswear'
+    endcase
+    assign aliases = aliases | split: ','
+    assign matched_collection = nil
+    for candidate in collections
+      assign normalized_title = candidate.title | downcase | remove: ' ' | remove: '-' | remove: '’' | remove: "'" | remove: '&'
+      if aliases contains normalized_title
+        assign matched_collection = candidate
+        break
+      endif
+    endfor
+    assign encoded_term = search_term | url_encode
+    assign category_url = routes.search_url | append: '?type=product&q=' | append: encoded_term
+    assign category_image = nil
+    if matched_collection
+      assign category_url = matched_collection.url
+      assign category_image = matched_collection.image | default: matched_collection.products.first.featured_image
+    endif
+  -%}
+  <li class="rt-category-item">
+    <a class="rt-category-link" href="{{ category_url | escape }}"{% if matched_collection and collection.handle == matched_collection.handle %} aria-current="page"{% endif %}>
+      <span class="rt-category-image">
+        {%- if category_image -%}
+          {{ category_image | image_url: width: 600 | image_tag: widths: '160,240,360,600', sizes: '(max-width: 749px) 110px, 200px', loading: 'lazy', alt: '' }}
+        {%- else -%}
+          {% render 'rahman-category-icon', category_title: category_title %}
+        {%- endif -%}
+      </span>
+      <span class="rt-category-name">{{ category_title | escape }}</span>
+      {%- if variant == 'grid' -%}<span class="rt-category-cta">Explore <span aria-hidden="true">↗</span></span>{%- endif -%}
+    </a>
+  </li>
+{%- endfor -%}

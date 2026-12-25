@@ -1,0 +1,123 @@
+{
+  "store": "d9r1p5-8z.myshopify.com",
+  "themeId": "197249663298",
+  "snapshot": ".theme-staging\\live-sync-20261225-182530",
+  "remoteFiles": 436,
+  "same": 416,
+  "lineEndingsOnly": 0,
+  "changes": [
+    {
+      "path": "assets/rahman-bag.css",
+      "status": "different",
+      "localHash": "e22d69eee646bae70c7d8354f8893897a8fc1a73c7347e1ec809c9113fc05335",
+      "liveHash": "a70a0d08073d449363fe170206bed5e9bcb60b33a1f63dd9ba365c8e09a46c47"
+    },
+    {
+      "path": "assets/rahman-cards.css",
+      "status": "live-only",
+      "liveHash": "e34a37d31f47a893a08154ec7a8e8f99f4126300854d261f57c3235c098ac841"
+    },
+    {
+      "path": "assets/rahman-cards.js",
+      "status": "live-only",
+      "liveHash": "546f8b384f471beb4146f93d7cdcef941c651eef6778e560937c50089900dac5"
+    },
+    {
+      "path": "assets/rahman-landing.js",
+      "status": "different",
+      "localHash": "997a435864fb783d22aab26d29e8824bb4eab121297ff943c09c7824fa6c6ab2",
+      "liveHash": "2f0a7ba749ade8cf77833d52bbc8e0c509a1129b1c8f6a942bb5c9c4fa4ed65b"
+    },
+    {
+      "path": "assets/rahman-product.css",
+      "status": "live-only",
+      "liveHash": "e1076f5ce1ce3a57aeb836b4eb6cf850ccf53173f4eac31f0528193e442e2931"
+    },
+    {
+      "path": "assets/rahman-product.js",
+      "status": "live-only",
+      "liveHash": "9129e8026254c5f2549bd17723d401eef2620572c7176354bb191edca0221d94"
+    },
+    {
+      "path": "assets/rahman-shell.css",
+      "status": "different",
+      "localHash": "bf1fdfd3f3d43bc713a214074c7786345235f038dc51233e3049aed14234cac7",
+      "liveHash": "cff689f047af2dd1130afc1a729349608388fd7dfb09dbd2c051d4a95363b2a1"
+    },
+    {
+      "path": "assets/rahman-wishlist.js",
+      "status": "different",
+      "localHash": "615247839c45cbcf0e822fd061dcd7ea0d1eeacf46c47607065043680dc162e9",
+      "liveHash": "d64964386c593a20c02fd3107d5a9195fd28368141cf905becdc6d04e5592ee9"
+    },
+    {
+      "path": "config/settings_data.json",
+      "status": "different",
+      "localHash": "ce5cf0c06ee46db482fecd590710c59125d632641c8923c8992eaa438d62abfc",
+      "liveHash": "9921701cdb9a9c68cc641395972bb9a00b1925982bcb735780b6334cf506e6c6"
+    },
+    {
+      "path": "sections/main-list-collections.liquid",
+      "status": "different",
+      "localHash": "5f33813513e4a87183ded5acaf02cd725a8d41e933997cad61b2db18a9ea206f",
+      "liveHash": "2f1425a3ed23c0399784f5c5ae00a3e89e21c91098fe959b06f2831bae141b37"
+    },
+    {
+      "path": "sections/main-product.liquid",
+      "status": "different",
+      "localHash": "4509006f27b25ecb30102622eaf168d7f6be3c93339a5ae1f934c6291e58def3",
+      "liveHash": "c9805ecd57bd491c464734bfdf6c7f8905e90f4cf076c66274276c31a8bd60a8"
+    },
+    {
+      "path": "snippets/card-collection.liquid",
+      "status": "different",
+      "localHash": "a0d4e7b819f3bc9a3a81c59cd0cad2aca338d628d14d05d6c2e057082b8b4f0e",
+      "liveHash": "ae190ce2b4dfb4b500bee04857492c6859ed112b03c5ac8ae1f4be9c635936d9"
+    },
+    {
+      "path": "snippets/card-product.liquid",
+      "status": "different",
+      "localHash": "daca5c3eb487be0105462e841ab1c924c85e9b19fe6d4753ec29d10d473fb973",
+      "liveHash": "6fa788384f06c5db2ff21a0ab5ab1052da9f18ed8484772a9ba97b9a47023b74"
+    },
+    {
+      "path": "snippets/rahman-card-state.liquid",
+      "status": "live-only",
+      "liveHash": "272dc3c3ab4bbac1ec5fe9eaecc023ca5b365808f12c6297c675927b96bdcdf0"
+    },
+    {
+      "path": "snippets/rahman-card-swatches.liquid",
+      "status": "live-only",
+      "liveHash": "ad20ebd2e7792272c70099e7d4eb2a3db6e6e0f802f2c4151cb792efda584b05"
+    },
+    {
+      "path": "snippets/rahman-commerce.liquid",
+      "status": "different",
+      "localHash": "e813e67f1f0fa17f63affe1e1e5106cb0894961f8aa6309e384be6619db7581d",
+      "liveHash": "cab5cfd2895961afba361caf9b8ed87fb4fc5ff6b915ad9ea4892328bfc5e5e8"
+    },
+    {
+      "path": "snippets/rahman-product-card.liquid",
+      "status": "live-only",
+      "liveHash": "21536354b25ac6dee4e26a9cb352638b241bf683572002477a079d2d5a95f41f"
+    },
+    {
+      "path": "snippets/rahman-product-data.liquid",
+      "status": "different",
+      "localHash": "c9af91dd1f6d13b25a430eea1c33d84e2278bdf4fbe64c50a7c92d5d685bb43d",
+      "liveHash": "6a173043fe8bd0a8bead1085371edf57293a29cc8d087631af5fa45cdbb86bea"
+    },
+    {
+      "path": "snippets/rahman-product-page.liquid",
+      "status": "live-only",
+      "liveHash": "3450c58ffcee4f55f153c293b86e914c40892575b26c0db0d18bc2da75af4f64"
+    },
+    {
+      "path": "templates/index.json",
+      "status": "different",
+      "localHash": "5d2b9ae296a909fbe524fd4233bd1378836c73dc6639c5d84dfb1e0dd8dd2b17",
+      "liveHash": "3f1dcb4196489baeb54ef1057a6522aa1a9bd9e5a4340be23604e773c2907d61"
+    }
+  ],
+  "localOnly": []
+}

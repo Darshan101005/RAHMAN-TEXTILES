@@ -1,0 +1,53 @@
+{%- for card_option in card_product.options_with_values -%}
+  {%- assign card_option_name = card_option.name | downcase -%}
+  {%- if card_option_name contains 'color' or card_option_name contains 'colour' -%}
+    <div class="rt-card__swatches" aria-label="Available colours">
+      {%- assign card_option_index = card_option.position | minus: 1 -%}
+      {%- assign current_card_colour = card_product.selected_or_first_available_variant.options[card_option_index] -%}
+      {%- for card_value in card_option.values limit: 4 -%}
+        {%- liquid
+          assign card_value_name = card_value.name | default: card_value
+          assign swatch_url = card_product.url
+          assign chosen_swatch_variant = nil
+          for swatch_variant in card_product.variants
+            if swatch_variant.options[card_option_index] == card_value_name
+              assign swatch_url = swatch_variant.url
+              assign chosen_swatch_variant = swatch_variant
+              if swatch_variant.available
+                break
+              endif
+            endif
+          endfor
+          assign swatch_colour = '#d2c3b5'
+          assign swatch_name = card_value_name | downcase
+          case swatch_name
+            when 'navy', 'navy blue', 'blue'
+              assign swatch_colour = '#293f60'
+            when 'red', 'maroon', 'burgundy', 'wine'
+              assign swatch_colour = '#934c52'
+            when 'beige', 'cream', 'ivory'
+              assign swatch_colour = '#e2c8a5'
+            when 'black'
+              assign swatch_colour = '#222222'
+            when 'white'
+              assign swatch_colour = '#ffffff'
+            when 'green', 'bottle green'
+              assign swatch_colour = '#28533b'
+            when 'pink', 'rose'
+              assign swatch_colour = '#d793a4'
+            when 'brown'
+              assign swatch_colour = '#78513c'
+          endcase
+          if card_value.swatch.color != blank
+            assign swatch_colour = card_value.swatch.color
+          endif
+        -%}
+        {%- capture swatch_card_state -%}{% render 'rahman-card-state', card_product: card_product, card_variant: chosen_swatch_variant, mode: 'json' %}{%- endcapture -%}
+        <a class="rt-card__swatch{% if current_card_colour == card_value_name %} is-current{% endif %}{% if chosen_swatch_variant.available == false %} is-unavailable{% endif %}" data-rt-card-swatch data-rt-variant="{{ chosen_swatch_variant.id }}" data-rt-available="{{ chosen_swatch_variant.available }}" data-rt-state="{{ swatch_card_state | strip | escape }}" data-rt-image="{% if chosen_swatch_variant.featured_image %}{{ chosen_swatch_variant.featured_image | image_url: width: 1000 }}{% endif %}" data-rt-quantity="{{ chosen_swatch_variant.quantity_rule.min | default: 1 }}" data-rt-direct-add="{% if card_product.options.size == 1 and card_product.requires_selling_plan == false %}true{% else %}false{% endif %}" href="{{ swatch_url }}" title="{{ card_value_name | escape }}{% if chosen_swatch_variant.available == false %} — unavailable{% endif %}" aria-label="View {{ card_value_name | escape }}{% if chosen_swatch_variant.available == false %}, unavailable{% endif %}" style="--rt-swatch:{{ swatch_colour | escape }}"{% if current_card_colour == card_value_name %} aria-current="true"{% endif %}>
+          {% if card_value.swatch.image != blank %}{{ card_value.swatch.image | image_url: width: 60 | image_tag: loading: 'lazy', alt: card_value_name }}{% endif %}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

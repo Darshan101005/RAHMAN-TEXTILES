@@ -1,3 +1,5 @@
 {{ 'rahman-commerce.css' | asset_url | stylesheet_tag }}
+{{ 'rahman-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'rahman-cards.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'rahman-wishlist.js' | asset_url }}" defer="defer"></script>
 <script type="application/json" id="rt-commerce-config">{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"catalog":{{ routes.all_products_collection_url | json }},"currency":{{ cart.currency.iso_code | default: shop.currency | json }}}</script>

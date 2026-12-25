@@ -1,0 +1,50 @@
+{% comment %}Truthful card states. Low stock is shown only for tracked, non-overselling inventory; New is merchant-tagged.{% endcomment %}
+{%- liquid
+  assign state_variant = card_variant | default: card_product.selected_or_first_available_variant
+  assign card_stock_state = 'in-stock'
+  if card_product.available == false
+    assign card_stock_state = 'sold-out'
+  elsif state_variant.available == false
+    assign card_stock_state = 'unavailable'
+  endif
+  assign card_low_stock = false
+  assign stock_option_is_specific = false
+  if card_product.variants_count == 1 or card_product.options.size == 1 or card_product.selected_variant.id == state_variant.id
+    assign stock_option_is_specific = true
+  endif
+  if stock_option_is_specific and card_stock_state == 'in-stock' and state_variant.inventory_management != blank and state_variant.inventory_policy == 'deny'
+    if state_variant.inventory_quantity > 0 and state_variant.inventory_quantity <= 5
+      assign card_low_stock = true
+    endif
+  endif
+  assign card_on_sale = false
+  if state_variant.compare_at_price > state_variant.price
+    assign card_on_sale = true
+  endif
+  assign state_tags = card_product.tags | join: '|' | downcase | split: '|'
+  assign card_is_new = false
+  if state_tags contains 'new' or state_tags contains 'new arrival' or state_tags contains 'new arrivals' or state_tags contains 'new-arrival'
+    assign card_is_new = true
+  endif
+-%}
+{%- if mode == 'json' -%}
+  {
+    "stockState": {{ card_stock_state | json }},
+    "lowStock": {{ card_low_stock | json }},
+    "stockQuantity": {% if card_low_stock %}{{ state_variant.inventory_quantity | json }}{% else %}null{% endif %},
+    "onSale": {{ card_on_sale | json }},
+    "isNew": {{ card_is_new | json }},
+    "price": {{ state_variant.price | money | strip_html | json }},
+    "comparePrice": {% if card_on_sale %}{{ state_variant.compare_at_price | money | strip_html | json }}{% else %}""{% endif %}
+  }
+{%- else -%}
+  {%- if card_stock_state == 'sold-out' -%}
+    <span class="rt-card__badge rt-card__badge--stock">Out of Stock</span>
+  {%- elsif card_stock_state == 'unavailable' -%}
+    <span class="rt-card__badge rt-card__badge--stock">Unavailable</span>
+  {%- else -%}
+    {%- if card_low_stock -%}<span class="rt-card__badge rt-card__badge--low">Only {{ state_variant.inventory_quantity }} left</span>{%- endif -%}
+    {%- if card_on_sale -%}<span class="rt-card__badge rt-card__badge--sale">Sale</span>
+    {%- elsif card_is_new -%}<span class="rt-card__badge rt-card__badge--new">New</span>{%- endif -%}
+  {%- endif -%}
+{%- endif -%}

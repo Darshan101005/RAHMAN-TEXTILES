@@ -1,0 +1,123 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rahman_landing": {
+      "type": "rahman-landing",
+      "settings": {
+        "header_logo": "shopify://shop_images/webwatch_6.svg",
+        "header_logo_width": 220,
+        "new_arrivals_collection": "",
+        "hot_items_collection": "",
+        "offers_collection": "",
+        "favorite_products": [],
+        "category_collections": [],
+        "featured_collections": [],
+        "hero_image_1": "shopify://shop_images/Luxury_Maroon_Textiles_and_Fashion.png",
+        "hero_image_2": "shopify://shop_images/Sunlit_Sage_Salwar_Suit_Boutique-1.png",
+        "hero_image_3": "shopify://shop_images/Indian_elegance_in_teal_and_amber-2.png",
+        "hero_image_fit": "contain",
+        "promotion_image": "shopify://shop_images/Dusty_Rose_Kurti_in_Sunlit_Burgundy-2.png",
+        "promotion_image_fit": "contain",
+        "banner_image_1": "shopify://shop_images/Jewel-toned_silk_saree_elegance-3.png",
+        "banner_image_2": "shopify://shop_images/Sage_Floral_Kurti_Studio_Portrait-4.png",
+        "banner_image_3": "shopify://shop_images/Elegant_Indian_dress_fabric_collection.png",
+        "banner_image_4": "shopify://shop_images/Refined_men_s_linen_style-1.png",
+        "banner_image_fit": "cover",
+        "featured_image_1": "shopify://shop_images/Rust_Red_Silk_Saree_Showcase-1.png",
+        "featured_image_fit": "contain",
+        "favorites_image_fit": "contain",
+        "deal_image_1": "shopify://shop_images/Rose_kurta_linen_shirt_burgundy_glow-3.png",
+        "deal_image_2": "shopify://shop_images/Rose_kurta_linen_shirt_burgundy_glow-3_5d1f558e-2de2-40af-8290-23013111c937.png",
+        "deal_image_fit": "cover",
+        "offer_image_1": "shopify://shop_images/Colorful_silk_sarees_with_emerald_drape-1.png",
+        "offer_image_2": "shopify://shop_images/Coral_sage_embroidered_textile_flatlay-5.png",
+        "offer_image_3": "shopify://shop_images/Pastel_pajama_set_on_ivory_bedding-4.png",
+        "offer_image_4": "shopify://shop_images/Smart_casual_cotton_shirts_on_ivory-2.png",
+        "offer_image_fit": "cover"
+      }
+    },
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "rahman_landing",
+    "image_banner",
+    "featured_collection"
+  ],
+  "layout": "rahman-landing"
+}

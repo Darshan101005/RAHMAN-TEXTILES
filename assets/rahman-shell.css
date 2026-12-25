@@ -117,3 +117,21 @@ rahman-sort.rt-sort{position:relative;display:block;min-width:180px;max-width:10
  .facet-filters__field{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:no-preference){.rt-sort-trigger,.rt-site-newsletter-form button{transition:background .2s,box-shadow .2s}}
+
+/* Apply the footer's existing saree artwork to both storefront header variants. */
+.rl-body .rl-header,.header-wrapper,.rt-catalog .header-wrapper{
+ background-color:#51051f;
+ background-image:linear-gradient(90deg,#43001999,#43001980 75%,#43001940),url('./rahman-footer-saree.png');
+ background-position:center,right 22%;
+ background-size:auto,cover;
+ background-repeat:no-repeat;
+}
+.header-wrapper>.header{background:transparent}
+.header-wrapper>.header :is(.header__menu-item,.header__active-menu-item,.header__icon),.header-wrapper>.header .header__heading-link .h2{color:#fff7ef}
+.header-wrapper>.header :is(.header__submenu,.menu-drawer,.search-modal) :is(.header__menu-item,.header__active-menu-item,.header__icon){color:#641729}
+/* Focus belongs to the complete search pill, not just the input beside its icon. */
+.rl-body .rl-search,.rt-header-search{border-radius:999px}
+.rl-body .rl-search:focus-within,.rt-header-search:focus-within{outline:2px solid #dfc58e;outline-offset:3px;box-shadow:0 0 0 1px #fff7eb33}
+.rl-body .rl-search input[type=search]:focus,.rl-body .rl-search input[type=search]:focus-visible,.rl-body .rl-search button:focus-visible,.rt-header-search input[type=search]:focus,.rt-header-search input[type=search]:focus-visible,.rt-header-search button:focus-visible{outline:none;box-shadow:none}
+.rl-body .rl-search input[type=search],.rt-header-search input[type=search]{background:transparent;border:0;min-width:0}
+.rl-body .rl-search button:focus-visible,.rt-header-search button:focus-visible{background:#f3e7d3}

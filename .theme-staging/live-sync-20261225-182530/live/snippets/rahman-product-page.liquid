@@ -1,0 +1,154 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'product-form-' | append: section.id
+  assign selected_media = current_variant.featured_media | default: product.featured_media
+  assign product_contact = pages['contact'].url | default: '/pages/contact'
+  assign localized_root = routes.root_url | append: '/' | replace: '//', '/'
+  assign return_policy_url = product_contact
+  if shop.refund_policy.body != blank
+    assign return_policy_url = shop.refund_policy.url
+  endif
+  assign shipping_policy_url = product_contact
+  if shop.shipping_policy.body != blank
+    assign shipping_policy_url = shop.shipping_policy.url
+  endif
+  assign product_size_guide = pages['size-guide']
+  assign size_guide_url = product_size_guide.url | default: product_contact
+  assign product_care = product.metafields.custom.fabric_and_care | default: product.metafields.custom.fabric_care
+  assign breadcrumb_collection = collection
+  if breadcrumb_collection == blank
+    for candidate_collection in product.collections
+      unless candidate_collection.handle == 'frontpage'
+        assign breadcrumb_collection = candidate_collection
+        break
+      endunless
+    endfor
+  endif
+  assign product_summary = product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncatewords: 32
+-%}
+<product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<rahman-product-page id="MainProduct-{{ section.id }}" class="rt-pdp" data-rt-product-page>
+  <nav class="rt-pdp__breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
+    {% if breadcrumb_collection != blank %}<a href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title | escape }}</a>{% else %}<a href="{{ routes.all_products_collection_url }}">All products</a>{% endif %}
+    <span aria-hidden="true">/</span><span aria-current="page">{{ product.title | escape }}</span>
+  </nav>
+  <div class="rt-pdp__layout">
+    <section class="rt-pdp__gallery" aria-label="Product media">
+      {% if product.media.size > 1 %}
+      <div class="rt-pdp__thumbs" aria-label="Choose a product image">
+        {% for media in product.media %}
+          <button type="button" class="rt-pdp__thumb" data-rt-media-thumb="{{ media.id }}" aria-label="View {{ media.alt | default: product.title | escape }}, {{ forloop.index }} of {{ product.media.size }}" aria-pressed="{% if media.id == selected_media.id %}true{% else %}false{% endif %}">
+            {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}
+            {% unless media.media_type == 'image' %}<span class="rt-pdp__media-type">Video</span>{% endunless %}
+          </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="rt-pdp__stage" data-rt-media-stage tabindex="0" role="region" aria-label="Product images; use left and right arrows to browse">
+        {% for media in product.media %}
+          <div class="rt-pdp__panel" data-rt-media-panel="{{ media.id }}"{% unless media.id == selected_media.id %} hidden{% endunless %}>
+            {% if media.media_type == 'image' %}
+              {%- assign media_loading = 'lazy' -%}{% if media.id == selected_media.id %}{%- assign media_loading = 'eager' -%}{% endif %}
+              {%- assign media_alt = media.alt | default: product.title -%}
+              {{ media.preview_image | image_url: width: 1600 | image_tag: widths: '360, 540, 720, 1000, 1300, 1600', sizes: '(min-width: 990px) 45vw, 94vw', loading: media_loading, alt: media_alt }}
+            {% else %}
+              {{ media | media_tag: image_size: '1200x', controls: true, preload: 'none' }}
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="rt-pdp__placeholder">{{ 'product-apparel-2' | placeholder_svg_tag }}</div>
+        {% endfor %}
+      </div>
+      <span class="rt-pdp__sr-only" data-rt-media-status role="status" aria-live="polite"></span>
+    </section>
+    <section class="rt-pdp__info" id="ProductInfo-{{ section.id }}" aria-labelledby="rt-product-title-{{ section.id }}">
+      <h1 id="rt-product-title-{{ section.id }}">{{ product.title | escape }}</h1>
+      <div class="rt-pdp__price-row">
+        <p class="rt-pdp__price" data-rt-pdp-price>{{ current_variant.price | money }}</p>
+        <s class="rt-pdp__compare" data-rt-pdp-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{% if current_variant.compare_at_price > current_variant.price %}{{ current_variant.compare_at_price | money }}{% endif %}</s>
+        <span class="rt-pdp__availability" data-rt-pdp-stock>{% if current_variant.available %}In stock{% else %}Out of stock{% endif %}</span>
+      </div>
+      {% if product_summary != blank %}<p class="rt-pdp__summary">{{ product_summary | escape }}</p>{% endif %}
+      <form id="{{ product_form_id }}" class="rt-pdp__form shopify-product-form" action="{{ routes.cart_add_url }}" method="post" data-rt-pdp-form>
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-rt-pdp-id{% if product.variants_count > 1 %} disabled{% endif %}>
+        {% if product.variants_count > 1 %}
+          <div class="rt-pdp__fallback"><label for="rt-native-variant-{{ section.id }}">Choose an option</label><select id="rt-native-variant-{{ section.id }}" name="id" data-rt-pdp-fallback>{% for variant in product.variants %}<option value="{{ variant.id }}"{% if variant.id == current_variant.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} — Sold out{% endunless %}</option>{% endfor %}</select></div>
+        {% endif %}
+        <div class="rt-pdp__options" data-rt-pdp-options>
+        {% unless product.has_only_default_variant %}
+          {% for option in product.options_with_values %}
+            {%- assign option_index = option.position | minus: 1 -%}
+            {%- assign option_name = option.name | downcase -%}
+            {%- assign is_colour = false -%}{% if option_name contains 'color' or option_name contains 'colour' %}{%- assign is_colour = true -%}{% endif %}
+            <fieldset class="rt-pdp__option{% if is_colour %} rt-pdp__option--colour{% endif %}" data-rt-option-index="{{ option_index }}">
+              <legend>{{ option.name | escape }}:{% if is_colour %} <span data-rt-option-label>{{ current_variant.options[option_index] | escape }}</span>{% endif %}</legend>
+              <div class="rt-pdp__choices">
+              {% for value in option.values %}
+                {%- liquid
+                  assign value_name = value.name | default: value
+                  assign choice_id = 'rt-choice-' | append: section.id | append: '-' | append: option_index | append: '-' | append: forloop.index
+                  assign value_colour = '#d6c4af'
+                  assign value_lower = value_name | downcase
+                  case value_lower
+                    when 'blue', 'navy', 'navy blue'
+                      assign value_colour = '#294762'
+                    when 'maroon', 'burgundy', 'red', 'wine'
+                      assign value_colour = '#761b3d'
+                    when 'cream', 'beige', 'ivory'
+                      assign value_colour = '#ead5b6'
+                    when 'green', 'bottle green'
+                      assign value_colour = '#47644d'
+                    when 'black'
+                      assign value_colour = '#272322'
+                    when 'white'
+                      assign value_colour = '#ffffff'
+                    when 'pink', 'rose'
+                      assign value_colour = '#d38d9b'
+                  endcase
+                  if value.swatch.color != blank
+                    assign value_colour = value.swatch.color
+                  endif
+                -%}
+                <span class="rt-pdp__choice-wrap">
+                  <input class="rt-pdp__choice-input" id="{{ choice_id }}" type="radio" name="options[{{ option.name | escape }}]" value="{{ value_name | escape }}" data-rt-choice data-option-index="{{ option_index }}"{% if current_variant.options[option_index] == value_name %} checked{% endif %}>
+                  <label for="{{ choice_id }}" class="rt-pdp__choice{% if is_colour %} rt-pdp__swatch{% endif %}"{% if is_colour %} style="--rt-option-colour:{{ value_colour | escape }}"{% endif %} title="{{ value_name | escape }}">
+                    {% if is_colour %}{% if value.swatch.image != blank %}{{ value.swatch.image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{% endif %}<span class="rt-pdp__sr-only">{{ value_name | escape }}</span>{% else %}{{ value_name | escape }}{% endif %}
+                  </label>
+                </span>
+              {% endfor %}
+              {% if option_name contains 'size' %}<a class="rt-pdp__size-guide" href="{{ size_guide_url }}"{% if product_size_guide == blank %} title="Contact us for sizing help"{% endif %}>Size Guide</a>{% endif %}
+              </div>
+            </fieldset>
+          {% endfor %}
+        {% endunless %}
+        </div>
+        <div class="rt-pdp__quantity-row"><label for="Quantity-{{ section.id }}">Quantity:</label><div class="rt-pdp__quantity"><button type="button" data-rt-quantity-change="-1" aria-label="Decrease quantity">−</button><input id="Quantity-{{ section.id }}" type="number" name="quantity" value="{{ current_variant.quantity_rule.min | default: 1 }}" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}"{% if current_variant.quantity_rule.max != blank %} max="{{ current_variant.quantity_rule.max }}"{% endif %} inputmode="numeric" data-rt-pdp-quantity><button type="button" data-rt-quantity-change="1" aria-label="Increase quantity">+</button></div></div>
+        <div class="rt-pdp__actions">
+          <button class="rt-pdp__add" type="submit" data-rt-pdp-add{% unless product.available %} disabled{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01"/></svg><span data-rt-pdp-add-label>{% if product.available %}Add to Cart{% else %}Sold Out{% endif %}</span></button>
+          <button class="rt-pdp__buy" type="submit" name="return_to" value="{{ localized_root }}checkout" data-rt-pdp-buy{% unless product.available %} disabled{% endunless %}>Buy Now</button>
+          <button class="rt-pdp__wish" type="button" data-rt-wish="{{ product.handle | escape }}" data-rt-title="{{ product.title | escape }}" data-rt-variant="{{ current_variant.id }}" data-rt-quantity="{{ current_variant.quantity_rule.min | default: 1 }}" data-rt-pdp-wish aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false" hidden>{% render 'rahman-heart' %}</button>
+        </div>
+        <p class="rt-pdp__status" data-rt-pdp-status role="status" aria-live="polite"></p>
+      </form>
+      <div class="rt-pdp__trust" aria-label="Shopping information">
+        <a href="{{ return_policy_url }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 8 4v9l-8 5-8-5V7l8-4ZM4 7l8 5 8-5M12 12v9M1 12h6m-3-3-3 3 3 3"/></svg><span>Returns policy</span></a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg><span>Secure checkout</span></span>
+        <a href="{{ shipping_policy_url }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h12v12H2ZM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Shipping info</span></a>
+      </div>
+      <div class="rt-pdp__accordions">
+        <details><summary>Product Details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if product.description != blank %}{{ product.description }}{% else %}<p>For more information about this product, <a href="{{ product_contact }}">contact Rahman Textiles</a>.</p>{% endif %}</div></details>
+        <details><summary>Fabric &amp; Care<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if product_care != blank %}{{ product_care | metafield_tag }}{% else %}<p>Check the product description and garment care label for fabric and care instructions. <a href="{{ product_contact }}">Contact us</a> if you need more details before ordering.</p>{% endif %}</div></details>
+        <details><summary>Shipping &amp; Returns<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if shop.shipping_policy.body != blank %}<h3>Shipping</h3>{{ shop.shipping_policy.body }}{% endif %}{% if shop.refund_policy.body != blank %}<h3>Returns</h3>{{ shop.refund_policy.body }}{% endif %}{% if shop.shipping_policy.body == blank and shop.refund_policy.body == blank %}<p>Please <a href="{{ product_contact }}">contact us</a> for delivery and return terms before ordering.</p>{% endif %}</div></details>
+      </div>
+      {% for block in section.blocks %}{% case block.type %}{% when '@app' %}<div {{ block.shopify_attributes }}>{% render block %}</div>{% when 'custom_liquid' %}<div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>{% endcase %}{% endfor %}
+    </section>
+  </div>
+  <script type="application/json" data-rt-pdp-data>{
+    "title": {{ product.title | json | replace: '<', '\u003c' }}, "initialVariantId": {{ current_variant.id | json }},
+    "routes": {"root": {{ localized_root | json }}, "checkout": {{ localized_root | append: 'checkout' | json }}},
+"variants": [{% for variant in product.variants %}{"id":{{ variant.id | json }},"available":{{ variant.available | json }},"options":{{ variant.options | json | replace: '<', '\u003c' }},"price":{{ variant.price | money | strip_html | json }},"comparePrice":{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}""{% endif %},"mediaId":{{ variant.featured_media.id | json }},"quantityRule":{"min":{{ variant.quantity_rule.min | default: 1 | json }},"increment":{{ variant.quantity_rule.increment | default: 1 | json }},"max":{{ variant.quantity_rule.max | json }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  }</script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</rahman-product-page>
+</product-component>

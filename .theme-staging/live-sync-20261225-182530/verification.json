@@ -1,0 +1,38 @@
+{
+  "exactMatches": [
+    "assets/rahman-bag.css",
+    "assets/rahman-cards.css",
+    "assets/rahman-cards.js",
+    "assets/rahman-landing.js",
+    "assets/rahman-product.css",
+    "assets/rahman-product.js",
+    "assets/rahman-shell.css",
+    "assets/rahman-wishlist.js",
+    "sections/main-list-collections.liquid",
+    "sections/main-product.liquid",
+    "snippets/card-collection.liquid",
+    "snippets/card-product.liquid",
+    "snippets/rahman-card-state.liquid",
+    "snippets/rahman-card-swatches.liquid",
+    "snippets/rahman-commerce.liquid",
+    "snippets/rahman-product-card.liquid",
+    "snippets/rahman-product-data.liquid",
+    "snippets/rahman-product-page.liquid"
+  ],
+  "javascriptSyntax": [
+    "assets/rahman-cards.js",
+    "assets/rahman-landing.js",
+    "assets/rahman-product.js",
+    "assets/rahman-wishlist.js"
+  ],
+  "cssSyntax": [
+    "assets/rahman-bag.css",
+    "assets/rahman-cards.css",
+    "assets/rahman-product.css",
+    "assets/rahman-shell.css"
+  ],
+  "heldLocalFilesUnchanged": [
+    "config/settings_data.json",
+    "templates/index.json"
+  ]
+}

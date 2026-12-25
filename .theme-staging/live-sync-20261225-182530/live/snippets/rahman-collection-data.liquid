@@ -1,0 +1,17 @@
+{% comment %}Used by both the category links and collection tabs.{% endcomment %}
+[
+  {%- assign landing_separator = '' -%}
+  {%- for landing_collection in items limit: count -%}
+    {%- unless landing_collection.handle == 'frontpage' and landing_collection.products_count == 0 -%}
+      {%- assign landing_collection_image = landing_collection.image | default: landing_collection.products.first.featured_image -%}
+      {{ landing_separator }}{
+        "title": {{ landing_collection.title | json | replace: '<', '\u003c' }},
+        "url": {{ landing_collection.url | json | replace: '<', '\u003c' }},
+        "image": {% if landing_collection_image %}{{ landing_collection_image | image_url: width: 1000 | json }}{% else %}""{% endif %},
+        "description": {{ landing_collection.description | strip_html | json | replace: '<', '\u003c' }},
+        "products": {% render 'rahman-product-data', items: landing_collection.products, count: 8 %}
+      }
+      {%- assign landing_separator = ',' -%}
+    {%- endunless -%}
+  {%- endfor -%}
+]

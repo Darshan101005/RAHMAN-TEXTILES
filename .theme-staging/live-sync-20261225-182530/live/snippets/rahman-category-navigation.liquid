@@ -1,0 +1,15 @@
+<rahman-category-row class="rt-category-row page-width">
+  <div class="rt-heading-row">
+    <h2>Shop by category</h2>
+    <a class="rt-text-link" href="{{ routes.collections_url }}">View collections <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="rt-category-scroller">
+    <ul class="rt-category-track" data-category-track role="list" tabindex="0" aria-label="Clothing categories">
+      {% render 'rahman-category-items' %}
+    </ul>
+    <div class="rt-category-controls" data-category-controls hidden>
+      <button type="button" data-category-prev aria-label="Previous categories" disabled><span aria-hidden="true">←</span></button>
+      <button type="button" data-category-next aria-label="Next categories"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</rahman-category-row>

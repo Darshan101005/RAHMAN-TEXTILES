@@ -3,19 +3,7 @@
 
 <div class="page-width rt-directory">
   <nav class="rt-breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collections</span></nav>
-  <div class="rt-directory-hero">
-    <p class="rt-eyebrow">RAHMAN TEXTILES · CLOTHING &amp; FABRICS</p>
-  <h1 class="title title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ section.settings.title }}
-  </h1>
-    <p class="rt-hero-description">From sarees and dress materials to everyday favourites. Find a collection that feels like you.</p>
-    <a class="rt-button rt-button--gold" href="{{ routes.all_products_collection_url }}">Shop all products <span aria-hidden="true">↗</span></a>
-    <span class="rt-hero-ornament" aria-hidden="true"></span>
-  </div>
-  <section class="rt-category-directory" aria-labelledby="rt-category-heading-{{ section.id }}">
-    <div class="rt-heading-row"><div><p class="rt-eyebrow">FIND YOUR STYLE</p><h2 id="rt-category-heading-{{ section.id }}">Shop by category</h2></div><p>Clothing &amp; fabrics for every occasion.</p></div>
-    <ul class="rt-category-grid" role="list">{% render 'rahman-category-items', variant: 'grid' %}</ul>
-  </section>
+  <h1 class="visually-hidden">{{ section.settings.title }}</h1>
   {%- liquid
     case section.settings.sort
       when 'products_high', 'products_low'
@@ -41,8 +29,7 @@
     endfor
   -%}
   {%- if directory_count > 0 -%}
-  <section class="rt-published-collections" aria-labelledby="rt-directory-heading-{{ section.id }}">
-    <div class="rt-heading-row"><h2 id="rt-directory-heading-{{ section.id }}">Collection directory</h2><a class="rt-text-link" href="{{ routes.all_products_collection_url }}">Shop all products <span aria-hidden="true">↗</span></a></div>
+  <section class="rt-published-collections rt-card-directory" aria-label="Collections">
   {%- paginate collections by paginate_by -%}
     <ul
       class="collection-list grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"

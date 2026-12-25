@@ -1,0 +1,28 @@
+{
+  "synced": [
+    "assets/rahman-bag.css",
+    "assets/rahman-cards.css",
+    "assets/rahman-cards.js",
+    "assets/rahman-landing.js",
+    "assets/rahman-product.css",
+    "assets/rahman-product.js",
+    "assets/rahman-shell.css",
+    "assets/rahman-wishlist.js",
+    "sections/main-list-collections.liquid",
+    "sections/main-product.liquid",
+    "snippets/card-collection.liquid",
+    "snippets/card-product.liquid",
+    "snippets/rahman-card-state.liquid",
+    "snippets/rahman-card-swatches.liquid",
+    "snippets/rahman-commerce.liquid",
+    "snippets/rahman-product-card.liquid",
+    "snippets/rahman-product-data.liquid",
+    "snippets/rahman-product-page.liquid",
+    "config/settings_data.json",
+    "templates/index.json"
+  ],
+  "heldForApproval": [],
+  "deleted": [],
+  "pushed": [],
+  "approval": "Owner requested all current live theme files, including homepage template and saved settings, synced locally."
+}
