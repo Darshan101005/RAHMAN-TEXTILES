@@ -8,6 +8,16 @@
         "title": {{ landing_collection.title | json | replace: '<', '\u003c' }},
         "url": {{ landing_collection.url | json | replace: '<', '\u003c' }},
         "image": {% if landing_collection_image %}{{ landing_collection_image | image_url: width: 1000 | json }}{% else %}""{% endif %},
+        "thumbnail": {% if landing_collection_image %}{{ landing_collection_image | image_url: width: 200 | json }}{% else %}""{% endif %},
+        "details": [
+          {%- assign detail_separator = '' -%}
+          {%- for detail_product in landing_collection.products limit: 4 -%}
+            {%- for detail_image in detail_product.images offset: 1 limit: 3 -%}
+              {{ detail_separator }}{{ detail_image | image_url: width: 300 | json }}
+              {%- assign detail_separator = ',' -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        ],
         "description": {{ landing_collection.description | strip_html | json | replace: '<', '\u003c' }},
         "products": {% render 'rahman-product-data', items: landing_collection.products, count: 8 %}
       }

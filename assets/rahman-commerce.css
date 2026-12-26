@@ -35,24 +35,15 @@
 .rt-wishlist-heading h2>span{font-size:16px;display:inline-grid;place-items:center;vertical-align:middle;min-width:30px;height:30px;padding:0 7px;border:1px solid #e3cfd1;border-radius:50%;background:#f3e6e8;color:#7b203f;margin-left:8px}
 .rt-wishlist-note{font-size:13px;line-height:1.6;color:#71616a;margin:0 0 26px}
 rahman-wishlist{display:block;min-height:200px}
-.rt-wishlist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
-.rt-wishlist-card{min-width:0;background:#fffdf8;border:1px solid #e3cfd1;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.rt-wishlist-image{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:linear-gradient(150deg,#f8f0ed,#f0e2e4);overflow:hidden;color:#b18492}
-.rt-wishlist-image img{display:block;width:100%;height:100%;object-fit:contain}
-.rt-wishlist-image>svg{width:30%;height:30%;opacity:.65}
-.rt-wishlist-copy{display:flex;flex-direction:column;gap:12px;padding:20px;flex:1;min-width:0}
-.rt-wishlist-copy h3{font-size:19px;line-height:1.4;margin:0;overflow-wrap:anywhere}
-.rt-wishlist-copy h3 a{color:#4c1428;text-decoration:none}
-.rt-wishlist-price{margin:0;font-size:16px;font-weight:650;color:#7b203f}
-.rt-wishlist-copy label{font-size:12px;font-weight:600}
-.rt-wishlist-copy select{font:inherit;font-size:13px;max-width:100%;width:100%;min-height:44px;padding:10px;border:1px solid #d4afb9;border-radius:8px;background:#fffaf4;color:#4c1428}
+.rt-wishlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),230px));align-items:start;gap:18px;list-style:none;padding:0;margin:0}
+.rt-saved-card .rt-card__info>label{font-size:12px;font-weight:600;margin-top:8px}
+.rt-saved-card select{font:inherit;font-size:13px;max-width:100%;width:100%;min-height:44px;padding:8px;border:1px solid #d4afb9;border-radius:8px;background:#fffaf4;color:#4c1428}
+.rt-saved-card .rt-card__media>svg{width:30%;height:30%;margin:30% auto;display:block}
+.rt-saved-card .rt-card__add{width:100%}
+.rt-saved-card .rt-wishlist-option,.rt-saved-card .rt-wishlist-properties{margin-top:8px}
 .rt-wishlist-option{margin:0;font-size:13px;color:#71616a}
 .rt-wishlist-option:empty{display:none}
 .rt-wishlist-properties{display:grid;gap:4px;font-size:12px;line-height:1.5;color:#71616a;overflow-wrap:anywhere}
-.rt-wishlist-copy>.rt-button{margin-top:auto;width:100%;gap:4px}
-.rt-wishlist-copy>.rt-button:disabled{background:#eee5e5;border-color:#e3cfd1;color:#71616a;cursor:not-allowed;box-shadow:none;transform:none}
-.rt-wishlist-card-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.rt-wishlist-card-links a,.rt-wishlist-card-links button{display:inline-flex;align-items:center;min-height:44px;font:500 12px/1.4 Arial,sans-serif;color:#7b203f;text-decoration:underline;text-underline-offset:4px;padding:0;background:none;border:0;cursor:pointer}
 .rt-wishlist-empty{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid #e3cfd1;border-radius:20px;padding:60px 24px;background:radial-gradient(ellipse at top,#f3e6e8,transparent 75%),#fffdf8;gap:16px}
 .rt-wishlist-empty-icon{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;border:1px solid #dfc58e;background:#fffaf4;color:#7b203f}
 .rt-wishlist-empty-icon svg{width:36px;height:36px}
@@ -113,7 +104,7 @@ rahman-wishlist{display:block;min-height:200px}
 .rt-contact-layout .rahman-brand-contact h3{font-family:inherit;color:#dfc58e;font-size:16px}
 .rt-contact-layout .rahman-brand-contact a{color:#fffaf4;font-size:15px;padding-block:4px}
 .rt-contact-layout .rahman-brand-contact a:focus-visible{outline-color:#dfc58e}
-@media(min-width:750px) and (max-width:1099px){.rt-wishlist-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.rt-contact-layout{gap:20px;grid-template-columns:1fr 1.2fr}.rt-contact-message,.rt-contact-layout .rahman-brand-contact{padding:26px}}
+@media(min-width:750px) and (max-width:1099px){.rt-contact-layout{gap:20px;grid-template-columns:1fr 1.2fr}.rt-contact-message,.rt-contact-layout .rahman-brand-contact{padding:26px}}
 @media(max-width:767px){
   .rl-header-actions{gap:0}
   .rl-header-actions .rl-icon-button{width:44px;min-width:44px;padding:10px}
@@ -136,13 +127,6 @@ rahman-wishlist{display:block;min-height:200px}
   .rt-wishlist-heading{margin-top:32px}
   .rt-wishlist-note{font-size:12px}
   .rt-wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .rt-wishlist-copy{padding:12px;gap:10px}
-  .rt-wishlist-copy h3{font-size:15px}
-  .rt-wishlist-price{font-size:14px}
-  .rt-wishlist-card{border-radius:12px}
-  .rt-wishlist-card-links{gap:0 10px}
-  .rt-wishlist-card-links a,.rt-wishlist-card-links button{font-size:11px}
-  .rt-wishlist-copy>.rt-button{padding-inline:8px;min-height:44px;font-size:12px}
   .rt-wishlist-empty{padding:36px 20px}
   .rt-wishlist-empty h2{font-size:25px}
   .rt-wishlist-empty p{font-size:14px}
@@ -165,8 +149,8 @@ rahman-wishlist{display:block;min-height:200px}
   .rt-contact-message .contact__fields{grid-template-columns:1fr;gap:0}
   .rt-contact-message .contact__button .button{width:100%}
 }
-@media(prefers-reduced-motion:no-preference){.rt-product-heart,.rt-wishlist-card{transition:background .2s,box-shadow .2s,border-color .2s}.rt-product-heart:hover{border-color:#7b203f;box-shadow:0 3px 12px #4c142822}.rt-wishlist-card:hover{border-color:#c89aa9;box-shadow:0 8px 22px #4c142810}}
-@media(prefers-reduced-motion:reduce){.rt-product-heart,.rt-wishlist-card{transition:none}}
+@media(prefers-reduced-motion:no-preference){.rt-product-heart{transition:background .2s,box-shadow .2s,border-color .2s}.rt-product-heart:hover{border-color:#7b203f;box-shadow:0 3px 12px #4c142822}}
+@media(prefers-reduced-motion:reduce){.rt-product-heart{transition:none}}
 /* Compact search and stable icon sizing across every storefront header. */
 .header.rt-store-header{grid-template-areas:'heading navigation search icons';grid-template-columns:auto minmax(120px,1fr) minmax(220px,360px) auto;gap:24px;padding-block:18px;align-items:center}
 .header.rt-store-header .header__heading-link{grid-area:heading;min-width:0;padding:0}

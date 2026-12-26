@@ -244,12 +244,6 @@ const RAHMAN_LANDING_DATA = {
       "url": "#"
     }
   ],
-  "brands": [
-    "Sarees",
-    "Dress Materials",
-    "Fabrics",
-    "Kurtis & Tops"
-  ],
   "features": [
     "Sarees & Dress Materials",
     "Clothing & Fabrics",
@@ -354,11 +348,19 @@ const RAHMAN_LANDING_DATA = {
     const allProducts = [...favorites, ...data.newArrivals, ...data.hotItems, ...data.offers];
     const favorite = (index) => allProducts.length ? allProducts[index % allProducts.length] : null;
     data.categories = selectedCategories.length ? selectedCategories.slice(0, 12) : data.categories.map((item) => ({ ...item, image: findCollection(item.title)?.image || item.image, url: collectionUrl(item.title) }));
+    data.brands = selectedCategories.length ? selectedCategories : allCollections.length ? allCollections : data.categories;
     data.categoryGrid = data.categories.map((item) => ({ ...item }));
     data.heroSlides.forEach((item, index) => { item.url = collectionUrl(item.category); item.artwork = editorImages.hero?.[index] || null; });
     data.arrivalsPromo.url = safeUrl(store.collectionUrls?.newArrivals, `${catalog}?sort_by=created-descending`);
     data.arrivalsPromo.artwork = editorImages.promotion || null;
     data.promoBanners.forEach((item, index) => { item.url = collectionUrl(item.category); item.artwork = editorImages.banners?.[index] || null; });
+    const thumbnailsFor = (item, artwork) => {
+      const primary = (item.products || []).map(product => product.image);
+      const extras = (item.details || []).map(url => safeUrl(url, ''));
+      const images = [...new Set([...primary, ...extras, item.image, safeUrl(artwork?.src, '')].filter(Boolean))];
+      // Only repeat images from this collection if it has fewer than four.
+      return Array.from({ length: 4 }, (_, index) => images[index % images.length] || '');
+    };
     const featured = collections(store.featuredCollections);
     data.featuredCollections = (featured.length ? featured : data.featuredCollections.map((item) => ({ ...item, ...findCollection(item.title) }))).map((item, index) => ({
       ...item,
@@ -366,7 +368,7 @@ const RAHMAN_LANDING_DATA = {
       image: item.image || '',
       artwork: editorImages.featured?.[index] || null,
       description: item.description || 'Explore our latest collection and find your next favorite.',
-      thumbnails: Array.from({ length: 4 }, (_, index) => item.products?.[index]?.image || ''),
+      thumbnails: thumbnailsFor(item, editorImages.featured?.[index]),
       products: (featured.length || allCollections.length ? products(item.products) : data.newArrivals).slice(0, 3)
     }));
     data.testimonials.forEach((item, index) => { item.product = favorite(index); });
@@ -504,13 +506,13 @@ const RAHMAN_LANDING_DATA = {
     const firstCollection = data.featuredCollections[0];
     const firstTestimonial = data.testimonials[0];
     const nav = (label) => `<nav aria-label="${label}">${data.navigation.map((item) => `<a href="${escape(item.url)}">${escape(item.title)}</a>`).join('')}</nav>`;
-    const brandGroup = (duplicate) => `<div class="rl-marquee-group"${duplicate ? ' aria-hidden="true"' : ''}>${data.brands.map((name) => `<span>${escape(name)}</span><span class="rl-brand-logo">RAHMAN</span>`).join('')}</div>`;
+    const brandGroup = (duplicate) => `<div class="rl-marquee-group"${duplicate ? ' aria-hidden="true"' : ''}>${data.brands.map((item) => `<span>${escape(item.title)}</span>${media(item.thumbnail || item.image, "", "picture", "rl-brand-logo")}`).join('')}</div>`;
     const policies = data.legalLinks.filter((item) => item.url !== data.routes.contact);
     const legalMarkup = `${policies.length ? `By subscribing you agree to our ${policies.map((item) => `<a href="${escape(item.url)}">${escape(item.title)}</a>`).join(' and ')}.` : ''}${policies.length < 2 ? ` <a href="${escape(data.routes.contact)}">Contact us</a> with any questions.` : ''}`;
     return `
       <a class="rl-skip" href="#rl-main">Skip to content</a>
       ${announcementMarkup || `<div class="rl-announcement" data-section="announcement" role="region" aria-label="Store announcement"><p>${escape(data.announcement)}</p></div>`}
-      <header class="rl-header" data-section="header">
+      <div class="rl-header-slot"><header class="rl-header" data-section="header">
         <div class="rl-header-row rl-container">
 
           <button type="button" class="rl-menu-button rl-icon-button" data-open-drawer aria-label="Open menu" aria-controls="rl-menu-drawer">${icon('menu')}</button>
@@ -520,7 +522,7 @@ const RAHMAN_LANDING_DATA = {
           <div class="rl-header-actions"><a class="rl-icon-button rl-account" href="${escape(data.routes.account)}" aria-label="Account">${icon('person')}<span>Sign In / Register</span></a><a class="rl-icon-button rt-header-wishlist" href="${escape(data.routes.search)}?view=wishlist" aria-label="Wishlist">${icon('heart')}<span class="rt-wishlist-badge" data-rt-wishlist-count aria-hidden="true" hidden></span></a><a class="rl-icon-button rl-cart" href="${escape(data.routes.cart)}" aria-label="Cart${data.cartCount ? `, ${data.cartCount} items` : ''}">${icon('trolley')}${data.cartCount ? `<span class="rl-cart-count">${data.cartCount}</span>` : ''}</a></div>
         </div>
         <div class="rl-header-nav rl-container">${nav('Primary')}</div>
-      </header>
+      </header></div>
       <main id="rl-main" tabindex="-1">
         <section class="rl-category-carousel rl-container" data-section="category-carousel" data-carousel aria-label="Browse categories">
           <button class="rl-arrow rl-category-prev" type="button" data-prev aria-label="Previous categories" disabled>${icon('left')}</button>
@@ -625,26 +627,27 @@ const RAHMAN_LANDING_DATA = {
           } else fadeUp(element, 90 + index * 160, 30);
         });
       };
-      const motionSelector = '.rl-heading-row,.rl-category,.rl-product-track>.rl-product,.rl-product-track>.rl-product-empty,.rl-arrivals-promo,.rl-promo-banner,.rl-feature-copy,#rl-feature-panel,.rl-favorite-picture,.rl-testimonial-panel,.rl-slideshow,.rl-offer-tile,.rl-approach h2,.rl-features>span,.rl-instagram>h2,.rl-instagram-card,.rl-service,.rl-newsletter,.rl-footer-menu';
+      const motionSelector = '.rl-heading-row,.rl-category-track,.rl-product-track,.rl-promo-banners,.rl-category-grid,.rl-feature-copy,#rl-feature-panel,.rl-favorites,.rl-slideshow,.rl-offer-tiles,.rl-approach,.rl-instagram>h2,.rl-instagram-track';
       const revealed = new WeakSet();
       const watching = new Set();
-      const delays = new WeakMap();
+
       let glossObserver = null;
       const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting) return;
+          if (!isIntersecting || revealed.has(target)) return;
           revealObserver.unobserve(target);
           watching.delete(target);
           revealed.add(target);
-          if (target.matches('[data-slideshow]')) animateSlide(target.querySelector('[data-slide]:not([hidden])'));
-          else fadeUp(target, delays.get(target) || 0);
+          playMotion(target, [
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 1050, easing: 'ease-out' });
         });
       }, { threshold: .08 }) : null;
       const watchMotion = (elements) => {
         if (!revealObserver || motionDisabled()) return;
-        elements.forEach((element, index) => {
+        elements.forEach((element) => {
           if (revealed.has(element) || watching.has(element)) return;
-          delays.set(element, Math.min(index % 4 * 70, 210));
           watching.add(element);
           revealObserver.observe(element);
         });
@@ -656,7 +659,6 @@ const RAHMAN_LANDING_DATA = {
           if (container.contains(element)) { revealObserver?.unobserve(element); watching.delete(element); }
         }
       };
-      watchMotion(all(motionSelector));
       on(this, 'focusin', (event) => {
         // A keyboard user never has to wait for a reveal to reach a link/control.
         for (const [element, animation] of activeAnimations) {
@@ -726,7 +728,9 @@ const RAHMAN_LANDING_DATA = {
         });
       }, { passive: true });
       on(this, 'pointerleave', resetPointer);
-      on(window, 'scroll', resetPointer, { passive: true });
+      on(window, 'scroll', () => {
+        if (pointerSurface) resetPointer();
+      }, { passive: true });
       on(reducedMotion, 'change', resetPointer);
       on(select('[data-effects-toggle]'), 'click', resetPointer);
       this.cleanups.push(resetPointer);
@@ -756,7 +760,15 @@ const RAHMAN_LANDING_DATA = {
       } else loadInstagram();
 
       const header = select('.rl-header');
-      const setHeader = () => header.classList.toggle('is-compact', window.scrollY > 180);
+      const headerNav = header.querySelector('.rl-header-nav');
+      const setHeader = () => {
+        const compact = header.classList.contains('is-compact');
+        const next = compact ? window.scrollY > 120 : window.scrollY >= 180;
+        if (next === compact) return;
+        if (next && headerNav.contains(document.activeElement)) header.querySelector('.rl-menu-button').focus({ preventScroll: true });
+        headerNav.inert = next;
+        header.classList.toggle('is-compact', next);
+      };
       on(window, 'scroll', setHeader, { passive: true });
       setHeader();
 
@@ -838,7 +850,7 @@ const RAHMAN_LANDING_DATA = {
         if (pointerSurface && track.contains(pointerSurface)) resetPointer();
         track.innerHTML = promoCard(data.arrivalsPromo) + productsMarkup(data[tab.dataset.products], data.routes.catalog);
         track.scrollLeft = 0;
-        watchMotion([...track.children]);
+
         watchGloss([...track.querySelectorAll('.rl-arrivals-promo')]);
         track.closest('[data-carousel]').dispatchEvent(new Event('rl:update'));
       }));

@@ -129,6 +129,12 @@
     location.assign(config.cart || root + 'cart');
   }
 
+  function priceMarkup(variant) {
+    if (!variant) return "Currently unavailable";
+    const price = escape(money(variant.price));
+    return variant.compare_at_price > variant.price ? price + '<s class="rt-card__compare">' + escape(money(variant.compare_at_price)) + "</s>" : price;
+  }
+
   class RahmanWishlist extends HTMLElement {
     connectedCallback() { this.render(); }
     disconnectedCallback() { this.generation = (this.generation || 0) + 1; }
@@ -153,7 +159,28 @@
         const selected = variant?.available ? variant : !entry.configured ? product?.variants.find(item => item.available) || variant : variant;
         const image = safeImage(selected?.featured_image?.src || product?.featured_image || entry.image);
         const properties = Object.entries(entry.properties || {}).filter(([name, value]) => name[0] !== '_' && value).map(([name, value]) => `<span>${escape(name)}: ${escape(value)}</span>`).join('');
-        return `<li class="rt-wishlist-card rt-saved-card" data-rt-entry="${escape(entry.id)}"><a class="rt-wishlist-image" href="${escape(productUrl(entry))}">${image ? `<img src="${escape(image)}" alt="${escape(product?.title || entry.title)}" width="600" height="750" loading="lazy">` : heart}</a><div class="rt-wishlist-copy"><h3><a href="${escape(productUrl(entry))}">${escape(product?.title || entry.title)}</a></h3><p class="rt-wishlist-price" data-rt-price>${selected ? escape(money(selected.price)) : 'Currently unavailable'}</p>${product && !entry.configured && product.variants.length > 1 ? `<label for="rt-variant-${index}">Choose an option</label><select id="rt-variant-${index}" data-rt-select="${escape(entry.handle)}">${product.variants.map(item => `<option value="${item.id}"${item.id === selected?.id ? ' selected' : ''}${item.available ? '' : ' disabled'}>${escape(item.title)}${item.available ? '' : ' — Sold out'}</option>`).join('')}</select>` : `<p class="rt-wishlist-option">${escape(entry.variantTitle && entry.variantTitle !== 'Default Title' ? entry.variantTitle : '')}</p>`}${entry.configured ? `<div class="rt-wishlist-properties"><span>Quantity: ${escape(entry.quantity)}</span>${properties}${entry.planName ? `<span>${escape(entry.planName)}</span>` : ''}</div>` : ''}<button type="button" class="rt-button" data-rt-move="${escape(entry.id)}"${available ? '' : ' disabled'}>${available ? 'Move to cart' : product ? 'Sold out' : 'Unavailable'}</button><div class="rt-wishlist-card-links"><a href="${escape(productUrl(entry))}">View product</a><button type="button" data-rt-remove="${escape(entry.id)}" aria-label="Remove ${escape(entry.title)} from wishlist">Remove</button></div></div></li>`;
+        const title = escape(product?.title || entry.title);
+        const url = escape(productUrl(selected ? { ...entry, variantId: selected.id } : entry));
+        const badge = !available ? '<span class="rt-card__badge rt-card__badge--stock">Unavailable</span>' :
+          selected.compare_at_price > selected.price ? '<span class="rt-card__badge rt-card__badge--sale">Sale</span>' : "";
+        return `<li class="rt-card rt-card--common rt-saved-card" data-rt-entry="${escape(entry.id)}">
+          <a class="rt-card__media" href="${url}" aria-label="${title}">
+            ${image ? `<img class="rt-card__image" src="${escape(image)}" alt="${title}" loading="lazy">` : heart}
+          </a>
+          <div class="rt-card__badges">${badge}</div>
+          <button type="button" class="rt-product-heart rt-card__heart" data-rt-remove="${escape(entry.id)}" aria-pressed="true" aria-label="Remove ${title} from wishlist">${heart}</button>
+          <div class="rt-card__info">
+            <h3 class="rt-card__title"><a href="${url}">${title}</a></h3>
+            <p class="rt-card__price" data-rt-price>${priceMarkup(selected)}</p>
+            ${product && !entry.configured && product.variants.length > 1 ? `<label for="rt-variant-${index}">Choose an option</label><select id="rt-variant-${index}" data-rt-select="${escape(entry.handle)}">${product.variants.map(item => `<option value="${item.id}"${item.id === selected?.id ? ' selected' : ''}${item.available ? '' : ' disabled'}>${escape(item.title)}${item.available ? '' : ' — Sold out'}</option>`).join('')}</select>` : `<p class="rt-wishlist-option">${escape(entry.variantTitle && entry.variantTitle !== 'Default Title' ? entry.variantTitle : '')}</p>`}${entry.configured ? `<div class="rt-wishlist-properties"><span>Quantity: ${escape(entry.quantity)}</span>${properties}${entry.planName ? `<span>${escape(entry.planName)}</span>` : ''}</div>` : ''}
+            <div class="rt-card__footer">
+              <button type="button" class="rt-card__add" data-rt-move="${escape(entry.id)}"${available ? "" : " disabled"}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 7 1.5 14h13L20 7H4Z M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+                ${available ? "Add to Cart" : product ? "Sold out" : "Unavailable"}
+              </button>
+            </div>
+          </div>
+        </li>`;
       }).join('')}</ul>`;
       this.removeAttribute('aria-busy');
     }
@@ -182,7 +209,9 @@
       const variant = product.variants.find(item => item.id === Number(select.value));
       if (!variant) return;
       const card = select.closest('[data-rt-entry]');
-      card.querySelector('[data-rt-price]').textContent = money(variant.price);
+      card.querySelector('[data-rt-price]').innerHTML = priceMarkup(variant);
+      card.querySelector('.rt-card__badges').innerHTML = variant.compare_at_price > variant.price
+        ? '<span class="rt-card__badge rt-card__badge--sale">Sale</span>' : '';
       card.querySelectorAll('a').forEach(link => { link.href = `${root}products/${encodeURIComponent(product.handle)}?variant=${variant.id}`; });
       const image = card.querySelector('img');
       const src = safeImage(variant.featured_image?.src || product.featured_image);
