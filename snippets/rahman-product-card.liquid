@@ -21,7 +21,7 @@
   endif
 -%}
 <product-component {% if card_product != blank %}view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}"{% endif %}>
-  <article class="rt-card rt-card--common" data-rt-card data-rt-stock-state="{{ card_stock_state }}" data-rt-cart-state="idle" data-rt-title="{{ card_title | escape }}">
+  <article class="rt-card {% if wave_card %}rl-product rt-card--arrival{% else %}rt-card--common{% endif %}" data-rt-card data-rt-stock-state="{{ card_stock_state }}" data-rt-cart-state="idle" data-rt-title="{{ card_title | escape }}">
     <a class="rt-card__media" href="{{ card_url }}" aria-label="{{ card_title | escape }}">
       {%- if card_image != blank -%}
         {{ card_image | image_url: width: 1000 | image_tag: widths: '240, 360, 540, 720, 1000', sizes: '(min-width: 990px) 25vw, 50vw', loading: card_loading, class: 'rt-card__image', alt: card_alt }}
@@ -40,7 +40,7 @@
         {% if card_variant.compare_at_price > card_variant.price %}<s class="rt-card__compare">{{ card_variant.compare_at_price | money }}</s>{% endif %}
       </p>
       <div class="rt-card__footer">
-        {% render 'rahman-card-swatches', card_product: card_product %}
+        {% unless wave_card %}{% render 'rahman-card-swatches', card_product: card_product %}{% endunless %}
         <div class="rt-card__action" data-rt-card-action>
         {%- if card_product == blank or card_stock_state != 'in-stock' -%}
           <button class="rt-card__add" type="button" disabled>{% if card_product == blank %}View product{% elsif card_stock_state == 'unavailable' %}Unavailable{% else %}Sold Out{% endif %}</button>
@@ -48,13 +48,13 @@
           <form method="post" action="{{ routes.cart_add_url }}" id="{{ card_form_id }}" class="rt-card__form" data-rt-card-form>
             <input type="hidden" name="id" value="{{ card_variant.id }}">
             <input type="hidden" name="quantity" value="{{ card_variant.quantity_rule.min | default: 1 }}">
-            <button class="rt-card__add" type="submit" aria-label="Quick add {{ card_title | escape }}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Add to Cart</span>
+            <button class="rt-card__add{% if wave_card %} rt-card__add--icon{% endif %}" type="submit" aria-label="Quick add {{ card_title | escape }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg>{% unless wave_card %}<span>Add to Cart</span>{% endunless %}
             </button>
           </form>
         {%- else -%}
-          <a class="rt-card__add" href="{{ card_url }}" aria-label="Choose options for {{ card_title | escape }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Choose Options</span>
+          <a class="rt-card__add{% if wave_card %} rt-card__add--icon{% endif %}" href="{{ card_url }}" aria-label="Choose options for {{ card_title | escape }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg>{% unless wave_card %}<span>Choose Options</span>{% endunless %}
           </a>
         {%- endif -%}
         </div>

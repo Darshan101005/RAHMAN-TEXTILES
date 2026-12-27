@@ -24,6 +24,9 @@
       endunless
     endfor
   endif
+  assign product_rating = product.metafields.reviews.rating.value
+  assign product_count = product.metafields.reviews.rating_count.value
+  assign product_label = breadcrumb_collection.title | default: product.type
   assign product_summary = product.metafields.descriptors.subtitle.value | default: product.description | strip_html | truncatewords: 32
 -%}
 <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
@@ -31,6 +34,7 @@
   <nav class="rt-pdp__breadcrumb" aria-label="Breadcrumb">
     <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
     {% if breadcrumb_collection != blank %}<a href="{{ breadcrumb_collection.url }}">{{ breadcrumb_collection.title | escape }}</a>{% else %}<a href="{{ routes.all_products_collection_url }}">All products</a>{% endif %}
+    {% if product.type != blank and product.type != breadcrumb_collection.title %}<span aria-hidden="true">/</span><span>{{ product.type | escape }}</span>{% endif %}
     <span aria-hidden="true">/</span><span aria-current="page">{{ product.title | escape }}</span>
   </nav>
   <div class="rt-pdp__layout">
@@ -46,6 +50,7 @@
       </div>
       {% endif %}
       <div class="rt-pdp__stage" data-rt-media-stage tabindex="0" role="region" aria-label="Product images; use left and right arrows to browse">
+        {% if product.tags contains 'Bestseller' or product.tags contains 'bestseller' %}<span class="rt-pdp__badge">Bestseller</span>{% endif %}
         {% for media in product.media %}
           <div class="rt-pdp__panel" data-rt-media-panel="{{ media.id }}"{% unless media.id == selected_media.id %} hidden{% endunless %}>
             {% if media.media_type == 'image' %}
@@ -60,15 +65,35 @@
           <div class="rt-pdp__placeholder">{{ 'product-apparel-2' | placeholder_svg_tag }}</div>
         {% endfor %}
       </div>
+      {% assign detail_count = 0 %}
+      {% capture detail_photos %}
+        {% for media in product.media %}
+          {% if media.media_type == 'image' and media.id != selected_media.id %}
+            {% assign detail_count = detail_count | plus: 1 %}
+            <button type="button" data-rt-detail-photo="{{ media.id }}" aria-label="Enlarge image {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 900px) 28vw, 45vw', loading: 'lazy', alt: media.alt }}
+            </button>
+            {% if detail_count == 2 %}{% break %}{% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% if detail_count > 0 %}<div class="rt-pdp__photos">{{ detail_photos }}</div>{% endif %}
       <span class="rt-pdp__sr-only" data-rt-media-status role="status" aria-live="polite"></span>
     </section>
     <section class="rt-pdp__info" id="ProductInfo-{{ section.id }}" aria-labelledby="rt-product-title-{{ section.id }}">
+      {% if product_label != blank or product_rating != blank %}
+      <div class="rt-pdp__meta">
+        <span>{{ product_label | escape }}{% if product.type != blank and product.type != product_label %} &middot; {{ product.type | escape }}{% endif %}</span>
+        {% if product_rating != blank and product_count > 0 %}<span><b aria-hidden="true">&#9733;</b> {{ product_rating.rating | round: 1 }} ({{ product_count }})</span>{% endif %}
+      </div>
+      {% endif %}
       <h1 id="rt-product-title-{{ section.id }}">{{ product.title | escape }}</h1>
       <div class="rt-pdp__price-row">
         <p class="rt-pdp__price" data-rt-pdp-price>{{ current_variant.price | money }}</p>
         <s class="rt-pdp__compare" data-rt-pdp-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{% if current_variant.compare_at_price > current_variant.price %}{{ current_variant.compare_at_price | money }}{% endif %}</s>
-        <span class="rt-pdp__availability" data-rt-pdp-stock>{% if current_variant.available %}In stock{% else %}Out of stock{% endif %}</span>
+        <span class="rt-pdp__discount" data-rt-discount hidden></span>
       </div>
+      <p class="rt-pdp__delivery">{% if cart.taxes_included %}Inclusive of all taxes &middot; {% endif %}Free delivery above the minimum order value</p>
       {% if product_summary != blank %}<p class="rt-pdp__summary">{{ product_summary | escape }}</p>{% endif %}
       <form id="{{ product_form_id }}" class="rt-pdp__form shopify-product-form" action="{{ routes.cart_add_url }}" method="post" data-rt-pdp-form>
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-rt-pdp-id{% if product.variants_count > 1 %} disabled{% endif %}>
@@ -82,7 +107,10 @@
             {%- assign option_name = option.name | downcase -%}
             {%- assign is_colour = false -%}{% if option_name contains 'color' or option_name contains 'colour' %}{%- assign is_colour = true -%}{% endif %}
             <fieldset class="rt-pdp__option{% if is_colour %} rt-pdp__option--colour{% endif %}" data-rt-option-index="{{ option_index }}">
-              <legend>{{ option.name | escape }}:{% if is_colour %} <span data-rt-option-label>{{ current_variant.options[option_index] | escape }}</span>{% endif %}</legend>
+              <legend>{% if option_name contains "size" %}Select {% endif %}{{ option.name | escape }}{% if is_colour %} &mdash; <span data-rt-option-label>{{ current_variant.options[option_index] | escape }}</span>{% endif %}</legend>
+              {% if option_name contains 'size' %}
+                <a class="rt-pdp__size-guide" href="{{ size_guide_url }}">{% if product_size_guide != blank %}Size Chart{% else %}Sizing help{% endif %}</a>
+              {% endif %}
               <div class="rt-pdp__choices">
               {% for value in option.values %}
                 {%- liquid
@@ -93,11 +121,11 @@
                   case value_lower
                     when 'blue', 'navy', 'navy blue'
                       assign value_colour = '#294762'
-                    when 'maroon', 'burgundy', 'red', 'wine'
+                    when 'deep maroon', 'maroon', 'burgundy', 'red', 'wine'
                       assign value_colour = '#761b3d'
                     when 'cream', 'beige', 'ivory'
                       assign value_colour = '#ead5b6'
-                    when 'green', 'bottle green'
+                    when 'deep green', 'dark green', 'green', 'bottle green'
                       assign value_colour = '#47644d'
                     when 'black'
                       assign value_colour = '#272322'
@@ -117,16 +145,16 @@
                   </label>
                 </span>
               {% endfor %}
-              {% if option_name contains 'size' %}<a class="rt-pdp__size-guide" href="{{ size_guide_url }}"{% if product_size_guide == blank %} title="Contact us for sizing help"{% endif %}>Size Guide</a>{% endif %}
               </div>
             </fieldset>
           {% endfor %}
         {% endunless %}
         </div>
-        <div class="rt-pdp__quantity-row"><label for="Quantity-{{ section.id }}">Quantity:</label><div class="rt-pdp__quantity"><button type="button" data-rt-quantity-change="-1" aria-label="Decrease quantity">−</button><input id="Quantity-{{ section.id }}" type="number" name="quantity" value="{{ current_variant.quantity_rule.min | default: 1 }}" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}"{% if current_variant.quantity_rule.max != blank %} max="{{ current_variant.quantity_rule.max }}"{% endif %} inputmode="numeric" data-rt-pdp-quantity><button type="button" data-rt-quantity-change="1" aria-label="Increase quantity">+</button></div></div>
+        <span class="rt-pdp__availability" data-rt-pdp-stock>{% if current_variant.available %}In stock{% else %}Out of stock{% endif %}</span>
         <div class="rt-pdp__actions">
-          <button class="rt-pdp__add" type="submit" data-rt-pdp-add{% unless product.available %} disabled{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01"/></svg><span data-rt-pdp-add-label>{% if product.available %}Add to Cart{% else %}Sold Out{% endif %}</span></button>
-          <button class="rt-pdp__buy" type="submit" name="return_to" value="{{ localized_root }}checkout" data-rt-pdp-buy{% unless product.available %} disabled{% endunless %}>Buy Now</button>
+          <div class="rt-pdp__quantity-row"><label for="Quantity-{{ section.id }}">Quantity:</label><div class="rt-pdp__quantity"><button type="button" data-rt-quantity-change="-1" aria-label="Decrease quantity">−</button><input id="Quantity-{{ section.id }}" type="number" name="quantity" value="{{ current_variant.quantity_rule.min | default: 1 }}" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}"{% if current_variant.quantity_rule.max != blank %} max="{{ current_variant.quantity_rule.max }}"{% endif %} inputmode="numeric" data-rt-pdp-quantity><button type="button" data-rt-quantity-change="1" aria-label="Increase quantity">+</button></div></div>
+          <button class="rt-pdp__add" type="submit" data-rt-pdp-add{% unless product.available %} disabled{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span data-rt-pdp-add-label>{% if product.available %}Add to Cart{% else %}Sold Out{% endif %}</span></button>
+          <button class="rt-pdp__buy" type="submit" name="return_to" value="{{ localized_root }}checkout" data-rt-pdp-buy{% unless product.available %} disabled{% endunless %}>Buy Now &mdash; {{ current_variant.price | money }}</button>
           <button class="rt-pdp__wish" type="button" data-rt-wish="{{ product.handle | escape }}" data-rt-title="{{ product.title | escape }}" data-rt-variant="{{ current_variant.id }}" data-rt-quantity="{{ current_variant.quantity_rule.min | default: 1 }}" data-rt-pdp-wish aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false" hidden>{% render 'rahman-heart' %}</button>
         </div>
         <p class="rt-pdp__status" data-rt-pdp-status role="status" aria-live="polite"></p>
@@ -137,9 +165,8 @@
         <a href="{{ shipping_policy_url }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h12v12H2ZM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Shipping info</span></a>
       </div>
       <div class="rt-pdp__accordions">
-        <details><summary>Product Details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if product.description != blank %}{{ product.description }}{% else %}<p>For more information about this product, <a href="{{ product_contact }}">contact Rahman Textiles</a>.</p>{% endif %}</div></details>
-        <details><summary>Fabric &amp; Care<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if product_care != blank %}{{ product_care | metafield_tag }}{% else %}<p>Check the product description and garment care label for fabric and care instructions. <a href="{{ product_contact }}">Contact us</a> if you need more details before ordering.</p>{% endif %}</div></details>
-        <details><summary>Shipping &amp; Returns<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if shop.shipping_policy.body != blank %}<h3>Shipping</h3>{{ shop.shipping_policy.body }}{% endif %}{% if shop.refund_policy.body != blank %}<h3>Returns</h3>{{ shop.refund_policy.body }}{% endif %}{% if shop.shipping_policy.body == blank and shop.refund_policy.body == blank %}<p>Please <a href="{{ product_contact }}">contact us</a> for delivery and return terms before ordering.</p>{% endif %}</div></details>
+        <details open><summary>Product Details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if product.description != blank %}{{ product.description }}{% else %}<p>For more information about this product, <a href="{{ product_contact }}">contact Rahman Textiles</a>.</p>{% endif %}{% if product_care != blank %}<h3>Fabric &amp; Care</h3>{{ product_care | metafield_tag }}{% endif %}</div></details>
+        <details><summary>Shipping &amp; Return Policy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary><div class="rt-pdp__detail rte">{% if shop.shipping_policy.body != blank %}<h3>Shipping</h3>{{ shop.shipping_policy.body }}{% endif %}{% if shop.refund_policy.body != blank %}<h3>Returns</h3>{{ shop.refund_policy.body }}{% endif %}{% if shop.shipping_policy.body == blank and shop.refund_policy.body == blank %}<p>Please <a href="{{ product_contact }}">contact us</a> for delivery and return terms before ordering.</p>{% endif %}</div></details>
       </div>
       {% for block in section.blocks %}{% case block.type %}{% when '@app' %}<div {{ block.shopify_attributes }}>{% render block %}</div>{% when 'custom_liquid' %}<div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>{% endcase %}{% endfor %}
     </section>
@@ -147,7 +174,7 @@
   <script type="application/json" data-rt-pdp-data>{
     "title": {{ product.title | json | replace: '<', '\u003c' }}, "initialVariantId": {{ current_variant.id | json }},
     "routes": {"root": {{ localized_root | json }}, "checkout": {{ localized_root | append: 'checkout' | json }}},
-"variants": [{% for variant in product.variants %}{"id":{{ variant.id | json }},"available":{{ variant.available | json }},"options":{{ variant.options | json | replace: '<', '\u003c' }},"price":{{ variant.price | money | strip_html | json }},"comparePrice":{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}""{% endif %},"mediaId":{{ variant.featured_media.id | json }},"quantityRule":{"min":{{ variant.quantity_rule.min | default: 1 | json }},"increment":{{ variant.quantity_rule.increment | default: 1 | json }},"max":{{ variant.quantity_rule.max | json }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+"variants": [{% for variant in product.variants %}{"id":{{ variant.id | json }},"available":{{ variant.available | json }},"options":{{ variant.options | json | replace: '<', '\u003c' }},"price":{{ variant.price | money | strip_html | json }},"comparePrice":{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}""{% endif %},"discount":{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round }}{% else %}0{% endif %},"mediaId":{{ variant.featured_media.id | json }},"quantityRule":{"min":{{ variant.quantity_rule.min | default: 1 | json }},"increment":{{ variant.quantity_rule.increment | default: 1 | json }},"max":{{ variant.quantity_rule.max | json }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]
   }</script>
   <script type="application/ld+json">{{ product | structured_data }}</script>
 </rahman-product-page>

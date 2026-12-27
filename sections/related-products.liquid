@@ -27,31 +27,55 @@
     data-section-id="{{ section.id }}"
     data-product-id="{{ product.id }}"
   >
-    {% if recommendations.performed and recommendations.products_count > 0 %}
-      <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
-        {{ section.settings.heading }}
-      </h2>
+    {% if recommendations.performed %}
+      {% assign shown = 0 %}
+      {% assign seen_ids = product.id | prepend: '|' | append: '|' %}
+      {% capture related_cards %}
+        {% for source_index in (1..2) %}
+          {% if source_index == 1 %}
+            {% assign related_items = recommendations.products %}
+          {% else %}
+            {% assign related_items = collections['all'].products %}
+          {% endif %}
+          {% for recommendation in related_items %}
+            {% assign item_key = recommendation.id | prepend: '|' | append: '|' %}
+            {% if seen_ids contains item_key %}{% continue %}{% endif %}
+            {% assign seen_ids = seen_ids | append: item_key %}
+            {% assign shown = shown | plus: 1 %}
+            <li class="grid__item">
+              {% render 'rahman-product-card',
+                card_product: recommendation,
+                section_id: section.id,
+                wave_card: true,
+                product_view_context: 'recommendation'
+              %}
+            </li>
+            {% if shown >= section.settings.products_to_show %}{% break %}{% endif %}
+          {% endfor %}
+          {% if shown >= section.settings.products_to_show %}{% break %}{% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% if shown > 0 %}
+      {% for candidate in product.collections %}
+        {% unless candidate.handle == 'frontpage' %}
+          {% assign related_collection = candidate %}
+          {% break %}
+        {% endunless %}
+      {% endfor %}
+      <div class="rt-related-heading">
+        <div>
+          <span>Popular in Store</span>
+          <h2>{% if related_collection != blank %}More {{ related_collection.title | escape }}{% else %}{{ section.settings.heading }}{% endif %}</h2>
+        </div>
+        <a href="{{ routes.all_products_collection_url }}">View All Products &rarr;</a>
+      </div>
       <ul
         class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
         role="list"
       >
-        {% assign skip_card_product_styles = false %}
-        {% for recommendation in recommendations.products %}
-          <li class="grid__item">
-            {% render 'card-product',
-              card_product: recommendation,
-              media_aspect_ratio: section.settings.image_ratio,
-              image_shape: section.settings.image_shape,
-              show_secondary_image: section.settings.show_secondary_image,
-              show_vendor: section.settings.show_vendor,
-              show_rating: section.settings.show_rating,
-              skip_styles: skip_card_product_styles,
-              product_view_context: 'recommendation'
-            %}
-          </li>
-          {%- assign skip_card_product_styles = true -%}
-        {% endfor %}
+        {{ related_cards }}
       </ul>
+      {% endif %}
     {% endif %}
   </product-recommendations>
   {% if section.settings.image_shape == 'arch' %}

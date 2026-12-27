@@ -1,0 +1,65 @@
+{%- liquid
+  assign card_variant = card_product.selected_or_first_available_variant
+  assign card_image = card_product.featured_media.preview_image | default: card_product.featured_image
+  assign card_title = card_product.title | default: 'Product title'
+  assign card_alt = card_image.alt | default: card_title
+  assign card_url = card_product.url | default: routes.all_products_collection_url
+  assign card_form_id = 'rt-card-' | append: section_id | append: '-' | append: card_product.id
+  assign card_loading = 'lazy'
+  if lazy_load == false
+    assign card_loading = 'eager'
+  endif
+  assign card_direct_add = false
+  if card_product.variants_count == 1 and card_product.requires_selling_plan == false
+    assign card_direct_add = true
+  endif
+  assign card_stock_state = 'in-stock'
+  if card_product.available == false
+    assign card_stock_state = 'sold-out'
+  elsif card_variant.available == false
+    assign card_stock_state = 'unavailable'
+  endif
+-%}
+<product-component {% if card_product != blank %}view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}"{% endif %}>
+  <article class="rt-card rt-card--common" data-rt-card data-rt-stock-state="{{ card_stock_state }}" data-rt-cart-state="idle" data-rt-title="{{ card_title | escape }}">
+    <a class="rt-card__media" href="{{ card_url }}" aria-label="{{ card_title | escape }}">
+      {%- if card_image != blank -%}
+        {{ card_image | image_url: width: 1000 | image_tag: widths: '240, 360, 540, 720, 1000', sizes: '(min-width: 990px) 25vw, 50vw', loading: card_loading, class: 'rt-card__image', alt: card_alt }}
+      {%- else -%}
+        {{ placeholder_image | default: 'product-apparel-2' | placeholder_svg_tag: 'rt-card__image rt-card__placeholder' }}
+      {%- endif -%}
+    </a>
+    <div class="rt-card__badges" data-rt-card-badges>{% render 'rahman-card-state', card_product: card_product, card_variant: card_variant %}</div>
+    {%- if card_product != blank -%}
+      <button type="button" class="rt-product-heart rt-card__heart" data-rt-wish="{{ card_product.handle | escape }}" data-rt-title="{{ card_title | escape }}" aria-label="Add {{ card_title | escape }} to wishlist" aria-pressed="false" hidden>{% render 'rahman-heart' %}</button>
+    {%- endif -%}
+    <div class="rt-card__info">
+      <h3 class="rt-card__title"><a href="{{ card_url }}">{{ card_title | escape }}</a></h3>
+      <p class="rt-card__price">
+        {% if card_product != blank %}{{ card_variant.price | money }}{% else %}{{ 0 | money }}{% endif %}
+        {% if card_variant.compare_at_price > card_variant.price %}<s class="rt-card__compare">{{ card_variant.compare_at_price | money }}</s>{% endif %}
+      </p>
+      <div class="rt-card__footer">
+        {% render 'rahman-card-swatches', card_product: card_product %}
+        <div class="rt-card__action" data-rt-card-action>
+        {%- if card_product == blank or card_stock_state != 'in-stock' -%}
+          <button class="rt-card__add" type="button" disabled>{% if card_product == blank %}View product{% elsif card_stock_state == 'unavailable' %}Unavailable{% else %}Sold Out{% endif %}</button>
+        {%- elsif card_direct_add -%}
+          <form method="post" action="{{ routes.cart_add_url }}" id="{{ card_form_id }}" class="rt-card__form" data-rt-card-form>
+            <input type="hidden" name="id" value="{{ card_variant.id }}">
+            <input type="hidden" name="quantity" value="{{ card_variant.quantity_rule.min | default: 1 }}">
+            <button class="rt-card__add" type="submit" aria-label="Quick add {{ card_title | escape }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Add to Cart</span>
+            </button>
+          </form>
+        {%- else -%}
+          <a class="rt-card__add" href="{{ card_url }}" aria-label="Choose options for {{ card_title | escape }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Choose Options</span>
+          </a>
+        {%- endif -%}
+        </div>
+      </div>
+      <p class="rt-card__status" data-rt-card-status role="status" aria-live="polite"></p>
+    </div>
+  </article>
+</product-component>

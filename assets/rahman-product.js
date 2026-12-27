@@ -44,6 +44,11 @@
       this.stage = this.querySelector('[data-rt-media-stage]');
       this.galleryIndex = Math.max(0, this.panels.findIndex(panel => !panel.hidden));
       this.thumbs.forEach(thumb => on(thumb, 'click', () => this.showMedia(thumb.dataset.rtMediaThumb)));
+      this.querySelectorAll('[data-rt-detail-photo]').forEach(photo => on(photo, 'click', () => {
+        this.showMedia(photo.dataset.rtDetailPhoto);
+        this.stage.focus({ preventScroll: true });
+        this.stage.scrollIntoView({ block: 'start' });
+      }));
       on(this.stage, 'keydown', event => {
         if (event.target.closest('video,iframe,input,button,a') || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
@@ -110,7 +115,7 @@
       this.add.disabled = !enabled || locked; this.buy.disabled = !enabled || locked;
       this.add.setAttribute('aria-busy', String(this.busy)); this.buy.setAttribute('aria-busy', String(this.busy));
       if (this.addLabel) this.addLabel.textContent = this.busy ? 'Adding…' : this.feedback === 'added' ? 'Added to Cart' : !this.variant ? 'Unavailable' : !enabled ? 'Sold Out' : 'Add to Cart';
-      this.buy.textContent = this.busy && this.buying ? 'Opening…' : 'Buy Now';
+      this.buy.textContent = this.busy && this.buying ? 'Opening…' : enabled ? 'Buy Now — ' + this.variant.price : 'Buy Now';
       this.quantity.disabled = this.busy || !this.variant;
       this.querySelectorAll('[data-rt-choice]').forEach(choice => { choice.disabled = this.busy; });
       this.querySelectorAll('[data-rt-quantity-change]').forEach(button => {
@@ -123,6 +128,11 @@
       const price = this.querySelector('[data-rt-pdp-price]'), compare = this.querySelector('[data-rt-pdp-compare]'), stock = this.querySelector('[data-rt-pdp-stock]');
       if (price) price.textContent = this.variant?.price || 'Unavailable';
       if (compare) { compare.textContent = this.variant?.comparePrice || ''; compare.hidden = !this.variant?.comparePrice; }
+      const discount = this.querySelector('[data-rt-discount]');
+      if (discount) {
+        discount.hidden = !this.variant?.discount;
+        discount.textContent = discount.hidden ? '' : this.variant.discount + '% OFF';
+      }
       if (stock) { stock.textContent = !this.variant ? 'Unavailable' : this.variant.available ? 'In stock' : 'Out of stock'; stock.classList.toggle('is-unavailable', !this.variant?.available); }
       this.querySelectorAll('[data-rt-choice]').forEach(choice => {
         const index = Number(choice.dataset.optionIndex);
